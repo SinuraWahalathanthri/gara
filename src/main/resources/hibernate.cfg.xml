@@ -1,0 +1,34 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE hibernate-configuration PUBLIC
+    "-//Hibernate/Hibernate Configuration DTD//EN"
+    "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+  <session-factory>
+      <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+      <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+      <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/gara?useSSL=false&amp;allowPublicKeyRetrieval=true</property>
+      <property name="hibernate.connection.username">root</property>
+      <property name="hibernate.connection.password">Sinura@2011</property>
+      <property name="hibernate.hbm2ddl.auto">update</property>
+      <property name="hibernate.show_sql">true</property>
+
+      <mapping class="lk.jiat.gara.entity.Status"/>
+      <mapping class="lk.jiat.gara.entity.User"/>
+      <mapping class="lk.jiat.gara.entity.Address"/>
+      <mapping class="lk.jiat.gara.entity.City"/>
+      <mapping class="lk.jiat.gara.entity.Product"/>
+      <mapping class="lk.jiat.gara.entity.Category"/>
+      <mapping class="lk.jiat.gara.entity.Discount"/>
+      <mapping class="lk.jiat.gara.entity.Karat"/>
+      <mapping class="lk.jiat.gara.entity.MetalType"/>
+      <mapping class="lk.jiat.gara.entity.Stock"/>
+      <mapping class="lk.jiat.gara.entity.StoneType"/>
+      <mapping class="lk.jiat.gara.entity.Type"/>
+      <mapping class="lk.jiat.gara.entity.Condition"/>
+      <mapping class="lk.jiat.gara.entity.Order"/>
+      <mapping class="lk.jiat.gara.entity.OrderItem"/>
+      <mapping class="lk.jiat.gara.entity.DeliveryType"/>
+      <mapping class="lk.jiat.gara.entity.Admin"/>
+
+  </session-factory>
+</hibernate-configuration>

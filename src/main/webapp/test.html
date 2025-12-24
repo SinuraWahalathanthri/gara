@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GA•RA Header</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #fafbf8;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        /* Navigation */
+        .navbar-custom {
+            background-color: #f5f3ed;
+            padding: 20px 24px;
+            border-bottom: 1px solid rgba(34, 34, 34, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-text {
+            font-size: 13px;
+            letter-spacing: 3px;
+            font-weight: 600;
+            color: #222;
+            text-transform: uppercase;
+            text-decoration: none;
+        }
+
+        .nav-link {
+            font-size: 14px;
+            margin: 0 16px;
+            color: #333 !important;
+            position: relative;
+            padding-bottom: 4px;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #222222;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .icon-btn {
+            font-size: 20px;
+            color: #222;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            border: none;
+            background: none;
+            padding: 0;
+            position: relative;
+        }
+
+        .icon-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #222;
+            color: #fff;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        /* Cart Dropdown */
+        .cart-dropdown {
+            position: absolute;
+            top: calc(100% + 12px);
+            right: 0;
+            width: 380px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .cart-dropdown.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(34, 34, 34, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-title {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #222;
+        }
+
+        .cart-count {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .cart-items {
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 12px;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 16px;
+            padding: 12px;
+            border-radius: 8px;
+            transition: background-color 0.2s ease;
+            margin-bottom: 8px;
+        }
+
+        .cart-item:hover {
+            background-color: #f5f3ed;
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            background-color: #f5f3ed;
+            border-radius: 6px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .cart-item-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: #222;
+            margin-bottom: 4px;
+        }
+
+        .cart-item-details {
+            font-size: 12px;
+            color: #888;
+            margin-bottom: 8px;
+        }
+
+        .cart-item-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-item-price {
+            font-size: 15px;
+            font-weight: 600;
+            color: #222;
+        }
+
+        .cart-item-remove {
+            background: none;
+            border: none;
+            color: #999;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 0;
+            transition: color 0.2s ease;
+        }
+
+        .cart-item-remove:hover {
+            color: #d32f2f;
+        }
+
+        .cart-empty {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .cart-empty i {
+            font-size: 48px;
+            color: #ccc;
+            margin-bottom: 16px;
+        }
+
+        .cart-empty-text {
+            font-size: 15px;
+            color: #888;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid rgba(34, 34, 34, 0.1);
+        }
+
+        .cart-subtotal {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            font-size: 15px;
+        }
+
+        .cart-subtotal-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        .cart-subtotal-amount {
+            color: #222;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        .cart-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .cart-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            display: block;
+        }
+
+        .cart-btn-primary {
+            background-color: #222;
+            color: #fff;
+        }
+
+        .cart-btn-primary:hover {
+            background-color: #000;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            color: #fff;
+        }
+
+        .cart-btn-secondary {
+            background-color: transparent;
+            color: #222;
+            border: 1px solid #ccc;
+        }
+
+        .cart-btn-secondary:hover {
+            background-color: #f5f3ed;
+            border-color: #222;
+            color: #222;
+        }
+
+        /* User Dropdown */
+        .user-dropdown {
+            position: absolute;
+            top: calc(100% + 12px);
+            right: 0;
+            width: 280px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .user-dropdown.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .user-welcome {
+            font-size: 16px;
+            font-weight: 300;
+            color: #222;
+            margin-bottom: 8px;
+        }
+
+        .user-subtitle {
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 24px;
+        }
+
+        .user-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .user-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .user-btn-primary {
+            background-color: #222;
+            color: #fff;
+        }
+
+        .user-btn-primary:hover {
+            background-color: #000;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            color: #fff;
+        }
+
+        .user-btn-secondary {
+            background-color: transparent;
+            color: #222;
+            border: 1px solid #ccc;
+        }
+
+        .user-btn-secondary:hover {
+            background-color: #f5f3ed;
+            border-color: #222;
+            color: #222;
+        }
+
+        .user-divider {
+            height: 1px;
+            background-color: rgba(34, 34, 34, 0.1);
+            margin: 20px 0;
+        }
+
+        .user-links {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .user-link {
+            padding: 10px 12px;
+            color: #666;
+            text-decoration: none;
+            font-size: 14px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-link:hover {
+            background-color: #f5f3ed;
+            color: #222;
+        }
+
+        .user-link i {
+            font-size: 16px;
+        }
+
+        /* Mobile Offcanvas */
+        .offcanvas-custom {
+            background-color: #fafbf8;
+        }
+
+        .offcanvas-header {
+            border-bottom: 1px solid rgba(34, 34, 34, 0.08);
+        }
+
+        .offcanvas-body .nav-link {
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(34, 34, 34, 0.06);
+            margin: 0;
+        }
+
+        .offcanvas-body .nav-link::after {
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 991px) {
+            .navbar-custom {
+                padding: 12px 16px;
+            }
+
+            .cart-dropdown,
+            .user-dropdown {
+                width: calc(100vw - 32px);
+                max-width: 380px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .cart-dropdown {
+                width: calc(100vw - 20px);
+                right: -160px;
+            }
+
+            .user-dropdown {
+                width: calc(100vw - 20px);
+                right: -80px;
+            }
+        }
+
+        /* Animations */
+        @keyframes slideOut {
+            from {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+        }
+
+        /* Demo Content */
+        .demo-content {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .demo-content h1 {
+            font-size: 48px;
+            font-weight: 300;
+            color: #222;
+            margin-bottom: 20px;
+        }
+
+        .demo-content p {
+            font-size: 18px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container-fluid">
+        <a class="logo-text" href="index.html">GA•RA JEWELRY</a>
+
+        <!-- Mobile Icons -->
+        <div class="d-flex d-lg-none align-items-center gap-3">
+            <button class="icon-btn" id="mobileSearchBtn">
+                <i class="bi bi-search"></i>
+            </button>
+            <button class="icon-btn" id="mobileWishlistBtn">
+                <i class="bi bi-heart"></i>
+            </button>
+            <div style="position: relative;">
+                <button class="icon-btn" id="mobileCartBtn">
+                    <i class="bi bi-bag"></i>
+                    <span class="cart-badge">3</span>
+                </button>
+                <!-- Cart Dropdown -->
+                <div class="cart-dropdown" id="mobileCartDropdown">
+                    <div class="cart-header">
+                        <span class="cart-title">Shopping Cart</span>
+                        <span class="cart-count">3 Items</span>
+                    </div>
+                    <div class="cart-items">
+                        <div class="cart-item">
+                            <div class="cart-item-image">
+                                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=200" alt="Product">
+                            </div>
+                            <div class="cart-item-info">
+                                <div class="cart-item-name">Eternal Diamond Ring</div>
+                                <div class="cart-item-details">Size 7, White Gold</div>
+                                <div class="cart-item-bottom">
+                                    <span class="cart-item-price">$2,450</span>
+                                    <button class="cart-item-remove" onclick="removeCartItem(this)">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cart-item">
+                            <div class="cart-item-image">
+                                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=200" alt="Product">
+                            </div>
+                            <div class="cart-item-info">
+                                <div class="cart-item-name">Luxe Gold Pendant</div>
+                                <div class="cart-item-details">18k Yellow Gold</div>
+                                <div class="cart-item-bottom">
+                                    <span class="cart-item-price">$1,890</span>
+                                    <button class="cart-item-remove" onclick="removeCartItem(this)">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cart-item">
+                            <div class="cart-item-image">
+                                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=200" alt="Product">
+                            </div>
+                            <div class="cart-item-info">
+                                <div class="cart-item-name">Pearl Elegance</div>
+                                <div class="cart-item-details">Natural Pearls</div>
+                                <div class="cart-item-bottom">
+                                    <span class="cart-item-price">$890</span>
+                                    <button class="cart-item-remove" onclick="removeCartItem(this)">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cart-footer">
+                        <div class="cart-subtotal">
+                            <span class="cart-subtotal-label">Subtotal:</span>
+                            <span class="cart-subtotal-amount">$5,230</span>
+                        </div>
+                        <div class="cart-actions">
+                            <a href="#" class="cart-btn cart-btn-primary">View Cart</a>
+                            <a href="#" class="cart-btn cart-btn-secondary">Checkout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="position: relative;">
+                <button class="icon-btn" id="mobileUserBtn">
+                    <i class="bi bi-person"></i>
+                </button>
+                <!-- User Dropdown -->
+                <div class="user-dropdown" id="mobileUserDropdown">
+                    <div class="user-welcome">Welcome Back!</div>
+                    <div class="user-subtitle">Sign in to access your account</div>
+                    <div class="user-actions">
+                        <a href="sign-in.html" class="user-btn user-btn-primary">
+                            <i class="bi bi-box-arrow-in-right"></i>
+                            Sign In
+                        </a>
+                        <a href="sign-up.html" class="user-btn user-btn-secondary">
+                            <i class="bi bi-person-plus"></i>
+                            Create Account
+                        </a>
+                    </div>
+                    <div class="user-divider"></div>
+                    <div class="user-links">
+                        <a href="#" class="user-link">
+                            <i class="bi bi-box-seam"></i>
+                            Track Order
+                        </a>
+                        <a href="#" class="user-link">
+                            <i class="bi bi-headset"></i>
+                            Customer Support
+                        </a>
+                        <a href="#" class="user-link">
+                            <i class="bi bi-info-circle"></i>
+                            Help Center
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileMenu">
+                <i class="bi bi-list" style="font-size: 28px;"></i>
+            </button>
+        </div>
+
+        <!-- Desktop Menu -->
+        <div class="collapse navbar-collapse justify-content-center d-none d-lg-flex">
+            <ul class="navbar-nav mb-0">
+                <li class="nav-item"><a class="nav-link" href="#">New Arrivals</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Collections</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Rings</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Necklaces</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Bracelets</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Earrings</a></li>
+            </ul>
+        </div>
+
+        <!-- Desktop Icons -->
+        <div class="d-none d-lg-flex align-items-center gap-4">
+            <button class="icon-btn" id="searchBtn">
+                <i class="bi bi-search"></i>
+            </button>
+            <button class="icon-btn" id="wishlistBtn">
+                <i class="bi bi-heart"></i>
+            </button>
+            <div style="position: relative;">
+                <button class="icon-btn" id="userBtn">
+                    <i class="bi bi-person"></i>
+                </button>
+                <!-- User Dropdown -->
+                <div class="user-dropdown" id="userDropdown">
+                    <div class="user-welcome">Welcome Back!</div>
+                    <div class="user-subtitle">Sign in to access your account</div>
+                    <div class="user-actions">
+                        <a href="sign-in.html" class="user-btn user-btn-primary">
+                            <i class="bi bi-box-arrow-in-right"></i>
+                            Sign In
+                        </a>
+                        <a href="sign-up.html" class="user-btn user-btn-secondary">
+                            <i class="bi bi-person-plus"></i>
+                            Create Account
+                        </a>
+                    </div>
+                    <div class="user-divider"></div>
+                    <div class="user-links">
+                        <a href="#" class="user-link">
+                            <i class="bi bi-box-seam"></i>
+                            Track Order
+                        </a>
+                        <a href="#" class="user-link">
+                            <i class="bi bi-headset"></i>
+                            Customer Support
+                        </a>
+                        <a href="#" class="user-link">
+                            <i class="bi bi-info-circle"></i>
+                            Help Center
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div style="position: relative;">
+                <button class="icon-btn" id="cartBtn">
+                    <i class="bi bi-bag"></i>
+                    <span class="cart-badge">3</span>
+                </button>
+                <!-- Cart Dropdown -->
+                <div class="cart-dropdown" id="cartDropdown">
+                    <div class="cart-header">
+                        <span class="cart-title">Shopping Cart</span>
+                        <span class="cart-count">3 Items</span>
+                    </div>
+                    <div class="cart-items">
+                        <div class="cart-item">
+                            <div class="cart-item-image">
+                                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=200" alt="Product">
+                            </div>
+                            <div class="cart-item-info">
+                                <div class="cart-item-name">Eternal Diamond Ring</div>
+                                <div class="cart-item-details">Size 7, White Gold</div>
+                                <div class="cart-item-bottom">
+                                    <span class="cart-item-price">$2,450</span>
+                                    <button class="cart-item-remove" onclick="removeCartItem(this)">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cart-item">
+                            <div class="cart-item-image">
+                                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=200" alt="Product">
+                            </div>
+                            <div class="cart-item-info">
+                                <div class="cart-item-name">Luxe Gold Pendant</div>
+                                <div class="cart-item-details">18k Yellow Gold</div>
+                                <div class="cart-item-bottom">
+                                    <span class="cart-item-price">$1,890</span>
+                                    <button class="cart-item-remove" onclick="removeCartItem(this)">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="cart-item">
+                            <div class="cart-item-image">
+                                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=200" alt="Product">
+                            </div>
+                            <div class="cart-item-info">
+                                <div class="cart-item-name">Pearl Elegance</div>
+                                <div class="cart-item-details">Natural Pearls</div>
+                                <div class="cart-item-bottom">
+                                    <span class="cart-item-price">$890</span>
+                                    <button class="cart-item-remove" onclick="removeCartItem(this)">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="cart-footer">
+                        <div class="cart-subtotal">
+                            <span class="cart-subtotal-label">Subtotal:</span>
+                            <span class="cart-subtotal-amount">$5,230</span>
+                        </div>
+                        <div class="cart-actions">
+                            <a href="#" class="cart-btn cart-btn-primary">View Cart</a>
+                            <a href="#" class="cart-btn cart-btn-secondary">Checkout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Mobile Offcanvas Menu -->
+<div class="offcanvas offcanvas-end offcanvas-custom" tabindex="-1" id="mobileMenu">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title" style="color: #222; font-weight: 600;">Menu</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="#">New Arrivals</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Collections</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Rings</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Necklaces</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Bracelets</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Earrings</a></li>
+        </ul>
+    </div>
+</div>
+
+<!-- Demo Content -->
+<div class="demo-content">
+    <h1>Enhanced Header Demo</h1>
+    <p>Click on the cart or user icons to see the dropdowns in action!</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Toggle dropdowns
+    function setupDropdownToggle(buttonId, dropdownId) {
+        const button = document.getElementById(buttonId);
+        const dropdown = document.getElementById(dropdownId);
+
+        if (button && dropdown) {
+            button.addEventListener('click', (e) => {
+                e.stopPropagation();
+
+                // Close other dropdowns
+                document.querySelectorAll('.cart-dropdown, .user-dropdown').forEach(dd => {
+                    if (dd.id !== dropdownId) {
+                        dd.classList.remove('show');
+                    }
+                });
+
+                // Toggle current dropdown
+                dropdown.classList.toggle('show');
+            });
+        }
+    }
+
+    // Setup all dropdown toggles
+    setupDropdownToggle('cartBtn', 'cartDropdown');
+    setupDropdownToggle('mobileCartBtn', 'mobileCartDropdown');
+    setupDropdownToggle('userBtn', 'userDropdown');
+    setupDropdownToggle('mobileUserBtn', 'mobileUserDropdown');
+
+    // Close dropdowns when clicking outside
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.icon-btn') && !e.target.closest('.cart-dropdown') && !e.target.closest('.user-dropdown')) {
+            document.querySelectorAll('.cart-dropdown, .user-dropdown').forEach(dropdown => {
+                dropdown.classList.remove('show');
+            });
+        }
+    });
+
+    // Remove cart item function
+    function removeCartItem(button) {
+        const item = button.closest('.cart-item');
+        item.style.animation = 'slideOut 0.3s ease';
+        setTimeout(() => {
+            item.remove();
+            updateCartCount();
+        }, 300);
+    }
+
+    // Update cart count
+    function updateCartCount() {
+        const itemCount = document.querySelectorAll('.cart-item').length;
+        document.querySelectorAll('.cart-badge').forEach(badge => {
+            badge.textContent = itemCount;
+        });
+
+        document.querySelectorAll('.cart-count').forEach(count => {
+            count.textContent = `${itemCount} Item${itemCount !== 1 ? 's' : ''}`;
+        });
+
+        // Show empty state if no items
+        if (itemCount === 0) {
+            document.querySelectorAll('.cart-items').forEach(container => {
+                container.innerHTML = `
+                <div class="cart-empty">
+                    <i class="bi bi-bag-x"></i>
+                    <div class="cart-empty-text">Your cart is empty</div>
+                </div>
+            `;
+            });
+
+            document.querySelectorAll('.cart-footer').forEach(footer => {
+                footer.style.display = 'none';
+            });
+        }
+    }
+
+    // Search button functionality
+    document.getElementById('searchBtn')?.addEventListener('click', () => {
+        alert('Search functionality - coming soon!');
+    });
+
+    document.getElementById('mobileSearchBtn')?.addEventListener('click', () => {
+        alert('Search functionality - coming soon!');
+    });
+
+    // Wishlist button functionality
+    document.getElementById('wishlistBtn')?.addEventListener('click', () => {
+        alert('Wishlist - coming soon!');
+    });
+
+    document.getElementById('mobileWishlistBtn')?.addEventListener('click', () => {
+        alert('Wishlist - coming soon!');
+    });
+</script>
+
+</body>
+</html>

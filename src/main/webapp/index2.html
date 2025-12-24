@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GA•RA Jewelry Shop</title>
+    <link rel="icon" href="assets/images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+            background-color: #fafbf8 !important;
+        }
+
+        /* Loader Screen */
+        #loader {
+            width: 100%;
+            height: 100vh;
+            background-color: #fafbf8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 9999;
+            opacity: 1;
+            transition: opacity 0.6s ease-out;
+        }
+
+        .spinner-border {
+            width: 2rem;
+            height: 2rem;
+            color: #222222 !important;
+        }
+
+        #main-content {
+            opacity: 0;
+            transition: opacity 0.6s ease-out;
+        }
+
+        .navbar-custom {
+            background-color: #f5f3ed;
+            padding: 20px 24px;
+            border-bottom: 1px solid rgba(34, 34, 34, 0.08);
+        }
+
+        .logo-text {
+            font-family: "Brush Script MT", cursive;
+            font-size: 32px;
+            font-weight: 400;
+        }
+
+        /* Animated underline for nav links */
+        .nav-link {
+            font-size: 16px;
+            margin: 0 10px;
+            color: #333 !important;
+            position: relative;
+            padding-bottom: 4px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #222222;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: #222222 !important;
+        }
+
+        .icon-btn {
+            font-size: 22px;
+            color: #222;
+            cursor: pointer;
+            transition: transform 0.2s ease, color 0.2s ease;
+            border: none;
+            background: none;
+            padding: 0;
+        }
+
+        .icon-btn:hover {
+            transform: scale(1.1);
+            color: #000;
+        }
+
+        /* Remove dropdown arrow */
+        .dropdown-toggle::after {
+            display: none !important;
+        }
+
+        /* Modern dropdown styling */
+        .dropdown-menu {
+            border-radius: 16px;
+            padding: 20px;
+            width: 280px;
+            border: 1px solid rgba(34, 34, 34, 0.1);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+            background-color: #ffffff;
+            margin-top: 12px !important;
+        }
+
+        .dropdown-title {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 16px;
+            color: #888;
+            text-transform: uppercase;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(34, 34, 34, 0.08);
+        }
+
+        .dropdown-item {
+            padding: 12px 16px;
+            border-radius: 10px;
+            color: #333;
+            font-size: 15px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f5f6f3;
+            color: #222;
+            transform: translateX(4px);
+        }
+
+        .dropdown-item i {
+            font-size: 18px;
+            color: #666;
+        }
+
+        /* Mobile menu - slide from right */
+        .offcanvas-custom {
+            background-color: #fafbf8;
+        }
+
+        .offcanvas-header {
+            border-bottom: 1px solid rgba(34, 34, 34, 0.08);
+        }
+
+        .offcanvas-body .nav-link {
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(34, 34, 34, 0.06);
+            margin: 0;
+        }
+
+        .offcanvas-body .nav-link::after {
+            display: none;
+        }
+
+        /* Hamburger animation */
+        .navbar-toggler {
+            border: none;
+            padding: 4px;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(34, 34, 34, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        @media (max-width: 991px) {
+            .navbar-custom {
+                padding: 12px 16px;
+            }
+        }
+    </style>
+
+    <style>
+
+        .footer-section {
+            background-color: #f5f3ed;
+            padding: 80px 20px 40px;
+            position: relative;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto 60px;
+        }
+
+        .image-placeholder {
+            aspect-ratio: 3/4;
+            background-color: #e8e6df;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .image-placeholder:hover {
+            transform: scale(1.02);
+        }
+
+        .image-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Some placeholders with different aspect ratios for variety */
+        .image-placeholder.square {
+            aspect-ratio: 1/1;
+        }
+
+        .image-placeholder.wide {
+            aspect-ratio: 4/3;
+        }
+
+        .cta-section {
+            text-align: center;
+            margin: 80px auto 60px;
+            max-width: 600px;
+        }
+
+        .cta-title {
+            font-size: 48px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #222222;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .cta-subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(34, 34, 34, 0.1);
+            padding: 30px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .social-links a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .social-links a:hover {
+            color: #222;
+        }
+
+        .copyright {
+            color: #888;
+            font-size: 13px;
+        }
+
+        .back-to-top {
+            color: #666;
+            text-decoration: none;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s ease;
+        }
+
+        .back-to-top:hover {
+            color: #222;
+        }
+
+        .back-to-top::before {
+            content: '↑';
+            font-size: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .cta-title {
+                font-size: 32px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .social-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader">
+    <div class="spinner-border" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div id="main-content">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-custom text-uppercase ">
+            <div class="container-fluid align-items-center">
+
+                <!-- LOGO -->
+                <a class="" href="index2.html">
+                    <img class="logo-text" src="assets/images/logo/logo-white.png" style="width: 120px;"
+                         alt="GA•RA Logo">
+                </a>
+
+                <!-- MOBILE ICONS -->
+                <div class="d-flex d-lg-none align-items-center gap-3 me-2">
+                    <i class="bi bi-bag icon-btn"></i>
+
+                    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas"
+                            data-bs-target="#mobileMenu">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                </div>
+
+                <!-- DESKTOP MENU -->
+                <div class="collapse navbar-collapse justify-content-center d-none d-lg-flex" id="mainMenu">
+                    <ul class="navbar-nav mb-0 ">
+                        <li class="nav-item fw-bold"><a class="nav-link" href="#">Home</a></li>
+                        <li class="nav-item fw-bold"><a class="nav-link" href="#">Shop</a></li>
+                        <li class="nav-item fw-bold"><a class="nav-link" href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- DESKTOP ICONS -->
+                <div class="d-none d-lg-flex align-items-center gap-4">
+                    <i class="bi bi-bag icon-btn"></i>
+
+                    <div class="dropdown">
+                        <i class="bi bi-grid-3x3-gap icon-btn dropdown-toggle" data-bs-toggle="dropdown"></i>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li class="dropdown-title">Quick Links</li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="bi bi-person"></i>
+                                    My Account
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="bi bi-heart"></i>
+                                    Wishlist
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    <i class="bi bi-clock-history"></i>
+                                    Order History
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" style="background-color: #3577f0; color: #ffffff" href="sign-in.html">
+                                    <i class="bi bi-box-arrow-in-left text-white"></i>
+                                    Login
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </nav>
+
+        <!-- Mobile Offcanvas Menu (from right) -->
+        <div class="offcanvas offcanvas-end offcanvas-custom" tabindex="-1" id="mobileMenu">
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title" style="color: #222; font-weight: 600;">Menu</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+            </div>
+            <div class="offcanvas-body">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contact Us</a></li>
+                </ul>
+
+                <div class="mt-4 pt-4" style="border-top: 1px solid rgba(34, 34, 34, 0.08);">
+                    <p class="dropdown-title mb-3">Quick Links</p>
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link d-flex align-items-center gap-2" href="#">
+                                <i class="bi bi-person"></i> My Account
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link d-flex align-items-center gap-2" href="#">
+                                <i class="bi bi-heart"></i> Wishlist
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link d-flex align-items-center gap-2" href="#">
+                                <i class="bi bi-clock-history"></i> Order History
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link d-flex align-items-center gap-2" href="#">
+                                <i class="bi bi-box-arrow-right"></i> Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container-fluid" style="margin-top: 50px; margin-bottom: 50px;">
+        <h1 style="text-align:center;color:#222222; font-size: 200px">
+            DISCOVER
+        </h1>
+        <h1 style="text-align:center; color:#222222; font-size: 200px">
+            WORLDS BEST
+        </h1>
+        <h1 style="text-align:center;color:#222222; font-size: 200px">
+            JEWELRY
+        </h1>
+    </div>
+
+    <footer class="footer-section">
+        <div class="footer-bottom">
+            <div class="social-links">
+                <a href="#">FB</a>
+                <a href="#">IN</a>
+                <a href="#">LN</a>
+                <a href="#">TW</a>
+                <a href="#">DR</a>
+                <a href="#">BE</a>
+            </div>
+
+            <div class="copyright">
+                Copyright 2025 by GA•RA Jewelry
+            </div>
+
+            <a href="#" class="back-to-top">Back On Top</a>
+        </div>
+    </footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        setTimeout(function () {
+            document.getElementById("loader").style.opacity = "0";
+
+            setTimeout(function () {
+                document.getElementById("loader").style.display = "none";
+                document.getElementById("main-content").style.opacity = "1";
+            }, 600);
+        }, 800);
+    });
+</script>
+
+</body>
+</html>

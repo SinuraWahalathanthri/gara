@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eternal Diamond Ring - GA•RA Jewelry</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/header.css"/>
+    <link rel="stylesheet" href="assets/css/footer.css"/>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            min-height: 100%;
+            background-color: #fafbf8;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        /* Loader */
+        #loader {
+            width: 100%;
+            height: 100vh;
+            background-color: #fafbf8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 9999;
+            opacity: 1;
+            transition: opacity 0.6s ease-out;
+        }
+
+        .spinner-border {
+            width: 2rem;
+            height: 2rem;
+            color: #222222 !important;
+        }
+
+        #main-content {
+            opacity: 0;
+            transition: opacity 0.6s ease-out;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb-section {
+            padding: 24px 0;
+            background-color: #fff;
+        }
+
+        .breadcrumb-custom {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            gap: 12px;
+            font-size: 13px;
+        }
+
+        .breadcrumb-custom li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .breadcrumb-custom a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .breadcrumb-custom a:hover {
+            color: #222;
+        }
+
+        .breadcrumb-custom .active {
+            color: #222;
+        }
+
+        /* Product Section */
+        .product-section {
+            padding: 60px 0;
+            background-color: #fff;
+        }
+
+        .product-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        /* Image Gallery */
+        .gallery-section {
+            position: sticky;
+            top: 100px;
+        }
+
+        .main-image {
+            aspect-ratio: 1/1;
+            background-color: #f5f3ed;
+            margin-bottom: 20px;
+            overflow: hidden;
+            cursor: zoom-in;
+        }
+
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .main-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .thumbnail-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .thumbnail {
+            aspect-ratio: 1/1;
+            background-color: #f5f3ed;
+            cursor: pointer;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: border-color 0.2s ease;
+        }
+
+        .thumbnail:hover {
+            border-color: #ccc;
+        }
+
+        .thumbnail.active {
+            border-color: #222;
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Product Info */
+        .product-info {
+            padding: 20px 0;
+        }
+
+        .product-badge {
+            display: inline-block;
+            background-color: #222;
+            color: #fff;
+            padding: 6px 14px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .product-title {
+            font-size: 42px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: #222;
+            margin-bottom: 16px;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .stars {
+            color: #ffc107;
+            font-size: 16px;
+        }
+
+        .rating-text {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .product-price {
+            font-size: 36px;
+            color: #222;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .product-description {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+
+        .product-description {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.9;
+        }
+
+        /* Normalize rich text */
+        .product-description p {
+            margin-bottom: 16px;
+        }
+
+        .product-description span {
+            font-family: inherit !important;
+            font-size: inherit !important;
+            color: inherit !important;
+            background: none !important;
+        }
+
+        .product-description strong {
+            font-weight: 600;
+            color: #222;
+        }
+
+        .product-description ul {
+            padding-left: 20px;
+            margin: 12px 0;
+        }
+
+        .product-description li {
+            margin-bottom: 8px;
+        }
+
+
+        /* Product Options */
+        .option-section {
+            margin-bottom: 32px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid rgba(34, 34, 34, 0.1);
+        }
+
+        .option-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .size-options, .metal-options {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .option-btn {
+            padding: 12px 24px;
+            border: 1px solid #ccc;
+            background-color: #fff;
+            color: #333;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .option-btn:hover {
+            border-color: #222;
+        }
+
+        .option-btn.active {
+            background-color: #222;
+            color: #fff;
+            border-color: #222;
+        }
+
+        .option-btn.unavailable {
+            opacity: 0.4;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        /* Quantity Selector */
+        .quantity-section {
+            margin-bottom: 32px;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            width: fit-content;
+            border: 1px solid #ccc;
+        }
+
+        .qty-btn {
+            width: 45px;
+            height: 50px;
+            border: none;
+            background-color: #fff;
+            color: #222;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .qty-btn:hover {
+            background-color: #f5f3ed;
+        }
+
+        .qty-input {
+            width: 60px;
+            height: 50px;
+            border: none;
+            border-left: 1px solid #ccc;
+            border-right: 1px solid #ccc;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .add-to-cart-btn {
+            flex: 1;
+            padding: 18px 32px;
+            background-color: #222;
+            color: #fff;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: #000;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .wishlist-btn {
+            width: 60px;
+            height: 60px;
+            border: 1px solid #ccc;
+            background-color: #fff;
+            color: #222;
+            font-size: 22px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wishlist-btn:hover {
+            background-color: #222;
+            color: #fff;
+            border-color: #222;
+        }
+
+        .wishlist-btn.active {
+            background-color: #222;
+            color: #fff;
+            border-color: #222;
+        }
+
+        /* Product Features */
+        .features-list {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            font-size: 14px;
+            color: #666;
+            border-bottom: 1px solid rgba(34, 34, 34, 0.06);
+        }
+
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+
+        .features-list i {
+            color: #222;
+            font-size: 18px;
+        }
+
+        /* Accordion */
+        .accordion-custom {
+            border-top: 1px solid rgba(34, 34, 34, 0.1);
+        }
+
+        .accordion-item-custom {
+            border-bottom: 1px solid rgba(34, 34, 34, 0.1);
+        }
+
+        .accordion-header-custom {
+            padding: 24px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .accordion-header-custom:hover {
+            color: #666;
+        }
+
+        .accordion-title {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .accordion-icon {
+            font-size: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-icon.rotate {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content-custom {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .accordion-content-custom.show {
+            max-height: 500px;
+        }
+
+        .accordion-body {
+            padding-bottom: 24px;
+            font-size: 14px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Related Products */
+        .related-section {
+            padding: 100px 20px;
+            background-color: #fafbf8;
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 300;
+            text-align: center;
+            letter-spacing: 2px;
+            color: #222;
+            margin-bottom: 60px;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: #fff;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            position: relative;
+            aspect-ratio: 3/4;
+            background-color: #f5f3ed;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-name {
+            font-size: 16px;
+            color: #222;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .product-price-small {
+            font-size: 18px;
+            color: #222;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .gallery-section {
+                position: static;
+            }
+
+            .product-title {
+                font-size: 32px;
+            }
+
+            .product-price {
+                font-size: 28px;
+            }
+
+            .navbar-custom {
+                padding: 12px 16px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .wishlist-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<script src="assets/js/header.js"></script>
+<script src="assets/js/footer.js"></script>
+<body>
+
+<!-- Loader -->
+<div id="loader">
+    <div class="spinner-border" role="status">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div id="main-content">
+    <!-- Navigation -->
+    <gara-header></gara-header>
+    <div class="breadcrumb-section">
+        <div class="container-fluid px-4">
+            <ul class="breadcrumb-custom">
+                <li><a href="index.html">Home</a></li>
+                <li>/</li>
+                <li><a href="shop.html">Shop</a></li>
+                <li>/</li>
+                <li class="active" id="breadcrumbProduct">Eternal Diamond Ring</li>
+            </ul>
+        </div>
+    </div>
+    <!-- Product Section -->
+    <section class="product-section">
+        <div class="product-container">
+            <div class="product-grid">
+                <!-- Image Gallery -->
+                <div class="gallery-section">
+                    <div class="main-image" id="mainImage">
+                        <img id="mainProductImage" src="" alt="Product Image">
+                    </div>
+
+                    <div class="thumbnail-grid" id="thumbnailGrid"></div>
+
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info">
+                    <span class="product-badge">New Arrival</span>
+                    <h1 class="product-title" id="productTitle"></h1>
+
+                    <div class="product-price" id="productPrice"></div>
+
+
+                    <p class="product-description" id="productDescription"></p>
+
+                    <!-- Quantity -->
+                    <div class="quantity-section">
+                        <label class="option-label">Quantity</label>
+                        <div class="quantity-selector">
+                            <button class="qty-btn" onclick="updateQuantity(-1)">−</button>
+                            <input type="number" class="qty-input" id="quantity" value="1" min="1" max="10" readonly>
+                            <button class="qty-btn" onclick="updateQuantity(1)">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button class="add-to-cart-btn" onclick="addToCart()">
+                            <i class="bi bi-bag me-2"></i>Add to Cart
+                        </button>
+                    </div>
+
+                    <!-- Features -->
+                    <ul class="features-list">
+                        <li>
+                            <i class="bi bi-truck"></i>
+                            Free shipping on orders over $500
+                        </li>
+                        <li>
+                            <i class="bi bi-shield-check"></i>
+                            Certificate of authenticity included
+                        </li>
+                        <li>
+                            <i class="bi bi-arrow-clockwise"></i>
+                            30-day return policy
+                        </li>
+                        <li>
+                            <i class="bi bi-gem"></i>
+                            Lifetime warranty on craftsmanship
+                        </li>
+                    </ul>
+
+                    <!-- Accordion -->
+                    <div class="accordion-custom">
+
+                        <div class="accordion-item-custom">
+                            <div class="accordion-header-custom" onclick="toggleAccordion(this)">
+                                <span class="accordion-title">Shipping & Returns</span>
+                                <i class="bi bi-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content-custom">
+                                <div class="accordion-body">
+                                    <p><strong>Shipping:</strong></p>
+                                    <p style="margin-top: 8px;">Free standard shipping on orders over $500. Express shipping available at checkout. All orders are fully insured and require signature upon delivery.</p>
+                                    <p style="margin-top: 16px;"><strong>Returns:</strong></p>
+                                    <p style="margin-top: 8px;">We offer a 30-day return policy for all jewelry purchases. Items must be in original condition with all certificates and packaging. Custom orders are non-refundable.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item-custom">
+                            <div class="accordion-header-custom" onclick="toggleAccordion(this)">
+                                <span class="accordion-title">Care Instructions</span>
+                                <i class="bi bi-chevron-down accordion-icon"></i>
+                            </div>
+                            <div class="accordion-content-custom">
+                                <div class="accordion-body">
+                                    <ul style="padding-left: 20px;">
+                                        <li>Clean regularly with mild soap and warm water</li>
+                                        <li>Store in a soft cloth pouch when not wearing</li>
+                                        <li>Remove before swimming or exercising</li>
+                                        <li>Have professionally cleaned annually</li>
+                                        <li>Avoid contact with harsh chemicals and perfumes</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <gara-footer></gara-footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    // Loader
+    document.addEventListener("DOMContentLoaded", function () {
+        setTimeout(function () {
+            document.getElementById("loader").style.opacity = "0";
+
+            setTimeout(function () {
+                document.getElementById("loader").style.display = "none";
+                document.getElementById("main-content").style.opacity = "1";
+            }, 600);
+        }, 800);
+    });
+
+    // Change main image
+    function changeImage(thumbnail, imageUrl) {
+        document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+        thumbnail.classList.add('active');
+        document.querySelector('#mainImage img').src = imageUrl;
+    }
+
+    // Select option
+    function selectOption(button) {
+        if (button.classList.contains('unavailable')) return;
+
+        const parent = button.parentElement;
+        parent.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+    }
+
+    // Update quantity
+    function updateQuantity(change) {
+        const input = document.getElementById('quantity');
+        let value = parseInt(input.value) + change;
+
+        if (value < 1) value = 1;
+        if (value > 10) value = 10;
+
+        input.value = value;
+    }
+
+    // Toggle wishlist
+    function toggleWishlist() {
+        const btn = document.getElementById('wishlistBtn');
+        const icon = btn.querySelector('i');
+
+        btn.classList.toggle('active');
+
+        if (btn.classList.contains('active')) {
+            icon.classList.remove('bi-heart');
+            icon.classList.add('bi-heart-fill');
+            showNotification('Added to wishlist');
+        } else {
+            icon.classList.remove('bi-heart-fill');
+            icon.classList.add('bi-heart');
+            showNotification('Removed from wishlist');
+        }
+    }
+
+    // Add to cart
+    function addToCart() {
+        const quantity = document.getElementById('quantity').value;
+        const size = document.querySelector('.size-options .option-btn.active').textContent;
+        const metal = document.querySelector('.metal-options .option-btn.active').textContent;
+
+        showNotification(`Added ${quantity} item(s) to cart - Size ${size}, ${metal}`);
+
+        // Update cart badge
+        const badge = document.querySelector('.cart-badge');
+        const currentCount = parseInt(badge.textContent);
+        badge.textContent = currentCount + parseInt(quantity);
+    }
+
+    // Toggle accordion
+    function toggleAccordion(header) {
+        const content = header.nextElementSibling;
+        const icon = header.querySelector('.accordion-icon');
+
+        // Close all other accordions
+        document.querySelectorAll('.accordion-content-custom').forEach(item => {
+            if (item !== content) {
+                item.classList.remove('show');
+                item.previousElementSibling.querySelector('.accordion-icon').classList.remove('rotate');
+            }
+        });
+
+        // Toggle current accordion
+        content.classList.toggle('show');
+        icon.classList.toggle('rotate');
+    }
+
+    // Show notification
+    function showNotification(message) {
+        // Remove existing notification if any
+        const existing = document.querySelector('.notification');
+        if (existing) existing.remove();
+
+        const notification = document.createElement('div');
+        notification.className = 'notification';
+        notification.innerHTML = `
+            <i class="bi bi-check-circle me-2"></i>
+            ${message}
+        `;
+        notification.style.cssText = `
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #222;
+            color: #fff;
+            padding: 16px 24px;
+            border-radius: 4px;
+            font-size: 14px;
+            z-index: 10000;
+            animation: slideIn 0.3s ease-out;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+        `;
+
+        document.body.appendChild(notification);
+
+        setTimeout(() => {
+            notification.style.animation = 'slideOut 0.3s ease-out';
+            setTimeout(() => notification.remove(), 300);
+        }, 3000);
+    }
+
+    // Add animations
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+    `;
+    document.head.appendChild(style);
+
+    // Zoom on main image click
+    document.getElementById('mainImage').addEventListener('click', function() {
+        const img = this.querySelector('img');
+
+        // Create fullscreen overlay
+        const overlay = document.createElement('div');
+        overlay.style.cssText = `
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: zoom-out;
+            animation: fadeIn 0.3s ease;
+        `;
+
+        const zoomedImg = document.createElement('img');
+        zoomedImg.src = img.src;
+        zoomedImg.style.cssText = `
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+            animation: zoomIn 0.3s ease;
+        `;
+
+        overlay.appendChild(zoomedImg);
+        document.body.appendChild(overlay);
+
+        // Close on click
+        overlay.addEventListener('click', function() {
+            this.style.animation = 'fadeOut 0.3s ease';
+            setTimeout(() => this.remove(), 300);
+        });
+
+        // Add zoom animations
+        const zoomStyle = document.createElement('style');
+        zoomStyle.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+            @keyframes fadeOut {
+                from { opacity: 1; }
+                to { opacity: 0; }
+            }
+            @keyframes zoomIn {
+                from { transform: scale(0.8); opacity: 0; }
+                to { transform: scale(1); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(zoomStyle);
+    });
+
+    // Keyboard navigation for quantity
+    document.getElementById('quantity').addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            updateQuantity(1);
+        } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            updateQuantity(-1);
+        }
+    });
+
+    // Related products click
+    document.querySelectorAll('.related-grid .product-card').forEach(card => {
+        card.addEventListener('click', function() {
+            showNotification('Loading product details...');
+            // In real implementation: window.location.href = 'product-details.html?id=...';
+        });
+    });
+
+    // Add scroll-to-top button when scrolling
+    let scrollTopBtn = null;
+
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+            if (!scrollTopBtn) {
+                scrollTopBtn = document.createElement('button');
+                scrollTopBtn.innerHTML = '<i class="bi bi-arrow-up"></i>';
+                scrollTopBtn.style.cssText = `
+                    position: fixed;
+                    bottom: 30px;
+                    left: 30px;
+                    width: 50px;
+                    height: 50px;
+                    background-color: #222;
+                    color: #fff;
+                    border: none;
+                    border-radius: 50%;
+                    font-size: 20px;
+                    cursor: pointer;
+                    z-index: 1000;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    transition: all 0.3s ease;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                `;
+
+                scrollTopBtn.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                    this.style.boxShadow = '0 6px 16px rgba(0,0,0,0.3)';
+                });
+
+                scrollTopBtn.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = '0 4px 12px rgba(0,0,0,0.2)';
+                });
+
+                scrollTopBtn.addEventListener('click', function() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+
+                document.body.appendChild(scrollTopBtn);
+            }
+        } else {
+            if (scrollTopBtn) {
+                scrollTopBtn.remove();
+                scrollTopBtn = null;
+            }
+        }
+    });
+
+    // Add share functionality
+    const shareBtn = document.createElement('button');
+    shareBtn.innerHTML = '<i class="bi bi-share"></i>';
+    shareBtn.style.cssText = `
+        position: fixed;
+        bottom: 90px;
+        left: 30px;
+        width: 50px;
+        height: 50px;
+        background-color: #fff;
+        color: #222;
+        border: 1px solid #ccc;
+        border-radius: 50%;
+        font-size: 20px;
+        cursor: pointer;
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    `;
+
+    shareBtn.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-5px)';
+        this.style.boxShadow = '0 6px 16px rgba(0,0,0,0.2)';
+        this.style.backgroundColor = '#222';
+        this.style.color = '#fff';
+    });
+
+    shareBtn.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0)';
+        this.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
+        this.style.backgroundColor = '#fff';
+        this.style.color = '#222';
+    });
+
+    shareBtn.addEventListener('click', function() {
+        if (navigator.share) {
+            navigator.share({
+                title: 'Eternal Diamond Ring - GA•RA Jewelry',
+                text: 'Check out this beautiful ring from GA•RA Jewelry!',
+                url: window.location.href
+            }).then(() => {
+                showNotification('Thanks for sharing!');
+            }).catch(() => {
+                copyToClipboard();
+            });
+        } else {
+            copyToClipboard();
+        }
+    });
+
+    function copyToClipboard() {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+            showNotification('Link copied to clipboard!');
+        });
+    }
+
+    document.body.appendChild(shareBtn);
+
+    // Lazy load images on scroll
+    const lazyImages = document.querySelectorAll('img');
+    const imageObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const img = entry.target;
+                img.src = img.src; // Force reload if needed
+                observer.unobserve(img);
+            }
+        });
+    });
+
+    lazyImages.forEach(img => imageObserver.observe(img));
+</script>
+<script src="assets/js/product-details.js"></script>
+
+</body>
+</html>
