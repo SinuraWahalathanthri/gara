@@ -24,15 +24,6 @@ import java.util.List;
 
 @Path("/products")
 public class ProductController {
-    @Path("/advanced-search")
-    @POST
-    @Consumes(MediaType.APPLICATION_JSON)
-    @Produces(MediaType.APPLICATION_JSON)
-    public Response loadAdvancedSearchData(String requestData) {
-        JsonObject requestObject = AppUtil.GSON.fromJson(requestData, JsonObject.class);
-        String responseJson = new ProductService().loadAdvancedSearchData(requestObject);
-        return Response.ok().entity(responseJson).build();
-    }
 
     @Path("/{productId}/upload-images")
     @PUT
@@ -117,5 +108,22 @@ public class ProductController {
         return Response.ok(responseJson).build();
     }
 
+    @Path("/public/advanced-search")
+    @GET
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response advancedSearch(
+            @QueryParam("q") String q,
+            @QueryParam("categoryId") Integer categoryId,
+            @QueryParam("metalTypeId") Integer metalTypeId,
+            @QueryParam("stoneTypeId") Integer stoneTypeId,
+            @QueryParam("karatId") Integer karatId,
+            @QueryParam("minPrice") Double minPrice,
+            @QueryParam("maxPrice") Double maxPrice
+    ) {
+        String json = new ProductService().advancedSearch(
+                q, categoryId, metalTypeId, stoneTypeId, karatId, minPrice, maxPrice
+        );
+        return Response.ok(json).build();
+    }
 
 }

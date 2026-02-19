@@ -9,7 +9,6 @@ public class ProductDTO implements Serializable {
     private String title;
     private String description;
 
-    // Relations (ID + name)
     private int categoryId;
     private String categoryName;
 
@@ -32,10 +31,8 @@ public class ProductDTO implements Serializable {
     private int qty;
     private double weight;
 
-    // Images
     private List<String> images;
 
-    // Stock summary (optional)
     private Set<StockDTO> stocks;
 
     public int getProductId() {

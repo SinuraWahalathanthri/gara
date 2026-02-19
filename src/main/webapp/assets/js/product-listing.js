@@ -251,7 +251,7 @@ async function uploadProductImages(productId) {
             const data = await response.json();
             if (data.status) {
                 Notiflix.Report.success(
-                    'SmartTrade',
+                    "GA•RA Jewelry",
                     data.message,
                     'Okay'
                 );
@@ -283,12 +283,18 @@ async function loadAllProducts() {
         const grid = document.querySelector(".product-grid");
         grid.innerHTML = "";
 
+        let inStockCount = 0;
+        let outOfStockCount = 0;
+
         data.products.forEach(p => {
             grid.innerHTML += createProductCard(p);
+            if (p.qty > 0) inStockCount++;
+            else outOfStockCount++;
         });
 
-        // stats
         document.querySelectorAll(".stat-value")[0].innerText = data.total;
+        document.querySelectorAll(".stat-value")[1].innerText = inStockCount;
+        document.querySelectorAll(".stat-value")[2].innerText = outOfStockCount;
 
     } catch (e) {
         console.error(e);
@@ -296,25 +302,35 @@ async function loadAllProducts() {
     }
 }
 
+
 function createProductCard(p) {
+    const NO_IMAGE = "assets/images/no-image.png";
+    const isOutOfStock = p.qty <= 0;
+
     return `
     <div class="product-card">
-        <img src="${p.image || 'assets/img/placeholder.jpg'}"
-             class="product-image" alt="Product">
+        <img 
+            src="${p.image || NO_IMAGE}" 
+            class="product-image" 
+            alt="Product"
+            onerror="this.onerror=null;this.src='${NO_IMAGE}';"
+        >
 
         <div class="product-info">
             <div class="product-title">${p.title}</div>
-            <div class="product-details">Category: ${p.category}</div>
-            <div class="product-details">Metal: ${p.metal}</div>
-            <div class="product-details">Weight: ${p.weight} g</div>
-            <div class="product-details">Stock: ${p.qty} units</div>
-            <div class="product-price">Rs ${Number(p.price).toLocaleString()}</div>
+            <div class="product-details">Category: ${p.category || ''}</div>
+            <div class="product-details">Metal: ${p.metal || ''}</div>
+            <div class="product-details">Weight: ${p.weight || 0} g</div>
+            <div class="product-details">
+                Stock: ${p.qty} 
+                ${isOutOfStock ? '<span class="out-of-stock">(Out of Stock)</span>' : ''}
+            </div>
+            <div class="product-price">Rs ${Number(p.price || 0).toLocaleString()}</div>
 
             <div class="product-actions">
-                <button class="action-btn" onclick="editProduct(${p.productId})">Edit</button>
-                <button class="action-btn delete" onclick="deleteProduct(${p.productId})">Delete</button>
+                <button class="action-btn edit-btn" ${isOutOfStock ? 'disabled' : ''} onclick="editProduct(${p.productId})">Edit</button>
+                <button class="action-btn delete-btn" ${isOutOfStock ? 'disabled' : ''} onclick="deleteProduct(${p.productId})">Delete</button>
             </div>
         </div>
     </div>`;
 }
-

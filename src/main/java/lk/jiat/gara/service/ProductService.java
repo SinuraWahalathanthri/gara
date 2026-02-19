@@ -23,71 +23,6 @@ public class ProductService {
     private final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy MMMM dd");
     private static final int MAX_RESULT = 6;
 
-    // make method for the advanced search mechanism
-    public String loadAdvancedSearchData(JsonObject requestObject) {
-
-        JsonObject responseObject = new JsonObject();
-        Session session = HibernateUtil.getSessionFactory().openSession();
-
-        StringBuilder hql = new StringBuilder(
-                "SELECT s FROM Stock s " +
-                        "JOIN s.product p " +
-                        "JOIN p.category c " +
-                        "JOIN p.condition con " +
-                        "JOIN p.metalType mt " +
-                        "WHERE 1=1 "
-        );
-
-        Map<String, Object> params = new HashMap<>();
-
-        if (requestObject.has("categoryId")) {
-            hql.append(" AND c.id = :categoryId ");
-            params.put("categoryId", requestObject.get("categoryId").getAsInt());
-        }
-
-        if (requestObject.has("conditionId")) {
-            hql.append(" AND con.id = :conditionId ");
-            params.put("conditionId", requestObject.get("conditionId").getAsInt());
-        }
-
-        if (requestObject.has("metalTypeId")) {
-            hql.append(" AND mt.id = :metalTypeId ");
-            params.put("metalTypeId", requestObject.get("metalTypeId").getAsInt());
-        }
-
-        if (requestObject.has("priceStart") && requestObject.has("priceEnd")) {
-            hql.append(" AND s.price BETWEEN :start AND :end ");
-            params.put("start", requestObject.get("priceStart").getAsDouble());
-            params.put("end", requestObject.get("priceEnd").getAsDouble());
-        }
-
-        hql.append(" ORDER BY s.id DESC ");
-
-        Query<Stock> query = session.createQuery(hql.toString(), Stock.class);
-        params.forEach(query::setParameter);
-
-        query.setMaxResults(MAX_RESULT);
-
-        List<ProductDTO> products = new ArrayList<>();
-
-        for (Stock s : query.getResultList()) {
-            Product p = s.getProduct();
-
-            ProductDTO dto = new ProductDTO();
-            dto.setProductId(p.getId());
-            dto.setTitle(p.getTitle());
-            dto.setImages(p.getImages());
-            dto.setCategoryName(p.getCategory().getValue());
-            dto.setConditionName(p.getCondition().getValue());
-
-            products.add(dto);
-        }
-
-        responseObject.add("productList", AppUtil.GSON.toJsonTree(products));
-        session.close();
-        return AppUtil.GSON.toJson(responseObject);
-    }
-
     public Product getProductById(int id) {
         Session hibernateSession = HibernateUtil.getSessionFactory().openSession();
         Product product = hibernateSession.find(Product.class, id);
@@ -101,7 +36,6 @@ public class ProductService {
         boolean status = false;
         String message = "";
 
-        // ================= VALIDATIONS =================
         if (productDTO.getCategoryId() <= 0) {
             message = "Please select a valid jewelry category!";
         } else if (productDTO.getTypeId() <= 0) {
@@ -126,7 +60,6 @@ public class ProductService {
             message = "Quantity must be greater than 0!";
         } else {
 
-            // ================= ADMIN SESSION CHECK =================
             HttpSession httpSession = request.getSession(false);
 
             if (httpSession == null || httpSession.getAttribute("admin") == null) {
@@ -137,7 +70,6 @@ public class ProductService {
                 Transaction transaction = hibernateSession.beginTransaction();
 
                 try {
-                    // ================= LOAD MASTER DATA =================
                     Category category = hibernateSession.find(Category.class, productDTO.getCategoryId());
                     Type type = hibernateSession.find(Type.class, productDTO.getTypeId());
                     MetalType metalType = hibernateSession.find(MetalType.class, productDTO.getMetalTypeId());
@@ -151,7 +83,6 @@ public class ProductService {
                         message = "Invalid master data found. Please refresh and try again!";
 
                     } else {
-                        // ================= CREATE PRODUCT =================
                         Product product = new Product();
                         product.setTitle(productDTO.getTitle());
                         product.setDescription(productDTO.getDescription());
@@ -163,7 +94,6 @@ public class ProductService {
                         product.setCondition(condition);
                         product.setWeight(productDTO.getWeight());
 
-                        // ================= CREATE STOCK =================
                         Stock stock = new Stock();
                         stock.setProduct(product);
                         stock.setPrice(productDTO.getPrice());
@@ -176,7 +106,6 @@ public class ProductService {
 
                         stock.setStatus(activeStatus);
 
-                        // ================= SAVE =================
                         try {
                             hibernateSession.persist(product);
                             hibernateSession.persist(stock);
@@ -253,7 +182,6 @@ public class ProductService {
             obj.addProperty("qty", s.getQty());
             obj.addProperty("price", s.getPrice());
 
-            // ✅ IMAGE FROM product_images
             if (p.getImages() != null && !p.getImages().isEmpty()) {
                 obj.addProperty("image", p.getImages().get(0));
             } else {
@@ -334,11 +262,16 @@ public class ProductService {
         Product p = stock.getProduct();
 
         JsonObject obj = new JsonObject();
-        obj.addProperty("id", p.getId());
+        obj.addProperty("productId", p.getId());
+
+        obj.addProperty("stockId", stock.getId());
+        obj.addProperty("qty", stock.getQty());
+
         obj.addProperty("title", p.getTitle());
         obj.addProperty("description", p.getDescription());
         obj.addProperty("price", stock.getPrice());
         obj.addProperty("weight", p.getWeight());
+
 
         obj.addProperty("category", p.getCategory().getValue());
         obj.addProperty("metalType", p.getMetalType().getValue());
@@ -403,5 +336,72 @@ public class ProductService {
         return AppUtil.GSON.toJson(response);
     }
 
+    public String advancedSearch(
+            String q,
+            Integer categoryId,
+            Integer metalTypeId,
+            Integer stoneTypeId,
+            Integer karatId,
+            Double minPrice,
+            Double maxPrice
+    ) {
+        Session session = HibernateUtil.getSessionFactory().openSession();
+
+        StringBuilder hql = new StringBuilder(
+                "SELECT s FROM Stock s JOIN s.product p WHERE s.qty > 0 "
+        );
+
+        if (q != null && !q.isBlank()) {
+            hql.append("AND LOWER(p.title) LIKE :q ");
+        }
+        if (categoryId != null && categoryId > 0) {
+            hql.append("AND p.category.id = :categoryId ");
+        }
+        if (metalTypeId != null && metalTypeId > 0) {
+            hql.append("AND p.metalType.id = :metalTypeId ");
+        }
+        if (stoneTypeId != null && stoneTypeId > 0) {
+            hql.append("AND p.stoneType.id = :stoneTypeId ");
+        }
+        if (karatId != null && karatId > 0) {
+            hql.append("AND p.karat.id = :karatId ");
+        }
+        if (minPrice != null) {
+            hql.append("AND s.price >= :minPrice ");
+        }
+        if (maxPrice != null) {
+            hql.append("AND s.price <= :maxPrice ");
+        }
+
+        Query<Stock> query = session.createQuery(hql.toString(), Stock.class);
+
+        if (q != null && !q.isBlank()) query.setParameter("q", "%" + q.toLowerCase() + "%");
+        if (categoryId != null && categoryId > 0) query.setParameter("categoryId", categoryId);
+        if (metalTypeId != null && metalTypeId > 0) query.setParameter("metalTypeId", metalTypeId);
+        if (stoneTypeId != null && stoneTypeId > 0) query.setParameter("stoneTypeId", stoneTypeId);
+        if (karatId != null && karatId > 0) query.setParameter("karatId", karatId);
+        if (minPrice != null) query.setParameter("minPrice", minPrice);
+        if (maxPrice != null) query.setParameter("maxPrice", maxPrice);
+
+        List<Stock> list = query.getResultList();
+
+        JsonArray arr = new JsonArray();
+        for (Stock s : list) {
+            Product p = s.getProduct();
+            JsonObject obj = new JsonObject();
+            obj.addProperty("productId", p.getId());
+            obj.addProperty("title", p.getTitle());
+            obj.addProperty("category", p.getCategory().getValue());
+            obj.addProperty("price", s.getPrice());
+            obj.addProperty("image", p.getImages() != null && !p.getImages().isEmpty() ? p.getImages().get(0) : "");
+            arr.add(obj);
+        }
+
+        JsonObject res = new JsonObject();
+        res.add("products", arr);
+
+        session.close();
+        return AppUtil.GSON.toJson(res);
+    }
 
 }

@@ -1,4 +1,3 @@
-// ================= LOADER =================
 window.addEventListener("load", async () => {
     Notiflix.Loading.pulse("Data is loading", {
         clickToClose: false,
@@ -13,7 +12,6 @@ window.addEventListener("load", async () => {
     }
 });
 
-// ================= SECTION SWITCH =================
 function showSection(event, sectionName) {
     event.preventDefault();
 
@@ -44,7 +42,6 @@ function showSection(event, sectionName) {
     event.target.closest('.nav-link-custom').classList.add('active');
 }
 
-// ================= LOAD USER =================
 async function loadUserData() {
     try {
         const response = await fetch("api/profiles/user-profile", {
@@ -54,14 +51,12 @@ async function loadUserData() {
         const data = await response.json();
         console.log("PROFILE RESPONSE:", data);
 
-        // Header user info
         document.getElementById("userName").innerText =
             `${data.user.firstName} ${data.user.lastName}`;
         document.getElementById("userEmail").innerText = data.user.email;
         document.getElementById("userAvatar").innerText =
             data.user.firstName.charAt(0) + data.user.lastName.charAt(0);
 
-        // Form fields
         document.getElementById("firstName").value = data.user.firstName;
         document.getElementById("lastName").value = data.user.lastName;
         document.getElementById("lineOne").value = data.user.lineOne ?? "";
@@ -76,7 +71,6 @@ async function loadUserData() {
     }
 }
 
-// ================= SAVE PROFILE =================
 async function saveChanges() {
     const choice = await new Promise(resolve => {
         Notiflix.Confirm.show(
@@ -84,8 +78,8 @@ async function saveChanges() {
             'Do you want to update the current address or add this as a new address?',
             'Update Current',
             'Add New',
-            () => resolve(false), // update
-            () => resolve(true)   // add new
+            () => resolve(false),
+            () => resolve(true)
         );
     });
 
@@ -122,7 +116,7 @@ async function submitProfile(addAsNew) {
             const data = await response.json();
             if (data.status) {
                 Notiflix.Report.success(
-                    'SmartTrade',
+                    "GA•RA Jewelry",
                     data.message,
                     'Okay'
                 );
@@ -146,7 +140,6 @@ async function submitProfile(addAsNew) {
     }
 }
 
-// ================= CITIES =================
 async function getCities() {
     try {
         const response = await fetch("api/data/cities");
@@ -167,7 +160,6 @@ async function getCities() {
     }
 }
 
-// ================= ADDRESSES =================
 // async function loadAddress() {
 //     try {
 //         const response = await fetch("api/profiles/addresses");
@@ -225,9 +217,6 @@ async function loadAddresses() {
     renderAddresses(data.addresses);
 }
 
-
-// ================= LOGOUT =================
-
 async function signOut() {
     Notiflix.Loading.pulse("Wait...", {
         clickToClose: false,
@@ -241,7 +230,7 @@ async function signOut() {
         });
         if (response.ok) {
             Notiflix.Report.success(
-                'SmartTrade',
+                "GA•RA Jewelry",
                 "Logout successful",
                 'Okay', // button title
                 () => {

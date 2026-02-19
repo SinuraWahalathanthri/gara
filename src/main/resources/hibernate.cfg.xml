@@ -29,6 +29,7 @@
       <mapping class="lk.jiat.gara.entity.OrderItem"/>
       <mapping class="lk.jiat.gara.entity.DeliveryType"/>
       <mapping class="lk.jiat.gara.entity.Admin"/>
+      <mapping class="lk.jiat.gara.entity.Cart"/>
 
   </session-factory>
 </hibernate-configuration>

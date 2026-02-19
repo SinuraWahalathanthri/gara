@@ -37,12 +37,6 @@ class GaraHeader extends HTMLElement {
                     <label class="filter-label">Category</label>
                     <select class="filter-select" id="categoryFilter">
                         <option value="">All Categories</option>
-                        <option value="rings">Rings</option>
-                        <option value="necklaces">Necklaces</option>
-                        <option value="bracelets">Bracelets</option>
-                        <option value="earrings">Earrings</option>
-                        <option value="pendants">Pendants</option>
-                        <option value="anklets">Anklets</option>
                     </select>
                 </div>
 
@@ -51,11 +45,6 @@ class GaraHeader extends HTMLElement {
                     <label class="filter-label">Metal Type</label>
                     <select class="filter-select" id="metalTypeFilter">
                         <option value="">All Metals</option>
-                        <option value="gold">Gold</option>
-                        <option value="silver">Silver</option>
-                        <option value="platinum">Platinum</option>
-                        <option value="rose-gold">Rose Gold</option>
-                        <option value="white-gold">White Gold</option>
                     </select>
                 </div>
 
@@ -64,13 +53,6 @@ class GaraHeader extends HTMLElement {
                     <label class="filter-label">Stone Type</label>
                     <select class="filter-select" id="stoneTypeFilter">
                         <option value="">All Stones</option>
-                        <option value="diamond">Diamond</option>
-                        <option value="ruby">Ruby</option>
-                        <option value="sapphire">Sapphire</option>
-                        <option value="emerald">Emerald</option>
-                        <option value="pearl">Pearl</option>
-                        <option value="topaz">Topaz</option>
-                        <option value="amethyst">Amethyst</option>
                     </select>
                 </div>
 
@@ -79,11 +61,6 @@ class GaraHeader extends HTMLElement {
                     <label class="filter-label">Karat</label>
                     <select class="filter-select" id="karatFilter">
                         <option value="">All Karats</option>
-                        <option value="10k">10K</option>
-                        <option value="14k">14K</option>
-                        <option value="18k">18K</option>
-                        <option value="22k">22K</option>
-                        <option value="24k">24K</option>
                     </select>
                 </div>
 
@@ -96,47 +73,46 @@ class GaraHeader extends HTMLElement {
                     </div>
                     <div class="price-slider-container">
                         <div class="price-slider-track" id="priceSliderTrack"></div>
-                        <input 
-                            type="range" 
-                            id="minPriceSlider" 
-                            min="0" 
-                            max="10000" 
-                            value="0" 
-                            step="100"
-                        >
-                        <input 
-                            type="range" 
-                            id="maxPriceSlider" 
-                            min="0" 
-                            max="10000" 
-                            value="10000" 
-                            step="100"
-                        >
+                        <input type="range" 
+    id="minPriceSlider" 
+    min="0" 
+    max="500000" 
+    value="0" 
+    step="100"
+/>
+<input 
+    type="range" 
+    id="maxPriceSlider" 
+    min="0" 
+    max="500000" 
+    value="500000" 
+    step="100"
+/>
                     </div>
                     <div class="price-inputs">
                         <div class="price-input-group">
                             <label class="filter-label" style="font-size: 11px;">Min Price</label>
                             <input 
-                                type="number" 
-                                class="price-input" 
-                                id="minPriceInput"
-                                value="0"
-                                min="0"
-                                max="10000"
-                                step="100"
-                            >
+    type="number" 
+    class="price-input" 
+    id="minPriceInput"
+    value="0"
+    min="0"
+    max="500000"
+    step="100"
+/>
                         </div>
                         <div class="price-input-group">
                             <label class="filter-label" style="font-size: 11px;">Max Price</label>
                             <input 
-                                type="number" 
-                                class="price-input" 
-                                id="maxPriceInput"
-                                value="10000"
-                                min="0"
-                                max="10000"
-                                step="100"
-                            >
+    type="number" 
+    class="price-input" 
+    id="maxPriceInput"
+    value="500000"
+    min="0"
+    max="500000"
+    step="100"
+/>
                         </div>
                     </div>
                 </div>
@@ -183,7 +159,7 @@ class GaraHeader extends HTMLElement {
             <div style="position: relative;">
                 <button class="icon-btn" id="mobileCartBtn">
                     <i class="bi bi-bag"></i>
-                    <span class="cart-badge">3</span>
+                 <span class="cart-badge" id="mobile-cart-badge">0</span>
                 </button>
                 <!-- Cart Dropdown -->
                 <div class="cart-dropdown" id="mobileCartDropdown">
@@ -191,61 +167,15 @@ class GaraHeader extends HTMLElement {
                         <span class="cart-title">Shopping Cart</span>
                         <span class="cart-count">3 Items</span>
                     </div>
-                    <div class="cart-items">
-                        <div class="cart-item">
-                            <div class="cart-item-image">
-                                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=200" alt="Product">
-                            </div>
-                            <div class="cart-item-info">
-                                <div class="cart-item-name">Eternal Diamond Ring</div>
-                                <div class="cart-item-details">Size 7, White Gold</div>
-                                <div class="cart-item-bottom">
-                                    <span class="cart-item-price">$2,450</span>
-                                    <button class="cart-item-remove" onclick="removeCartItem(this)">
-                                        <i class="bi bi-trash"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="cart-item">
-                            <div class="cart-item-image">
-                                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=200" alt="Product">
-                            </div>
-                            <div class="cart-item-info">
-                                <div class="cart-item-name">Luxe Gold Pendant</div>
-                                <div class="cart-item-details">18k Yellow Gold</div>
-                                <div class="cart-item-bottom">
-                                    <span class="cart-item-price">$1,890</span>
-                                    <button class="cart-item-remove" onclick="removeCartItem(this)">
-                                        <i class="bi bi-trash"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="cart-item">
-                            <div class="cart-item-image">
-                                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=200" alt="Product">
-                            </div>
-                            <div class="cart-item-info">
-                                <div class="cart-item-name">Pearl Elegance</div>
-                                <div class="cart-item-details">Natural Pearls</div>
-                                <div class="cart-item-bottom">
-                                    <span class="cart-item-price">$890</span>
-                                    <button class="cart-item-remove" onclick="removeCartItem(this)">
-                                        <i class="bi bi-trash"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                   <div class="cart-items" id="mobile-header-cart-items"></div>
                     <div class="cart-footer">
                         <div class="cart-subtotal">
                             <span class="cart-subtotal-label">Subtotal:</span>
                             <span class="cart-subtotal-amount">$5,230</span>
                         </div>
                         <div class="cart-actions">
-                            <a href="#" class="cart-btn cart-btn-primary">View Cart</a>
-                            <a href="#" class="cart-btn cart-btn-secondary">Checkout</a>
+                            <a href="cart.html" class="cart-btn cart-btn-primary">View Cart</a>
+                            <a href="checkout.html" class="cart-btn cart-btn-secondary">Checkout</a>
                         </div>
                     </div>
                 </div>
@@ -333,7 +263,7 @@ class GaraHeader extends HTMLElement {
             <div style="position: relative;">
                 <button class="icon-btn" id="cartBtn">
                     <i class="bi bi-bag"></i>
-                    <span class="cart-badge">3</span>
+                   <span class="cart-badge" id="cart-badge">0</span>
                 </button>
                 <!-- Cart Dropdown -->
                 <div class="cart-dropdown" id="cartDropdown">
@@ -341,61 +271,15 @@ class GaraHeader extends HTMLElement {
                         <span class="cart-title">Shopping Cart</span>
                         <span class="cart-count">3 Items</span>
                     </div>
-                    <div class="cart-items">
-                        <div class="cart-item">
-                            <div class="cart-item-image">
-                                <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=200" alt="Product">
-                            </div>
-                            <div class="cart-item-info">
-                                <div class="cart-item-name">Eternal Diamond Ring</div>
-                                <div class="cart-item-details">Size 7, White Gold</div>
-                                <div class="cart-item-bottom">
-                                    <span class="cart-item-price">$2,450</span>
-                                    <button class="cart-item-remove" onclick="removeCartItem(this)">
-                                        <i class="bi bi-trash"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="cart-item">
-                            <div class="cart-item-image">
-                                <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=200" alt="Product">
-                            </div>
-                            <div class="cart-item-info">
-                                <div class="cart-item-name">Luxe Gold Pendant</div>
-                                <div class="cart-item-details">18k Yellow Gold</div>
-                                <div class="cart-item-bottom">
-                                    <span class="cart-item-price">$1,890</span>
-                                    <button class="cart-item-remove" onclick="removeCartItem(this)">
-                                        <i class="bi bi-trash"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="cart-item">
-                            <div class="cart-item-image">
-                                <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=200" alt="Product">
-                            </div>
-                            <div class="cart-item-info">
-                                <div class="cart-item-name">Pearl Elegance</div>
-                                <div class="cart-item-details">Natural Pearls</div>
-                                <div class="cart-item-bottom">
-                                    <span class="cart-item-price">$890</span>
-                                    <button class="cart-item-remove" onclick="removeCartItem(this)">
-                                        <i class="bi bi-trash"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                   <div class="cart-items" id="header-cart-items"></div>
                     <div class="cart-footer">
                         <div class="cart-subtotal">
                             <span class="cart-subtotal-label">Subtotal:</span>
                             <span class="cart-subtotal-amount">$5,230</span>
                         </div>
                         <div class="cart-actions">
-                            <a href="#" class="cart-btn cart-btn-primary">View Cart</a>
-                            <a href="#" class="cart-btn cart-btn-secondary">Checkout</a>
+                            <a href="cart.html" class="cart-btn cart-btn-primary">View Cart</a>
+                            <a href="checkout.html" class="cart-btn cart-btn-secondary">Checkout</a>
                         </div>
                     </div>
                 </div>
@@ -407,10 +291,59 @@ class GaraHeader extends HTMLElement {
 
         this.initEvents();
         this.initSearchFunctionality();
+        this.updateCartUI([]);
+    }
+
+    updateCartUI(cartItems = []) {
+        const desktopCart = this.querySelector("#header-cart-items");
+        const mobileCart = this.querySelector("#mobile-header-cart-items");
+
+        const renderItems = (container) => {
+            if (!container) return;
+
+            container.innerHTML = "";
+
+            if (cartItems.length === 0) {
+                container.innerHTML = `
+                <div class="cart-empty">
+                    <p>Your cart is empty</p>
+                </div>
+            `;
+            } else {
+                cartItems.forEach(item => {
+                    container.innerHTML += `
+                    <div class="cart-item">
+                        <span>${item.name}</span>
+                        <span>$${item.price.toLocaleString()}</span>
+                    </div>
+                `;
+                });
+            }
+        };
+
+        renderItems(desktopCart);
+        renderItems(mobileCart);
+
+        const desktopBadge = this.querySelector("#cart-badge");
+        const mobileBadge = this.querySelector("#mobile-cart-badge");
+        const desktopCountEl = this.querySelector("#cartDropdown .cart-count");
+        const mobileCountEl = this.querySelector("#mobileCartDropdown .cart-count");
+
+        const count = cartItems.length;
+        if (desktopBadge) desktopBadge.textContent = count;
+        if (mobileBadge) mobileBadge.textContent = count;
+        if (desktopCountEl) desktopCountEl.textContent = `${count} Item${count !== 1 ? 's' : ''}`;
+        if (mobileCountEl) mobileCountEl.textContent = `${count} Item${count !== 1 ? 's' : ''}`;
+
+        const subtotal = cartItems.reduce((sum, item) => sum + (item.price || 0), 0);
+        const desktopSubtotal = this.querySelector("#cartDropdown .cart-subtotal-amount");
+        const mobileSubtotal = this.querySelector("#mobileCartDropdown .cart-subtotal-amount");
+
+        if (desktopSubtotal) desktopSubtotal.textContent = `$${subtotal.toLocaleString()}`;
+        if (mobileSubtotal) mobileSubtotal.textContent = `$${subtotal.toLocaleString()}`;
     }
 
     initEvents() {
-        // USER
         const userBtn = this.querySelector("#userBtn");
         const userDropdown = this.querySelector("#userDropdown");
         const cartDropdown = this.querySelector("#cartDropdown");
@@ -422,7 +355,6 @@ class GaraHeader extends HTMLElement {
             });
         }
 
-        // CART
         const cartBtn = this.querySelector("#cartBtn");
         if (cartBtn) {
             cartBtn.addEventListener("click", () => {
@@ -431,7 +363,6 @@ class GaraHeader extends HTMLElement {
             });
         }
 
-        // MOBILE USER
         const mUserBtn = this.querySelector("#mobileUserBtn");
         const mUserDropdown = this.querySelector("#mobileUserDropdown");
         if (mUserBtn) {
@@ -440,7 +371,6 @@ class GaraHeader extends HTMLElement {
             });
         }
 
-        // MOBILE CART
         const mCartBtn = this.querySelector("#mobileCartBtn");
         const mCartDropdown = this.querySelector("#mobileCartDropdown");
         if (mCartBtn) {
@@ -449,7 +379,6 @@ class GaraHeader extends HTMLElement {
             });
         }
 
-        // AUTO CLOSE WHEN CLICK OUTSIDE
         document.addEventListener("click", (e) => {
             if (!this.contains(e.target)) {
                 userDropdown?.classList.remove("show");
@@ -459,7 +388,6 @@ class GaraHeader extends HTMLElement {
             }
         });
 
-        // Search button functionality - OPEN SEARCH OVERLAY
         this.querySelector('#searchBtn')?.addEventListener('click', () => {
             window.garaSearch.open();
         });
@@ -468,7 +396,6 @@ class GaraHeader extends HTMLElement {
             window.garaSearch.open();
         });
 
-        // Wishlist button functionality
         this.querySelector('#wishlistBtn')?.addEventListener('click', () => {
             alert('Wishlist - coming soon!');
         });
@@ -479,7 +406,6 @@ class GaraHeader extends HTMLElement {
     }
 
     initSearchFunctionality() {
-        // Create global search object
         window.garaSearch = {
             open: () => {
                 const overlay = document.getElementById('searchOverlay');
@@ -506,7 +432,6 @@ class GaraHeader extends HTMLElement {
                     return;
                 }
 
-                // Call your existing frontend search function
                 if (typeof window.searchProducts === "function") {
                     window.searchProducts(keyword);
                 } else {
@@ -516,8 +441,6 @@ class GaraHeader extends HTMLElement {
                 window.garaSearch.close();
             },
 
-
-
             quickSearch: (query) => {
                 const input = document.getElementById('searchInput');
                 input.value = query;
@@ -525,9 +448,43 @@ class GaraHeader extends HTMLElement {
                 window.garaSearch.close();
             },
 
+            applyFilters: async () => {
+                isSearching = true; // 🔴 REQUIRED
 
-            applyFilters: () => {
-                window.garaSearch.performSearch();
+                const params = new URLSearchParams();
+
+                const q = document.getElementById("searchInput").value.trim();
+                if (q) params.append("q", q);
+
+                const categoryId = document.getElementById("categoryFilter").value;
+                if (categoryId) params.append("categoryId", categoryId);
+
+                const metalTypeId = document.getElementById("metalTypeFilter").value;
+                if (metalTypeId) params.append("metalTypeId", metalTypeId);
+
+                const stoneTypeId = document.getElementById("stoneTypeFilter").value;
+                if (stoneTypeId) params.append("stoneTypeId", stoneTypeId);
+
+                const karatId = document.getElementById("karatFilter").value;
+                if (karatId) params.append("karatId", karatId);
+
+                const minPrice = Number(document.getElementById("minPriceInput").value);
+                const maxPrice = Number(document.getElementById("maxPriceInput").value);
+
+// 🔴 only apply price if user actually changed it
+                if (minPrice > 0) params.append("minPrice", minPrice);
+                if (maxPrice < 1000000) params.append("maxPrice", maxPrice); // realistic upper bound
+
+
+                const res = await fetch(`api/products/public/advanced-search?${params}`);
+                const data = await res.json();
+
+                allProducts = data.products;
+                currentPage = 1;
+
+                renderProducts();
+                renderPagination();
+                window.garaSearch.close();
             },
 
             resetFilters: () => {
@@ -552,7 +509,6 @@ class GaraHeader extends HTMLElement {
                 let minVal = parseInt(minSlider.value);
                 let maxVal = parseInt(maxSlider.value);
 
-                // Prevent sliders from crossing
                 if (minVal > maxVal - 100) {
                     minVal = maxVal - 100;
                     minSlider.value = minVal;
@@ -562,15 +518,14 @@ class GaraHeader extends HTMLElement {
                     maxSlider.value = maxVal;
                 }
 
-                // Update displays and inputs
                 minDisplay.textContent = minVal.toLocaleString();
                 maxDisplay.textContent = maxVal.toLocaleString();
                 minInput.value = minVal;
                 maxInput.value = maxVal;
 
-                // Update track position
-                const percent1 = (minVal / 10000) * 100;
-                const percent2 = (maxVal / 10000) * 100;
+                const maxRange = parseInt(maxSlider.max); // dynamic
+                const percent1 = (minVal / maxRange) * 100;
+                const percent2 = (maxVal / maxRange) * 100;
                 track.style.left = percent1 + '%';
                 track.style.width = (percent2 - percent1) + '%';
             },
@@ -581,13 +536,15 @@ class GaraHeader extends HTMLElement {
                 const minSlider = document.getElementById('minPriceSlider');
                 const maxSlider = document.getElementById('maxPriceSlider');
 
+                const maxRange = parseInt(maxSlider.max);
+
                 if (type === 'min') {
                     let val = parseInt(minInput.value) || 0;
-                    val = Math.max(0, Math.min(val, 10000));
+                    val = Math.max(0, Math.min(val, maxRange));
                     minSlider.value = val;
                 } else {
-                    let val = parseInt(maxInput.value) || 10000;
-                    val = Math.max(0, Math.min(val, 10000));
+                    let val = parseInt(maxInput.value) || maxRange;
+                    val = Math.max(0, Math.min(val, maxRange));
                     maxSlider.value = val;
                 }
 
@@ -595,7 +552,6 @@ class GaraHeader extends HTMLElement {
             }
         };
 
-        // Price range sliders
         const minPriceSlider = document.getElementById('minPriceSlider');
         const maxPriceSlider = document.getElementById('maxPriceSlider');
         const minPriceInput = document.getElementById('minPriceInput');
@@ -615,7 +571,6 @@ class GaraHeader extends HTMLElement {
             maxPriceInput.addEventListener('input', () => window.garaSearch.updatePriceFromInput('max'));
         }
 
-        // Enter key to search
         if (mainSearchInput) {
             mainSearchInput.addEventListener('keypress', (e) => {
                 if (e.key === 'Enter') {
@@ -624,14 +579,12 @@ class GaraHeader extends HTMLElement {
             });
         }
 
-        // Close on Escape key
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 window.garaSearch.close();
             }
         });
 
-        // Initialize price range
         window.garaSearch.updatePriceRange();
     }
 }

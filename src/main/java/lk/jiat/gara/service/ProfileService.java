@@ -65,12 +65,10 @@ public class ProfileService {
         Session s = HibernateUtil.getSessionFactory().openSession();
         Transaction tx = s.beginTransaction();
 
-        // unset old primary
         s.createQuery("UPDATE Address a SET a.isPrimary=false WHERE a.user=:u")
                 .setParameter("u", user)
                 .executeUpdate();
 
-        // set new primary
         Address address = s.find(Address.class, addressId);
         address.setPrimary(true);
         s.merge(address);
@@ -210,7 +208,6 @@ public class ProfileService {
                 Address currentAddress = null;
 
                 if (!userDTO.isAddAsNewAddress()) {
-                    // UPDATE MODE → find current primary address
                     for (Address address : addressList) {
                         if (address.isPrimary()) {
                             currentAddress = address;
@@ -219,11 +216,9 @@ public class ProfileService {
                     }
                 }
 
-// ADD MODE OR NO PRIMARY EXISTS
                 if (currentAddress == null) {
                     currentAddress = new Address();
 
-                    // remove primary from old addresses
                     for (Address address : addressList) {
                         address.setPrimary(false);
                         hibernateSession.merge(address);
@@ -246,7 +241,7 @@ public class ProfileService {
                     hibernateSession.merge(dbUser);
                     hibernateSession.merge(currentAddress);
                     transaction.commit();
-                    httpSession.setAttribute("user", dbUser); /// update session user
+                    httpSession.setAttribute("user", dbUser);
                     status = true;
                     message = "Profile details update successful...";
                 } catch (HibernateException e) {

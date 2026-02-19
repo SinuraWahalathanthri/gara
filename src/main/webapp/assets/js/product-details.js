@@ -1,4 +1,5 @@
 const API_BASE = "http://localhost:8080/gara/api/products";
+const NO_IMAGE = "assets/images/no-image.png";
 
 document.addEventListener("DOMContentLoaded", () => {
     const params = new URLSearchParams(window.location.search);
@@ -15,64 +16,137 @@ document.addEventListener("DOMContentLoaded", () => {
 async function loadProduct(productId) {
     try {
         const res = await fetch(`${API_BASE}/public/${productId}`);
-
-        if (!res.ok) {
-            throw new Error("HTTP " + res.status);
-        }
-
         const data = await res.json();
 
-        if (!data.status) {
+        if (!data.status || !data.product) {
             alert("Failed to load product");
             return;
         }
 
         const product = data.product;
 
-        /* Title bar */
         document.title = `${product.title} | GA•RA Jewelry`;
-
-        /* Breadcrumb */
         document.getElementById("breadcrumbProduct").textContent = product.title;
-
-        /* Page content */
         document.getElementById("productTitle").textContent = product.title;
-        document.getElementById("productDescription").innerHTML = product.description;
+        document.getElementById("productDescription").innerHTML = product.description || "";
         document.getElementById("productPrice").textContent = `Rs. ${product.price}`;
 
         loadImages(product.images);
 
+        window.PRODUCT_STOCK_QTY = product.qty;
+        window.PRODUCT_STOCK_ID = product.stockId;
+
+        const qtyInput = document.getElementById("add-to-cart-qty");
+        qtyInput.value = 1;
+
+        const addToCartBtn = document.getElementById("add-to-cart-main");
+
+        addToCartBtn.addEventListener("click", async (e) => {
+            e.preventDefault();
+            await setCartQty(window.PRODUCT_STOCK_ID, qtyInput.value);
+        });
+
+        if (product.qty <= 0) {
+            addToCartBtn.classList.add("disabled");
+            addToCartBtn.style.pointerEvents = "none";
+            qtyInput.value = 0;
+        }
 
     } catch (e) {
-        console.error("API ERROR:", e);
+        console.error(e);
         alert("Server error");
     }
 }
+
 
 function loadImages(images) {
     const mainImg = document.getElementById("mainProductImage");
     const thumbGrid = document.getElementById("thumbnailGrid");
 
+    if (!mainImg || !thumbGrid) return;
+
     thumbGrid.innerHTML = "";
 
-    if (!images || images.length === 0) {
-        mainImg.src = "assets/img/no-image.png";
+    if (typeof images === "string") {
+        images = images.split(",").map(i => i.trim());
+    }
+
+    images = Array.isArray(images)
+        ? images.filter(img => img && img.trim() !== "")
+        : [];
+
+    if (images.length === 0) {
+        setNoImage(mainImg, thumbGrid);
         return;
     }
 
-    mainImg.src = images[0];
+    setImageWithFallback(mainImg, images[0]);
+
+    if (images.length === 1) {
+        thumbGrid.style.display = "none";
+        return;
+    }
+
+    thumbGrid.style.display = "grid";
 
     images.forEach((img, index) => {
         const thumb = document.createElement("div");
         thumb.className = "thumbnail" + (index === 0 ? " active" : "");
-        thumb.innerHTML = `<img src="${img}">`;
 
-        thumb.onclick = () => {
-            document.querySelectorAll(".thumbnail").forEach(t => t.classList.remove("active"));
+        const imgEl = document.createElement("img");
+        imgEl.src = img;
+        imgEl.alt = "Product Image";
+        imgEl.onerror = () => imgEl.src = NO_IMAGE;
+
+        thumb.appendChild(imgEl);
+
+        thumb.addEventListener("click", () => {
+            document.querySelectorAll(".thumbnail")
+                .forEach(t => t.classList.remove("active"));
+
             thumb.classList.add("active");
-            mainImg.src = img;
-        };
+            setImageWithFallback(mainImg, img);
+        });
 
         thumbGrid.appendChild(thumb);
     });
+}
+
+
+function setNoImage(mainImg, thumbGrid) {
+    mainImg.src = NO_IMAGE;
+    mainImg.onerror = null;
+    thumbGrid.style.display = "none";
+}
+
+function setImageWithFallback(imgEl, src) {
+    imgEl.src = src;
+    imgEl.onerror = () => {
+        imgEl.onerror = null;
+        imgEl.src = NO_IMAGE;
+    };
+}
+
+async function setCartQty(stockId, qty) {
+    try {
+        Notiflix.Loading.pulse("Updating cart...");
+
+        const res = await fetch(
+            `api/carts/set-qty?sId=${stockId}&qty=${qty}`
+        );
+
+        const data = await res.json();
+
+        if (data.status) {
+            Notiflix.Notify.success(data.message);
+            await loadCartItems();
+        } else {
+            Notiflix.Notify.failure(data.message);
+        }
+
+    } catch (e) {
+        Notiflix.Notify.failure("Cart update failed");
+    } finally {
+        Notiflix.Loading.remove();
+    }
 }

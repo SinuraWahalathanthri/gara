@@ -27,9 +27,9 @@ async function adminSignIn() {
             const data = await response.json();
             if(data.status){
                 Notiflix.Report.success(
-                    'Gara',
+                    "GA•RA Jewelry",
                     data.message,
-                    'Okay', // button title
+                    'Okay',
                     () => {
                         window.location = "admin-dashboard.html"
                     },

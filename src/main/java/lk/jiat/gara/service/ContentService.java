@@ -12,13 +12,12 @@ import java.util.List;
 
 public class ContentService {
 
-    // Convert Category entities to JsonObjects
     private static List<JsonObject> categoriesToJson(List<Category> categories) {
         List<JsonObject> categoryJson = new ArrayList<>();
         for (Category c : categories) {
             JsonObject obj = new JsonObject();
             obj.addProperty("id", c.getId());
-            obj.addProperty("name", c.getValue()); // Make sure getValue() returns the category name
+            obj.addProperty("name", c.getValue());
             categoryJson.add(obj);
         }
         return categoryJson;
@@ -29,7 +28,7 @@ public class ContentService {
         for (MetalType c : categories) {
             JsonObject obj = new JsonObject();
             obj.addProperty("id", c.getId());
-            obj.addProperty("name", c.getValue()); // Make sure getValue() returns the category name
+            obj.addProperty("name", c.getValue());
             categoryJson.add(obj);
         }
         return categoryJson;
@@ -39,7 +38,7 @@ public class ContentService {
         for (Karat c : categories) {
             JsonObject obj = new JsonObject();
             obj.addProperty("id", c.getId());
-            obj.addProperty("name", c.getValue()); // Make sure getValue() returns the category name
+            obj.addProperty("name", c.getValue());
             categoryJson.add(obj);
         }
         return categoryJson;
@@ -49,7 +48,7 @@ public class ContentService {
         for (StoneType c : categories) {
             JsonObject obj = new JsonObject();
             obj.addProperty("id", c.getId());
-            obj.addProperty("name", c.getValue()); // Make sure getValue() returns the category name
+            obj.addProperty("name", c.getValue());
             categoryJson.add(obj);
         }
         return categoryJson;
@@ -59,7 +58,7 @@ public class ContentService {
         for (Condition c : categories) {
             JsonObject obj = new JsonObject();
             obj.addProperty("id", c.getId());
-            obj.addProperty("name", c.getValue()); // Make sure getValue() returns the category name
+            obj.addProperty("name", c.getValue());
             categoryJson.add(obj);
         }
         return categoryJson;
@@ -76,7 +75,6 @@ public class ContentService {
         return brandJson;
     }
 
-    // Load all categories
     public String loadCategoryDetails() {
         JsonObject responseObject = new JsonObject();
         Session session = null;

@@ -42,7 +42,7 @@ public class UserService {
             User singleUser = hibernateSession.createNamedQuery("User.getByEmail", User.class)
                     .setParameter("email", userDTO.getEmail())
                     .getSingleResultOrNull();
-            if (singleUser == null) { // not found
+            if (singleUser == null) {
                 message = "Account not found. Please register first!";
             } else {
                 if (!singleUser.getPassword().equals(userDTO.getPassword())) {
@@ -123,7 +123,7 @@ public class UserService {
                 Transaction transaction = hibernateSession.beginTransaction();
                 try {
                     hibernateSession.persist(u);
-                    hibernateSession.flush(); // ensure ID is generated
+                    hibernateSession.flush();
                     transaction.commit();
 
                     responseObject.addProperty("uId", u.getId());

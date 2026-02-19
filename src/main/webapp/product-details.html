@@ -8,558 +8,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="assets/css/header.css"/>
     <link rel="stylesheet" href="assets/css/footer.css"/>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    <link rel="stylesheet" href="assets/css/product-details.css"/>
 
-        body, html {
-            min-height: 100%;
-            background-color: #fafbf8;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-        }
-
-        /* Loader */
-        #loader {
-            width: 100%;
-            height: 100vh;
-            background-color: #fafbf8;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: fixed;
-            top: 0;
-            left: 0;
-            z-index: 9999;
-            opacity: 1;
-            transition: opacity 0.6s ease-out;
-        }
-
-        .spinner-border {
-            width: 2rem;
-            height: 2rem;
-            color: #222222 !important;
-        }
-
-        #main-content {
-            opacity: 0;
-            transition: opacity 0.6s ease-out;
-        }
-
-        /* Breadcrumb */
-        .breadcrumb-section {
-            padding: 24px 0;
-            background-color: #fff;
-        }
-
-        .breadcrumb-custom {
-            margin: 0;
-            padding: 0;
-            list-style: none;
-            display: flex;
-            gap: 12px;
-            font-size: 13px;
-        }
-
-        .breadcrumb-custom li {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .breadcrumb-custom a {
-            color: #666;
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        .breadcrumb-custom a:hover {
-            color: #222;
-        }
-
-        .breadcrumb-custom .active {
-            color: #222;
-        }
-
-        /* Product Section */
-        .product-section {
-            padding: 60px 0;
-            background-color: #fff;
-        }
-
-        .product-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        .product-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 80px;
-            align-items: start;
-        }
-
-        /* Image Gallery */
-        .gallery-section {
-            position: sticky;
-            top: 100px;
-        }
-
-        .main-image {
-            aspect-ratio: 1/1;
-            background-color: #f5f3ed;
-            margin-bottom: 20px;
-            overflow: hidden;
-            cursor: zoom-in;
-        }
-
-        .main-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.3s ease;
-        }
-
-        .main-image:hover img {
-            transform: scale(1.05);
-        }
-
-        .thumbnail-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-        }
-
-        .thumbnail {
-            aspect-ratio: 1/1;
-            background-color: #f5f3ed;
-            cursor: pointer;
-            overflow: hidden;
-            border: 2px solid transparent;
-            transition: border-color 0.2s ease;
-        }
-
-        .thumbnail:hover {
-            border-color: #ccc;
-        }
-
-        .thumbnail.active {
-            border-color: #222;
-        }
-
-        .thumbnail img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        /* Product Info */
-        .product-info {
-            padding: 20px 0;
-        }
-
-        .product-badge {
-            display: inline-block;
-            background-color: #222;
-            color: #fff;
-            padding: 6px 14px;
-            font-size: 11px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            font-weight: 600;
-            margin-bottom: 16px;
-        }
-
-        .product-title {
-            font-size: 42px;
-            font-weight: 300;
-            letter-spacing: 1px;
-            color: #222;
-            margin-bottom: 16px;
-        }
-
-        .product-rating {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-
-        .stars {
-            color: #ffc107;
-            font-size: 16px;
-        }
-
-        .rating-text {
-            color: #666;
-            font-size: 14px;
-        }
-
-        .product-price {
-            font-size: 36px;
-            color: #222;
-            font-weight: 600;
-            margin-bottom: 24px;
-        }
-
-        .product-description {
-            font-size: 16px;
-            color: #666;
-            line-height: 1.8;
-            margin-bottom: 32px;
-        }
-
-        .product-description {
-            font-size: 16px;
-            color: #555;
-            line-height: 1.9;
-        }
-
-        /* Normalize rich text */
-        .product-description p {
-            margin-bottom: 16px;
-        }
-
-        .product-description span {
-            font-family: inherit !important;
-            font-size: inherit !important;
-            color: inherit !important;
-            background: none !important;
-        }
-
-        .product-description strong {
-            font-weight: 600;
-            color: #222;
-        }
-
-        .product-description ul {
-            padding-left: 20px;
-            margin: 12px 0;
-        }
-
-        .product-description li {
-            margin-bottom: 8px;
-        }
-
-
-        /* Product Options */
-        .option-section {
-            margin-bottom: 32px;
-            padding-bottom: 32px;
-            border-bottom: 1px solid rgba(34, 34, 34, 0.1);
-        }
-
-        .option-label {
-            font-size: 14px;
-            font-weight: 600;
-            color: #222;
-            margin-bottom: 12px;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
-
-        .size-options, .metal-options {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .option-btn {
-            padding: 12px 24px;
-            border: 1px solid #ccc;
-            background-color: #fff;
-            color: #333;
-            font-size: 14px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            font-weight: 500;
-        }
-
-        .option-btn:hover {
-            border-color: #222;
-        }
-
-        .option-btn.active {
-            background-color: #222;
-            color: #fff;
-            border-color: #222;
-        }
-
-        .option-btn.unavailable {
-            opacity: 0.4;
-            cursor: not-allowed;
-            text-decoration: line-through;
-        }
-
-        /* Quantity Selector */
-        .quantity-section {
-            margin-bottom: 32px;
-        }
-
-        .quantity-selector {
-            display: flex;
-            align-items: center;
-            gap: 0;
-            width: fit-content;
-            border: 1px solid #ccc;
-        }
-
-        .qty-btn {
-            width: 45px;
-            height: 50px;
-            border: none;
-            background-color: #fff;
-            color: #222;
-            font-size: 18px;
-            cursor: pointer;
-            transition: background-color 0.2s ease;
-        }
-
-        .qty-btn:hover {
-            background-color: #f5f3ed;
-        }
-
-        .qty-input {
-            width: 60px;
-            height: 50px;
-            border: none;
-            border-left: 1px solid #ccc;
-            border-right: 1px solid #ccc;
-            text-align: center;
-            font-size: 16px;
-            font-weight: 600;
-        }
-
-        /* Action Buttons */
-        .action-buttons {
-            display: flex;
-            gap: 16px;
-            margin-bottom: 32px;
-        }
-
-        .add-to-cart-btn {
-            flex: 1;
-            padding: 18px 32px;
-            background-color: #222;
-            color: #fff;
-            border: none;
-            font-size: 14px;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .add-to-cart-btn:hover {
-            background-color: #000;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-        }
-
-        .wishlist-btn {
-            width: 60px;
-            height: 60px;
-            border: 1px solid #ccc;
-            background-color: #fff;
-            color: #222;
-            font-size: 22px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .wishlist-btn:hover {
-            background-color: #222;
-            color: #fff;
-            border-color: #222;
-        }
-
-        .wishlist-btn.active {
-            background-color: #222;
-            color: #fff;
-            border-color: #222;
-        }
-
-        /* Product Features */
-        .features-list {
-            list-style: none;
-            margin-bottom: 32px;
-        }
-
-        .features-list li {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 12px 0;
-            font-size: 14px;
-            color: #666;
-            border-bottom: 1px solid rgba(34, 34, 34, 0.06);
-        }
-
-        .features-list li:last-child {
-            border-bottom: none;
-        }
-
-        .features-list i {
-            color: #222;
-            font-size: 18px;
-        }
-
-        /* Accordion */
-        .accordion-custom {
-            border-top: 1px solid rgba(34, 34, 34, 0.1);
-        }
-
-        .accordion-item-custom {
-            border-bottom: 1px solid rgba(34, 34, 34, 0.1);
-        }
-
-        .accordion-header-custom {
-            padding: 24px 0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            cursor: pointer;
-            transition: color 0.2s ease;
-        }
-
-        .accordion-header-custom:hover {
-            color: #666;
-        }
-
-        .accordion-title {
-            font-size: 15px;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
-
-        .accordion-icon {
-            font-size: 20px;
-            transition: transform 0.3s ease;
-        }
-
-        .accordion-icon.rotate {
-            transform: rotate(180deg);
-        }
-
-        .accordion-content-custom {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease;
-        }
-
-        .accordion-content-custom.show {
-            max-height: 500px;
-        }
-
-        .accordion-body {
-            padding-bottom: 24px;
-            font-size: 14px;
-            color: #666;
-            line-height: 1.8;
-        }
-
-        /* Related Products */
-        .related-section {
-            padding: 100px 20px;
-            background-color: #fafbf8;
-        }
-
-        .section-title {
-            font-size: 36px;
-            font-weight: 300;
-            text-align: center;
-            letter-spacing: 2px;
-            color: #222;
-            margin-bottom: 60px;
-        }
-
-        .related-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 40px;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .product-card {
-            background: #fff;
-            cursor: pointer;
-            transition: transform 0.3s ease;
-        }
-
-        .product-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .product-image {
-            position: relative;
-            aspect-ratio: 3/4;
-            background-color: #f5f3ed;
-            overflow: hidden;
-            margin-bottom: 20px;
-        }
-
-        .product-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .product-name {
-            font-size: 16px;
-            color: #222;
-            margin-bottom: 8px;
-            font-weight: 500;
-        }
-
-        .product-price-small {
-            font-size: 18px;
-            color: #222;
-            font-weight: 600;
-        }
-
-        /* Responsive */
-        @media (max-width: 992px) {
-            .product-grid {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-
-            .gallery-section {
-                position: static;
-            }
-
-            .product-title {
-                font-size: 32px;
-            }
-
-            .product-price {
-                font-size: 28px;
-            }
-
-            .navbar-custom {
-                padding: 12px 16px;
-            }
-        }
-
-        @media (max-width: 576px) {
-            .action-buttons {
-                flex-direction: column;
-            }
-
-            .wishlist-btn {
-                width: 100%;
-            }
-        }
-    </style>
 </head>
 
 <script src="assets/js/header.js"></script>
@@ -617,16 +67,16 @@
                         <label class="option-label">Quantity</label>
                         <div class="quantity-selector">
                             <button class="qty-btn" onclick="updateQuantity(-1)">−</button>
-                            <input type="number" class="qty-input" id="quantity" value="1" min="1" max="10" readonly>
+                            <input type="number" class="qty-input" id="add-to-cart-qty" value="1" min="1" max="10" readonly>
                             <button class="qty-btn" onclick="updateQuantity(1)">+</button>
                         </div>
                     </div>
 
                     <!-- Action Buttons -->
                     <div class="action-buttons">
-                        <button class="add-to-cart-btn" onclick="addToCart()">
+                        <a class="add-to-cart-btn" style="text-align: center; text-decoration: none" id="add-to-cart-main" href="#">
                             <i class="bi bi-bag me-2"></i>Add to Cart
-                        </button>
+                        </a>
                     </div>
 
                     <!-- Features -->
@@ -694,9 +144,13 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/notiflix-aio-3.2.8.min.js"></script>
 <script>
-    // Loader
+    window.PRODUCT_STOCK_QTY = 0;
+    window.PRODUCT_STOCK_ID = 0;
+</script>
+<script>
     document.addEventListener("DOMContentLoaded", function () {
         setTimeout(function () {
             document.getElementById("loader").style.opacity = "0";
@@ -708,14 +162,12 @@
         }, 800);
     });
 
-    // Change main image
     function changeImage(thumbnail, imageUrl) {
         document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
         thumbnail.classList.add('active');
         document.querySelector('#mainImage img').src = imageUrl;
     }
 
-    // Select option
     function selectOption(button) {
         if (button.classList.contains('unavailable')) return;
 
@@ -724,18 +176,22 @@
         button.classList.add('active');
     }
 
-    // Update quantity
     function updateQuantity(change) {
-        const input = document.getElementById('quantity');
+        const input = document.getElementById("add-to-cart-qty");
         let value = parseInt(input.value) + change;
 
         if (value < 1) value = 1;
-        if (value > 10) value = 10;
+
+        if (value > window.PRODUCT_STOCK_QTY) {
+            value = window.PRODUCT_STOCK_QTY;
+            Notiflix.Notify.warning(
+                `Only ${window.PRODUCT_STOCK_QTY} item(s) in stock`
+            );
+        }
 
         input.value = value;
     }
 
-    // Toggle wishlist
     function toggleWishlist() {
         const btn = document.getElementById('wishlistBtn');
         const icon = btn.querySelector('i');
@@ -753,26 +209,10 @@
         }
     }
 
-    // Add to cart
-    function addToCart() {
-        const quantity = document.getElementById('quantity').value;
-        const size = document.querySelector('.size-options .option-btn.active').textContent;
-        const metal = document.querySelector('.metal-options .option-btn.active').textContent;
-
-        showNotification(`Added ${quantity} item(s) to cart - Size ${size}, ${metal}`);
-
-        // Update cart badge
-        const badge = document.querySelector('.cart-badge');
-        const currentCount = parseInt(badge.textContent);
-        badge.textContent = currentCount + parseInt(quantity);
-    }
-
-    // Toggle accordion
     function toggleAccordion(header) {
         const content = header.nextElementSibling;
         const icon = header.querySelector('.accordion-icon');
 
-        // Close all other accordions
         document.querySelectorAll('.accordion-content-custom').forEach(item => {
             if (item !== content) {
                 item.classList.remove('show');
@@ -780,7 +220,6 @@
             }
         });
 
-        // Toggle current accordion
         content.classList.toggle('show');
         icon.classList.toggle('rotate');
     }
@@ -906,7 +345,7 @@
     });
 
     // Keyboard navigation for quantity
-    document.getElementById('quantity').addEventListener('keydown', function(e) {
+    document.getElementById('add-to-cart-qty').addEventListener('keydown', function(e) {
         if (e.key === 'ArrowUp') {
             e.preventDefault();
             updateQuantity(1);
