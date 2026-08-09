@@ -34,6 +34,7 @@ public class CartService {
             HttpSession httpSession = request.getSession();
             User sessionUser = (User) httpSession.getAttribute("user");
             if (sessionUser == null) {
+
                 List<Cart> sessionCart = getSessionAttribute(httpSession);
                 if (sessionCart != null && !sessionCart.isEmpty()) {
                     sessionCart.removeIf(cart -> cart.getId() == cId);
@@ -42,6 +43,7 @@ public class CartService {
                     message = "Cart item deleted";
                 }
             } else {
+
                 Session hibernateSession = HibernateUtil.getSessionFactory().openSession();
                 Cart existingCart = hibernateSession.createQuery("FROM Cart c WHERE c.id=:cartId AND c.user.id=:userId", Cart.class)
                         .setParameter("cartId", cId)
@@ -109,23 +111,27 @@ public class CartService {
     private List<CartDTO> generateCartDTOs(List<Cart> cartList) {
         List<CartDTO> cartDTOList = new ArrayList<>();
         Session hibernateSession = HibernateUtil.getSessionFactory().openSession();
-        for (Cart cart : cartList) {
-            Stock stock = hibernateSession.find(Stock.class, cart.getStock().getId());
+        try {
+            for (Cart cart : cartList) {
+                Stock stock = hibernateSession.find(Stock.class, cart.getStock().getId());
 
-            CartDTO cartDTO = new CartDTO();
-            cartDTO.setCartId(cart.getId());
-            cartDTO.setStockId(stock.getId());
-            cartDTO.setProductId(stock.getProduct().getId());
-            cartDTO.setTitle(stock.getProduct().getTitle());
-            cartDTO.setImages(stock.getProduct().getImages());
-            cartDTO.setQty(cart.getQty());
-            cartDTO.setPrice(stock.getPrice());
-            cartDTOList.add(cartDTO);
+                if (stock != null) {
+                    CartDTO cartDTO = new CartDTO();
+                    cartDTO.setCartId(cart.getId());
+                    cartDTO.setStockId(stock.getId());
+                    cartDTO.setProductId(stock.getProduct().getId());
+                    cartDTO.setTitle(stock.getProduct().getTitle());
+                    cartDTO.setImages(stock.getProduct().getImages());
+                    cartDTO.setQty(cart.getQty());
+                    cartDTO.setPrice(stock.getPrice());
+                    cartDTOList.add(cartDTO);
+                }
+            }
+        } finally {
+            hibernateSession.close();
         }
-        hibernateSession.close();
         return cartDTOList;
     }
-
     public void mergeUserCarts(HttpServletRequest request) {
         HttpSession httpSession = request.getSession();
         User sessionUser = (User) httpSession.getAttribute("user");
@@ -162,46 +168,170 @@ public class CartService {
         }
     }
 
-    public String addToCart(String sId, String qty, HttpServletRequest request) {
-        JsonObject responseObject = new JsonObject();
-        boolean status = false;
-        String message = "";
+    public String setCartQty(String sId, String qty, HttpServletRequest request) {
+        JsonObject res = new JsonObject();
 
-        if (sId == null || sId.isBlank()) {
-            message = "Product ID not found!";
-        } else if (!sId.matches(Validator.IS_INTEGER)) {
-            message = "Invalid product Id!";
-        } else if (qty == null || qty.isBlank()) {
-            message = "Product quantity not found!";
-        } else if (!qty.matches(Validator.IS_INTEGER)) {
-            message = "Invalid quantity value!";
-        } else {
-            int stockId = Integer.parseInt(sId);
-            int requestQty = Integer.parseInt(qty);
-            Session hibernateSession = HibernateUtil.getSessionFactory().openSession();
-            Stock stock = hibernateSession.find(Stock.class, stockId);
-            if (stock == null) {
-                message = "Product not found!";
-            } else {
-                HttpSession httpSession = request.getSession();
-                User user = (User) httpSession.getAttribute("user");
-                List<Cart> sessionCart = getSessionAttribute(httpSession);
-                if (user == null) {
-                    if (sessionCart == null) {
-                        return guestUserFirstTime(stock, requestQty, httpSession);
-                    } else {
-                        return guestUserSecondTime(stock, requestQty, httpSession);
-                    }
-                } else {
-                    return loggedUserCart(stock, requestQty, httpSession, hibernateSession);
-                }
-            }
-            hibernateSession.close();
+        int stockId = Integer.parseInt(sId);
+        int newQty = Integer.parseInt(qty);
+
+        Session session = HibernateUtil.getSessionFactory().openSession();
+        Stock stock = session.find(Stock.class, stockId);
+
+        if (stock == null) {
+            session.close();
+            res.addProperty("status", false);
+            res.addProperty("message", "Product not found");
+            return AppUtil.GSON.toJson(res);
         }
 
-        responseObject.addProperty("status", status);
-        responseObject.addProperty("message", message);
-        return AppUtil.GSON.toJson(responseObject);
+        if (newQty > stock.getQty()) {
+            session.close();
+            res.addProperty("status", false);
+            res.addProperty("message", "Only " + stock.getQty() + " in stock");
+            return AppUtil.GSON.toJson(res);
+        }
+
+        HttpSession httpSession = request.getSession();
+        User user = (User) httpSession.getAttribute("user");
+
+        if (user == null) {
+            session.close();
+            List<Cart> sessionCart = getSessionAttribute(httpSession);
+            if (sessionCart == null) {
+                return guestUserFirstTime(stock, newQty, httpSession);
+            } else {
+                return guestUserSecondTime(stock, newQty, httpSession);
+            }
+        }
+
+        Transaction tx = session.beginTransaction();
+        try {
+            Cart cart = session.createQuery("FROM Cart c WHERE c.user=:u AND c.stock=:s", Cart.class)
+                    .setParameter("u", user)
+                    .setParameter("s", stock)
+                    .getSingleResultOrNull();
+
+            if (cart == null) {
+                cart = new Cart();
+                cart.setUser(user);
+                cart.setStock(stock);
+                cart.setQty(newQty);
+                session.persist(cart);
+            } else {
+                cart.setQty(newQty);
+                session.merge(cart);
+            }
+            tx.commit();
+
+            res.addProperty("status", true);
+            res.addProperty("message", "Cart updated");
+        } catch (Exception e) {
+            if (tx != null) tx.rollback();
+            res.addProperty("status", false);
+            res.addProperty("message", "Database error updating cart");
+        } finally {
+            session.close();
+        }
+
+        return AppUtil.GSON.toJson(res);
+    }
+
+    public String updateCartQty(String cartId, String change, HttpServletRequest request) {
+
+        JsonObject res = new JsonObject();
+
+        int id = Integer.parseInt(cartId);
+        int diff = Integer.parseInt(change);
+
+        HttpSession httpSession = request.getSession();
+        User user = (User) httpSession.getAttribute("user");
+
+        if (user == null) {
+
+            List<Cart> sessionCart = getSessionAttribute(httpSession);
+
+            if (sessionCart == null || sessionCart.isEmpty()) {
+                res.addProperty("status", false);
+                res.addProperty("message", "Cart is empty");
+                return AppUtil.GSON.toJson(res);
+            }
+
+            for (Cart cart : sessionCart) {
+
+                if (cart.getId() == id) {
+                    int newQty = cart.getQty() + diff;
+
+                    if (newQty < 1) {
+                        newQty = 1;
+                    }
+
+                    if (newQty > cart.getStock().getQty()) {
+                        res.addProperty("status", false);
+                        res.addProperty("message", "Stock limit reached");
+                        return AppUtil.GSON.toJson(res);
+                    }
+
+                    cart.setQty(newQty);
+
+                    httpSession.setAttribute("sessionCart", sessionCart);
+
+                    res.addProperty("status", true);
+                    res.addProperty("message", "Quantity updated");
+                    return AppUtil.GSON.toJson(res);
+                }
+            }
+
+            res.addProperty("status", false);
+            res.addProperty("message", "Cart item not found");
+            return AppUtil.GSON.toJson(res);
+        }
+
+        Session session = HibernateUtil.getSessionFactory().openSession();
+
+        try {
+
+            Cart cart = session.find(Cart.class, id);
+
+            if (cart == null) {
+                res.addProperty("status", false);
+                res.addProperty("message", "Cart item not found");
+                return AppUtil.GSON.toJson(res);
+            }
+
+            int newQty = cart.getQty() + diff;
+
+            if (newQty < 1) {
+                newQty = 1;
+            }
+
+            if (newQty > cart.getStock().getQty()) {
+                res.addProperty("status", false);
+                res.addProperty("message", "Stock limit reached");
+                return AppUtil.GSON.toJson(res);
+            }
+
+            Transaction tx = session.beginTransaction();
+
+            cart.setQty(newQty);
+            session.merge(cart);
+
+            tx.commit();
+
+            res.addProperty("status", true);
+            res.addProperty("message", "Quantity updated");
+
+        } catch (Exception e) {
+
+            e.printStackTrace();
+
+            res.addProperty("status", false);
+            res.addProperty("message", "Error updating quantity");
+
+        } finally {
+            session.close();
+        }
+
+        return AppUtil.GSON.toJson(res);
     }
 
     private String loggedUserCart(Stock stock, int requestQty, HttpSession httpSession, Session hibernateSession) {
@@ -308,97 +438,7 @@ public class CartService {
         return AppUtil.GSON.toJson(responseObject);
     }
 
-    public String setCartQty(String sId, String qty, HttpServletRequest request) {
 
-        JsonObject res = new JsonObject();
-
-        int stockId = Integer.parseInt(sId);
-        int newQty = Integer.parseInt(qty);
-
-        Session session = HibernateUtil.getSessionFactory().openSession();
-        Stock stock = session.find(Stock.class, stockId);
-
-        if (stock == null) {
-            res.addProperty("status", false);
-            res.addProperty("message", "Product not found");
-            return AppUtil.GSON.toJson(res);
-        }
-
-        if (newQty > stock.getQty()) {
-            res.addProperty("status", false);
-            res.addProperty("message", "Only " + stock.getQty() + " in stock");
-            return AppUtil.GSON.toJson(res);
-        }
-
-        HttpSession httpSession = request.getSession();
-        User user = (User) httpSession.getAttribute("user");
-
-        Transaction tx = session.beginTransaction();
-
-        if (user != null) {
-            Cart cart = session.createQuery(
-                            "FROM Cart c WHERE c.user=:u AND c.stock=:s", Cart.class
-                    )
-                    .setParameter("u", user)
-                    .setParameter("s", stock)
-                    .getSingleResultOrNull();
-
-            if (cart == null) {
-                cart = new Cart();
-                cart.setUser(user);
-                cart.setStock(stock);
-                cart.setQty(newQty);
-                session.persist(cart);
-            } else {
-                cart.setQty(newQty);
-                session.merge(cart);
-            }
-        }
-
-        tx.commit();
-        session.close();
-
-        res.addProperty("status", true);
-        res.addProperty("message", "Cart updated");
-        return AppUtil.GSON.toJson(res);
-    }
-
-    public String updateCartQty(String cartId, String change, HttpServletRequest request) {
-
-        JsonObject res = new JsonObject();
-
-        int cId = Integer.parseInt(cartId);
-        int diff = Integer.parseInt(change);
-
-        Session session = HibernateUtil.getSessionFactory().openSession();
-        Cart cart = session.find(Cart.class, cId);
-
-        if (cart == null) {
-            res.addProperty("status", false);
-            res.addProperty("message", "Cart item not found");
-            return AppUtil.GSON.toJson(res);
-        }
-
-        Stock stock = cart.getStock();
-        int newQty = cart.getQty() + diff;
-
-        if (newQty < 1) newQty = 1;
-        if (newQty > stock.getQty()) {
-            res.addProperty("status", false);
-            res.addProperty("message", "Stock limit reached");
-            return AppUtil.GSON.toJson(res);
-        }
-
-        Transaction tx = session.beginTransaction();
-        cart.setQty(newQty);
-        session.merge(cart);
-        tx.commit();
-        session.close();
-
-        res.addProperty("status", true);
-        res.addProperty("message", "Quantity updated");
-        return AppUtil.GSON.toJson(res);
-    }
 
     @SuppressWarnings("unchecked")
     private <T> T getSessionAttribute(HttpSession httpSession) {

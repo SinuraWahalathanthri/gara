@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -24,7 +24,6 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         }
 
-        /* Loader */
         #loader {
             width: 100%;
             height: 100vh;
@@ -51,7 +50,6 @@
             transition: opacity 0.6s ease-out;
         }
 
-        /* Navigation */
         .navbar-custom {
             background-color: #f5f3ed;
             padding: 20px 24px;
@@ -101,7 +99,6 @@
             font-weight: 600;
         }
 
-        /* Breadcrumb */
         .breadcrumb-section {
             padding: 24px 0;
             background-color: #fff;
@@ -136,7 +133,6 @@
             color: #222;
         }
 
-        /* Cart Section */
         .cart-section {
             padding: 60px 0;
             background-color: #fff;
@@ -163,7 +159,6 @@
             align-items: start;
         }
 
-        /* Cart Items */
         .cart-items-section {
             background-color: #fafbf8;
             border-radius: 12px;
@@ -306,7 +301,6 @@
             color: #222;
         }
 
-        /* Cart Summary */
         .cart-summary {
             background-color: #f5f3ed;
             border-radius: 12px;
@@ -442,7 +436,6 @@
             color: #222;
         }
 
-        /* Security Icons */
         .security-icons {
             display: flex;
             justify-content: center;
@@ -457,7 +450,6 @@
             color: #666;
         }
 
-        /* Empty Cart */
         .empty-cart {
             text-align: center;
             padding: 100px 20px;
@@ -503,7 +495,6 @@
             color: #fff;
         }
 
-        /* Responsive */
         @media (max-width: 992px) {
             .cart-grid {
                 grid-template-columns: 1fr;
@@ -548,7 +539,6 @@
             }
         }
 
-        /* Animations */
         @keyframes fadeOut {
             from {
                 opacity: 1;
@@ -567,19 +557,15 @@
 </head>
 <body>
 
-<!-- Loader -->
 <div id="loader">
     <div class="spinner-border" role="status">
         <span class="visually-hidden">Loading...</span>
     </div>
 </div>
 
-<!-- Main Content -->
 <div id="main-content">
-    <!-- Navigation -->
 <gara-header></gara-header>
 
-    <!-- Breadcrumb -->
     <div class="breadcrumb-section">
         <div class="container-fluid px-4">
             <ul class="breadcrumb-custom">
@@ -590,19 +576,15 @@
         </div>
     </div>
 
-    <!-- Cart Section -->
     <section class="cart-section">
         <div class="cart-container">
             <h1 class="page-title">Shopping Cart</h1>
 
             <div class="cart-content" id="cartContent">
                 <div class="cart-grid">
-                    <!-- Cart Items -->
                     <div class="cart-items-section" id="cartItemsContainer">
-                        <!-- CART ITEMS WILL BE INJECTED HERE -->
                     </div>
 
-                    <!-- Cart Summary -->
                     <div class="cart-summary">
                         <h2 class="summary-title">Order Summary</h2>
 

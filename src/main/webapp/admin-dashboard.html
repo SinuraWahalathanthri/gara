@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -17,7 +17,6 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         }
 
-        /* Header */
         .header {
             padding: 30px 40px;
             border-bottom: 1px solid rgba(34, 34, 34, 0.08);
@@ -65,7 +64,6 @@
             color: #fff;
         }
 
-        /* Navigation */
         .nav-tabs {
             background-color: #fff;
             border-bottom: 1px solid rgba(34, 34, 34, 0.08);
@@ -95,7 +93,6 @@
             border-bottom-color: #222;
         }
 
-        /* Main Content */
         .main-content {
             padding: 40px;
             max-width: 1400px;
@@ -121,7 +118,6 @@
             letter-spacing: 0.5px;
         }
 
-        /* Form Styling */
         .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -163,7 +159,6 @@
             font-family: inherit;
         }
 
-        /* Buttons */
         .btn-primary {
             padding: 14px 32px;
             background-color: #222;
@@ -199,7 +194,6 @@
             background-color: #f5f3ed;
         }
 
-        /* Listings Table */
         .listings-header {
             display: flex;
             justify-content: space-between;
@@ -301,7 +295,6 @@
             border-color: #d32f2f;
         }
 
-        /* Stats Cards */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -339,7 +332,6 @@
             cursor: not-allowed;
         }
 
-        /* Responsive */
         @media (max-width: 768px) {
             .header {
                 padding: 20px;
@@ -381,14 +373,342 @@
             }
         }
     </style>
+    <style>
 
+        .orders-table-wrapper {
+            border: 1px solid rgba(34, 34, 34, 0.08);
+            overflow-x: auto;
+        }
+
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            font-size: 14px;
+        }
+
+        .orders-table thead {
+            background-color: #f5f3ed;
+            border-bottom: 2px solid rgba(34, 34, 34, 0.1);
+        }
+
+        .orders-table th {
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: #555;
+            white-space: nowrap;
+        }
+
+        .order-row {
+            border-bottom: 1px solid rgba(34, 34, 34, 0.06);
+            transition: background 0.15s ease;
+        }
+
+        .order-row:last-child {
+            border-bottom: none;
+        }
+
+        .order-row:hover {
+            background-color: #fafbf8;
+        }
+
+        .orders-table td {
+            padding: 16px 20px;
+            vertical-align: middle;
+        }
+
+        .order-id {
+            font-size: 13px;
+            font-weight: 700;
+            color: #222;
+            letter-spacing: 0.5px;
+        }
+
+        .customer-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .customer-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background-color: #222;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .customer-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: #222;
+            white-space: nowrap;
+        }
+
+        .customer-email {
+            font-size: 12px;
+            color: #999;
+            white-space: nowrap;
+        }
+
+        .items-preview {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .item-thumb {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 1px solid rgba(34, 34, 34, 0.08);
+            background-color: #f5f3ed;
+        }
+
+        .items-count {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .order-date-cell {
+            font-size: 13px;
+            color: #666;
+            white-space: nowrap;
+        }
+
+        .order-total-cell {
+            font-size: 14px;
+            font-weight: 600;
+            color: #222;
+            white-space: nowrap;
+        }
+
+        .order-status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .order-status-badge::before {
+            content: '';
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: currentColor;
+            opacity: 0.75;
+        }
+
+        .status-pending {
+            background: #f3e5f5;
+            color: #6a1b9a;
+        }
+
+        .status-approved, .status-verified, .status-packing {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .status-received, .status-active {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .status-delivered, .status-completed {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .status-rejected, .status-canceled, .status-blocked {
+            background: #fce4ec;
+            color: #b71c1c;
+        }
+
+        .status-inactive {
+            background: #eceff1;
+            color: #455a64;
+        }
+
+        .row-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .row-btn {
+            padding: 7px 16px;
+            background-color: transparent;
+            color: #222;
+            border: 1px solid #ccc;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .row-btn:hover {
+            background-color: #222;
+            color: #fff;
+            border-color: #222;
+        }
+
+        .status-select {
+            padding: 7px 12px;
+            border: 1px solid #ccc;
+            font-size: 11px;
+            color: #444;
+            background-color: #fff;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 12 12'%3E%3Cpath fill='%23333' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            padding-right: 28px;
+            transition: border-color 0.2s;
+        }
+
+        .status-select:focus {
+            outline: none;
+            border-color: #222;
+        }
+
+        @media (max-width: 768px) {
+            .orders-table th:nth-child(3),
+            .orders-table td:nth-child(3) {
+                display: none;
+            }
+
+            .customer-email {
+                display: none;
+            }
+        }
+
+        .report-panels {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .report-panel {
+            border: 1px solid rgba(34, 34, 34, 0.08);
+            background-color: #fff;
+            padding: 24px;
+        }
+
+        .report-panel-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #222;
+            margin-bottom: 20px;
+            letter-spacing: 0.3px;
+        }
+
+        .report-bar-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .report-bar-row {
+            display: grid;
+            grid-template-columns: 110px 1fr auto;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .report-bar-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .report-bar-track {
+            height: 8px;
+            background-color: #f5f3ed;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .report-bar-fill {
+            height: 100%;
+            background-color: #222;
+            border-radius: 4px;
+            transition: width 0.4s ease;
+        }
+
+        .report-bar-value {
+            font-size: 13px;
+            font-weight: 600;
+            color: #222;
+            white-space: nowrap;
+        }
+
+        .report-plain-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .report-plain-list li {
+            font-size: 14px;
+            color: #444;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(34, 34, 34, 0.06);
+        }
+
+        .report-plain-list li:last-child {
+            border-bottom: none;
+        }
+
+        .report-empty {
+            font-size: 13px;
+            color: #999;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        @media (max-width: 768px) {
+            .report-panels {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            .nav-tabs, .header, .logout-btn, .btn-secondary {
+                display: none !important;
+            }
+        }
+    </style>
     <link rel="stylesheet" href="assets/richtexteditor/rte_theme_default.css"/>
     <script type="text/javascript" src="assets/richtexteditor/rte.js"></script>
     <script type="text/javascript" src='assets/richtexteditor/plugins/all_plugins.js'></script>
 </head>
 <body>
 
-<!-- Header -->
 <header class="header">
     <a href="#" class="brand-name">GA•RA JEWELRY</a>
     <div class="header-right">
@@ -397,41 +717,40 @@
     </div>
 </header>
 
-<!-- Navigation Tabs -->
 <nav class="nav-tabs">
     <div class="nav-tab active" onclick="showSection('listings')">All Listings</div>
     <div class="nav-tab" onclick="showSection('add')">Add Product</div>
+    <div class="nav-tab" onclick="showSection('orders')">Orders</div>
+    <div class="nav-tab" onclick="showSection('reports')">Reports</div>
 </nav>
 
-<!-- Main Content -->
 <main class="main-content">
 
-    <!-- All Listings Section -->
     <div class="content-section active" id="listingsSection">
         <div class="listings-header">
             <h2 class="section-title">All Jewelry Listings</h2>
-            <input type="text" class="search-box" placeholder="Search products...">
+            <input type="text" class="search-box" placeholder="Search products..." id="productSearchInput" oninput="filterProducts()">
         </div>
 
         <div class="stats-grid">
             <div class="stat-card">
                 <div class="stat-label">Total Products</div>
-                <div class="stat-value">24</div>
+                <div class="stat-value" id="stat-total-products">—</div>
             </div>
             <div class="stat-card">
                 <div class="stat-label">In Stock</div>
-                <div class="stat-value">21</div>
+                <div class="stat-value" id="stat-in-stock">—</div>
             </div>
             <div class="stat-card">
                 <div class="stat-label">Out of Stock</div>
-                <div class="stat-value">3</div>
+                <div class="stat-value" id="stat-out-of-stock">—</div>
             </div>
         </div>
 
         <div class="product-grid">
-            <!-- Sample Product Card -->
             <div class="product-card">
-                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect fill='%23f5f3ed' width='400' height='400'/%3E%3Cpath fill='%23d4af37' opacity='0.3' d='M200 150 L250 200 L200 250 L150 200 Z'/%3E%3C/svg%3E" alt="Product" class="product-image">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect fill='%23f5f3ed' width='400' height='400'/%3E%3Cpath fill='%23d4af37' opacity='0.3' d='M200 150 L250 200 L200 250 L150 200 Z'/%3E%3C/svg%3E"
+                     alt="Product" class="product-image">
                 <div class="product-info">
                     <div class="product-title">22K Gold Diamond Ring</div>
                     <div class="product-details">Category: Rings</div>
@@ -446,9 +765,9 @@
                 </div>
             </div>
 
-            <!-- Repeat similar cards for more products -->
             <div class="product-card">
-                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect fill='%23f5f3ed' width='400' height='400'/%3E%3Cpath fill='%23d4af37' opacity='0.3' d='M200 150 L250 200 L200 250 L150 200 Z'/%3E%3C/svg%3E" alt="Product" class="product-image">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Crect fill='%23f5f3ed' width='400' height='400'/%3E%3Cpath fill='%23d4af37' opacity='0.3' d='M200 150 L250 200 L200 250 L150 200 Z'/%3E%3C/svg%3E"
+                     alt="Product" class="product-image">
                 <div class="product-info">
                     <div class="product-title">18K Gold Necklace</div>
                     <div class="product-details">Category: Necklaces</div>
@@ -465,100 +784,219 @@
         </div>
     </div>
 
-    <!-- Add Product Section -->
     <div class="content-section" id="addJewelrySection">
-        <h2 class="section-title">Add New Jewelry Item</h2>
-            <div class="form-row">
-                <div class="form-group">
-                    <label class="form-label">Category</label>
-                    <select class="form-control" id="categorySelect" onchange="loadSubcategories()">
-                        <option value="0">Select</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Type</label>
-                    <select class="form-control" id="subcategory">
-                        <option value="0">Select</option>
-                    </select>
-                </div>
+        <h2 class="section-title" id="addJewelrySectionTitle">Add New Jewelry Item</h2>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Category</label>
+                <select class="form-control" id="categorySelect" onchange="loadSubcategories()">
+                    <option value="0">Select</option>
+                </select>
             </div>
             <div class="form-group">
-                <label class="form-label">Title</label>
-                <input type="text" class="form-control" id="title" placeholder="e.g., 22K Gold Diamond Ring">
+                <label class="form-label">Type</label>
+                <select class="form-control" id="subcategory">
+                    <option value="0">Select</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Title</label>
+            <input type="text" class="form-control" id="title" placeholder="e.g., 22K Gold Diamond Ring">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea class="form-control" id="description" placeholder="Describe your jewelry item..."></textarea>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Metal Type</label>
+                <select class="form-control" id="metalType">
+                    <option value="0">Select</option>
+                </select>
             </div>
             <div class="form-group">
-                <label class="form-label">Description</label>
-                <textarea class="form-control" id="description" placeholder="Describe your jewelry item..."></textarea>
+                <label class="form-label">Purity/Karat</label>
+                <select class="form-control" id="purity">
+                    <option value="0">Select</option>
+                </select>
             </div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label class="form-label">Metal Type</label>
-                    <select class="form-control" id="metalType">
-                        <option value="0">Select</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Purity/Karat</label>
-                    <select class="form-control" id="purity">
-                        <option value="0">Select</option>
-                    </select>
-                </div>
-            </div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label class="form-label">Stone Type</label>
-                    <select class="form-control" id="stoneType">
-                        <option value="none">None</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Weight (grams)</label>
-                    <input type="number" class="form-control" id="weight" step="0.01" min="0" placeholder="0.00">
-                </div>
-            </div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label class="form-label">Condition</label>
-                    <select class="form-control" id="condition">
-                        <option value="0">Select</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Price (Rs)</label>
-                    <input type="text" class="form-control" id="price" pattern="^\d+(\.\d{2})?$" placeholder="0.00">
-                </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Stone Type</label>
+                <select class="form-control" id="stoneType">
+                    <option value="none">None</option>
+                </select>
             </div>
             <div class="form-group">
-                <label class="form-label">Quantity</label>
-                <input type="number" class="form-control" id="qty" min="1" value="1">
+                <label class="form-label">Weight (grams)</label>
+                <input type="number" class="form-control" id="weight" step="0.01" min="0" placeholder="0.00">
             </div>
-            <div class="form-row">
-                <div class="form-group">
-                    <label class="form-label">Image 1</label>
-                    <input class="form-control" type="file" accept="image/*" id="img1">
-                </div>
-                <div class="form-group">
-                    <label class="form-label">Image 2</label>
-                    <input class="form-control" type="file" accept="image/*" id="img2">
-                </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Condition</label>
+                <select class="form-control" id="condition">
+                    <option value="0">Select</option>
+                </select>
             </div>
             <div class="form-group">
-                <label class="form-label">Image 3</label>
-                <input class="form-control" type="file" accept="image/*" id="img3">
+                <label class="form-label">Price (Rs)</label>
+                <input type="text" class="form-control" id="price" pattern="^\d+(\.\d{2})?$" placeholder="0.00">
             </div>
-            <div style="display: flex; gap: 12px; margin-top: 32px;">
-                <button type="submit" class="btn-primary" onclick="saveProduct()">Add to Listings</button>
-                <button type="button" class="btn-secondary">Clear Form</button>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Quantity</label>
+            <input type="number" class="form-control" id="qty" min="1" value="1">
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label class="form-label">Image 1</label>
+                <input class="form-control" type="file" accept="image/*" id="img1">
             </div>
+            <div class="form-group">
+                <label class="form-label">Image 2</label>
+                <input class="form-control" type="file" accept="image/*" id="img2">
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Image 3</label>
+            <input class="form-control" type="file" accept="image/*" id="img3">
+        </div>
+        <div style="display: flex; gap: 12px; margin-top: 32px;">
+            <button type="submit" class="btn-primary" id="productFormSubmitBtn" onclick="saveProduct()">Add to Listings</button>
+            <button type="button" class="btn-secondary" onclick="resetProductForm()">Clear Form</button>
+        </div>
+    </div>
+
+    <div class="content-section" id="ordersSection">
+
+        <div class="listings-header">
+            <h2 class="section-title">All Orders</h2>
+            <div style="display: flex; gap: 12px; align-items: center;">
+                <select class="search-box" style="width: 160px; cursor: pointer;" id="orderStatusFilter" onchange="filterOrders()">
+                    <option value="">All Statuses</option>
+                </select>
+                <input type="text" class="search-box" placeholder="Search by order ID or name..." id="orderSearchInput" oninput="filterOrders()">
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Orders</div>
+                <div class="stat-value" id="stat-total">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Pending</div>
+                <div class="stat-value" id="stat-pending">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Completed</div>
+                <div class="stat-value" id="stat-processing">—</div>
+            </div>
+        </div>
+
+        <div class="orders-table-wrapper">
+            <table class="orders-table">
+                <thead>
+                <tr>
+                    <th>Order</th>
+                    <th>Customer</th>
+                    <th>Items</th>
+                    <th>Date</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody id="ordersTableBody">
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <div class="content-section" id="reportsSection">
+
+        <div class="listings-header">
+            <h2 class="section-title">Business Reports</h2>
+            <button class="btn-secondary" onclick="window.print()">Print Report</button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Revenue</div>
+                <div class="stat-value" id="report-revenue">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Completed Orders</div>
+                <div class="stat-value" id="report-completed-orders">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Avg. Order Value</div>
+                <div class="stat-value" id="report-aov">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Total Customers</div>
+                <div class="stat-value" id="report-customers">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Low Stock Items</div>
+                <div class="stat-value" id="report-low-stock">—</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Out of Stock Items</div>
+                <div class="stat-value" id="report-out-of-stock">—</div>
+            </div>
+        </div>
+
+        <div class="report-panels">
+            <div class="report-panel">
+                <h3 class="report-panel-title">Orders by Status</h3>
+                <div id="reportOrdersByStatus" class="report-bar-list"></div>
+            </div>
+
+            <div class="report-panel">
+                <h3 class="report-panel-title">Revenue by Month</h3>
+                <div id="reportRevenueByMonth" class="report-bar-list"></div>
+            </div>
+        </div>
+
+        <div class="report-panels">
+            <div class="report-panel">
+                <h3 class="report-panel-title">Top Selling Products</h3>
+                <table class="orders-table">
+                    <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Units Sold</th>
+                        <th>Revenue</th>
+                    </tr>
+                    </thead>
+                    <tbody id="reportTopProducts"></tbody>
+                </table>
+            </div>
+
+            <div class="report-panel">
+                <h3 class="report-panel-title">Never Sold</h3>
+                <ul class="report-plain-list" id="reportUnsoldProducts"></ul>
+            </div>
+        </div>
+
     </div>
 
 </main>
 
 <script src="assets/js/product-listing.js"></script>
+<script src="assets/js/admin.js"></script>
+<script src="assets/js/reports.js"></script>
 <script>
     function showSection(sectionName) {
         document.getElementById('listingsSection').classList.remove('active');
         document.getElementById('addJewelrySection').classList.remove('active');
+        document.getElementById('ordersSection').classList.remove('active');
+        document.getElementById('reportsSection').classList.remove('active');
 
         const tabs = document.querySelectorAll('.nav-tab');
         tabs.forEach(tab => tab.classList.remove('active'));
@@ -569,6 +1007,13 @@
         } else if (sectionName === 'add') {
             document.getElementById('addJewelrySection').classList.add('active');
             tabs[1].classList.add('active');
+        } else if (sectionName === 'orders') {
+            document.getElementById('ordersSection').classList.add('active');
+            tabs[2].classList.add('active');
+        } else if (sectionName === 'reports') {
+            document.getElementById('reportsSection').classList.add('active');
+            tabs[3].classList.add('active');
+            loadReports();
         }
     }
 </script>

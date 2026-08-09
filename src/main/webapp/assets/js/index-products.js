@@ -91,7 +91,7 @@ function createUserProductCard(p) {
                 onerror="this.onerror=null;this.src='${NO_IMAGE}';"
             >
             <div class="product-actions">
-                <button class="action-btn" title="Add to Wishlist">
+                <button class="action-btn" title="Add to Wishlist" onclick="addToWishlist(${p.stockId})">
                     <i class="bi bi-heart"></i>
                 </button>
                 <button class="action-btn" title="View Product"

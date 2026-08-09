@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -16,16 +16,13 @@
 <script src="assets/js/footer.js"></script>
 <body>
 
-<!-- Loader -->
 <div id="loader">
     <div class="spinner-border" role="status">
         <span class="visually-hidden">Loading...</span>
     </div>
 </div>
 
-<!-- Main Content -->
 <div id="main-content">
-    <!-- Navigation -->
     <gara-header></gara-header>
     <div class="breadcrumb-section">
         <div class="container-fluid px-4">
@@ -38,11 +35,9 @@
             </ul>
         </div>
     </div>
-    <!-- Product Section -->
     <section class="product-section">
         <div class="product-container">
             <div class="product-grid">
-                <!-- Image Gallery -->
                 <div class="gallery-section">
                     <div class="main-image" id="mainImage">
                         <img id="mainProductImage" src="" alt="Product Image">
@@ -52,7 +47,6 @@
 
                 </div>
 
-                <!-- Product Info -->
                 <div class="product-info">
                     <span class="product-badge">New Arrival</span>
                     <h1 class="product-title" id="productTitle"></h1>
@@ -62,7 +56,6 @@
 
                     <p class="product-description" id="productDescription"></p>
 
-                    <!-- Quantity -->
                     <div class="quantity-section">
                         <label class="option-label">Quantity</label>
                         <div class="quantity-selector">
@@ -72,14 +65,15 @@
                         </div>
                     </div>
 
-                    <!-- Action Buttons -->
                     <div class="action-buttons">
                         <a class="add-to-cart-btn" style="text-align: center; text-decoration: none" id="add-to-cart-main" href="#">
                             <i class="bi bi-bag me-2"></i>Add to Cart
                         </a>
+                        <button class="wishlist-btn" id="productWishlistBtn" title="Add to Wishlist" onclick="toggleProductWishlist()">
+                            <i class="bi bi-heart"></i>
+                        </button>
                     </div>
 
-                    <!-- Features -->
                     <ul class="features-list">
                         <li>
                             <i class="bi bi-truck"></i>
@@ -99,7 +93,6 @@
                         </li>
                     </ul>
 
-                    <!-- Accordion -->
                     <div class="accordion-custom">
 
                         <div class="accordion-item-custom">
@@ -145,6 +138,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script src="assets/js/cart.js"></script>
+<script src="assets/js/wishlist.js"></script>
 <script src="assets/js/notiflix-aio-3.2.8.min.js"></script>
 <script>
     window.PRODUCT_STOCK_QTY = 0;
@@ -192,23 +186,6 @@
         input.value = value;
     }
 
-    function toggleWishlist() {
-        const btn = document.getElementById('wishlistBtn');
-        const icon = btn.querySelector('i');
-
-        btn.classList.toggle('active');
-
-        if (btn.classList.contains('active')) {
-            icon.classList.remove('bi-heart');
-            icon.classList.add('bi-heart-fill');
-            showNotification('Added to wishlist');
-        } else {
-            icon.classList.remove('bi-heart-fill');
-            icon.classList.add('bi-heart');
-            showNotification('Removed from wishlist');
-        }
-    }
-
     function toggleAccordion(header) {
         const content = header.nextElementSibling;
         const icon = header.querySelector('.accordion-icon');
@@ -224,9 +201,7 @@
         icon.classList.toggle('rotate');
     }
 
-    // Show notification
     function showNotification(message) {
-        // Remove existing notification if any
         const existing = document.querySelector('.notification');
         if (existing) existing.remove();
 
@@ -260,7 +235,6 @@
         }, 3000);
     }
 
-    // Add animations
     const style = document.createElement('style');
     style.textContent = `
         @keyframes slideIn {
@@ -286,11 +260,9 @@
     `;
     document.head.appendChild(style);
 
-    // Zoom on main image click
     document.getElementById('mainImage').addEventListener('click', function() {
         const img = this.querySelector('img');
 
-        // Create fullscreen overlay
         const overlay = document.createElement('div');
         overlay.style.cssText = `
             position: fixed;
@@ -319,13 +291,11 @@
         overlay.appendChild(zoomedImg);
         document.body.appendChild(overlay);
 
-        // Close on click
         overlay.addEventListener('click', function() {
             this.style.animation = 'fadeOut 0.3s ease';
             setTimeout(() => this.remove(), 300);
         });
 
-        // Add zoom animations
         const zoomStyle = document.createElement('style');
         zoomStyle.textContent = `
             @keyframes fadeIn {
@@ -344,7 +314,6 @@
         document.head.appendChild(zoomStyle);
     });
 
-    // Keyboard navigation for quantity
     document.getElementById('add-to-cart-qty').addEventListener('keydown', function(e) {
         if (e.key === 'ArrowUp') {
             e.preventDefault();
@@ -355,15 +324,12 @@
         }
     });
 
-    // Related products click
     document.querySelectorAll('.related-grid .product-card').forEach(card => {
         card.addEventListener('click', function() {
             showNotification('Loading product details...');
-            // In real implementation: window.location.href = 'product-details.html?id=...';
         });
     });
 
-    // Add scroll-to-top button when scrolling
     let scrollTopBtn = null;
 
     window.addEventListener('scroll', function() {
@@ -415,7 +381,6 @@
         }
     });
 
-    // Add share functionality
     const shareBtn = document.createElement('button');
     shareBtn.innerHTML = '<i class="bi bi-share"></i>';
     shareBtn.style.cssText = `
@@ -476,13 +441,12 @@
 
     document.body.appendChild(shareBtn);
 
-    // Lazy load images on scroll
     const lazyImages = document.querySelectorAll('img');
     const imageObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 const img = entry.target;
-                img.src = img.src; // Force reload if needed
+                img.src = img.src;
                 observer.unobserve(img);
             }
         });

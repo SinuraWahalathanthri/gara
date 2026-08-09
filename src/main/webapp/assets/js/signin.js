@@ -28,7 +28,7 @@ async function signIn() {
                 Notiflix.Report.success(
                     "GA•RA Jewelry",
                     data.message,
-                    'Okay', // button title
+                    'Okay',
                     () => {
                         window.location = "index.html"
                     },

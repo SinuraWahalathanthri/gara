@@ -133,6 +133,195 @@ public class ProductService {
         return AppUtil.GSON.toJson(responseObject);
     }
 
+    public String loadProductForEdit(int id) {
+
+        Session session = HibernateUtil.getSessionFactory().openSession();
+
+        Stock stock = session.createQuery(
+                        "SELECT s FROM Stock s " +
+                                "JOIN FETCH s.product p " +
+                                "LEFT JOIN FETCH p.images " +
+                                "WHERE p.id = :id",
+                        Stock.class
+                ).setParameter("id", id)
+                .getSingleResultOrNull();
+
+        JsonObject response = new JsonObject();
+
+        if (stock == null) {
+            response.addProperty("status", false);
+            response.addProperty("message", "Product not found");
+            session.close();
+            return AppUtil.GSON.toJson(response);
+        }
+
+        Product p = stock.getProduct();
+
+        JsonObject obj = new JsonObject();
+        obj.addProperty("productId", p.getId());
+        obj.addProperty("stockId", stock.getId());
+        obj.addProperty("title", p.getTitle());
+        obj.addProperty("description", p.getDescription());
+        obj.addProperty("weight", p.getWeight());
+        obj.addProperty("price", stock.getPrice());
+        obj.addProperty("qty", stock.getQty());
+        obj.addProperty("categoryId", p.getCategory() != null ? p.getCategory().getId() : 0);
+        obj.addProperty("typeId", p.getType() != null ? p.getType().getId() : 0);
+        obj.addProperty("metalTypeId", p.getMetalType() != null ? p.getMetalType().getId() : 0);
+        obj.addProperty("karatId", p.getKarat() != null ? p.getKarat().getId() : 0);
+        obj.addProperty("stoneTypeId", p.getStoneType() != null ? p.getStoneType().getId() : 0);
+        obj.addProperty("conditionId", p.getCondition() != null ? p.getCondition().getId() : 0);
+
+        JsonArray images = new JsonArray();
+        if (p.getImages() != null) {
+            p.getImages().forEach(images::add);
+        }
+        obj.add("images", images);
+
+        response.addProperty("status", true);
+        response.add("product", obj);
+
+        session.close();
+        return AppUtil.GSON.toJson(response);
+    }
+
+    public String updateProductDetails(int productId, ProductDTO productDTO, HttpServletRequest request) {
+
+        JsonObject responseObject = new JsonObject();
+        boolean status = false;
+        String message = "";
+
+        HttpSession httpSession = request.getSession(false);
+
+        if (httpSession == null || httpSession.getAttribute("admin") == null) {
+            message = "Admin session expired. Please login again!";
+        } else if (productDTO.getCategoryId() <= 0) {
+            message = "Please select a valid jewelry category!";
+        } else if (productDTO.getTypeId() <= 0) {
+            message = "Please select a valid jewelry type!";
+        } else if (productDTO.getTitle() == null || productDTO.getTitle().isBlank()) {
+            message = "Jewelry title is required!";
+        } else if (productDTO.getDescription() == null || productDTO.getDescription().isBlank()) {
+            message = "Jewelry description is required!";
+        } else if (productDTO.getMetalTypeId() <= 0) {
+            message = "Please select a valid metal type!";
+        } else if (productDTO.getKaratId() <= 0) {
+            message = "Please select a valid karat!";
+        } else if (productDTO.getStoneTypeId() < 0) {
+            message = "Invalid stone type!";
+        } else if (productDTO.getConditionId() <= 0) {
+            message = "Please select a valid condition!";
+        } else if (productDTO.getWeight() <= 0) {
+            message = "Weight must be greater than 0!";
+        } else if (productDTO.getPrice() <= 0) {
+            message = "Price must be greater than 0!";
+        } else if (productDTO.getQty() < 0) {
+            message = "Quantity can not be negative!";
+        } else {
+
+            Session hibernateSession = HibernateUtil.getSessionFactory().openSession();
+            Transaction transaction = hibernateSession.beginTransaction();
+
+            try {
+                Product product = hibernateSession.find(Product.class, productId);
+                Stock stock = hibernateSession.createQuery(
+                                "FROM Stock s WHERE s.product.id = :productId", Stock.class)
+                        .setParameter("productId", productId)
+                        .getSingleResultOrNull();
+
+                Category category = hibernateSession.find(Category.class, productDTO.getCategoryId());
+                Type type = hibernateSession.find(Type.class, productDTO.getTypeId());
+                MetalType metalType = hibernateSession.find(MetalType.class, productDTO.getMetalTypeId());
+                Karat karat = hibernateSession.find(Karat.class, productDTO.getKaratId());
+                StoneType stoneType = hibernateSession.find(StoneType.class, productDTO.getStoneTypeId());
+                Condition condition = hibernateSession.find(Condition.class, productDTO.getConditionId());
+
+                if (product == null || stock == null) {
+                    message = "Product not found";
+                } else if (category == null || type == null || metalType == null ||
+                        karat == null || condition == null) {
+                    message = "Invalid master data found. Please refresh and try again!";
+                } else {
+                    product.setTitle(productDTO.getTitle());
+                    product.setDescription(productDTO.getDescription());
+                    product.setCategory(category);
+                    product.setType(type);
+                    product.setMetalType(metalType);
+                    product.setKarat(karat);
+                    product.setStoneType(stoneType);
+                    product.setCondition(condition);
+                    product.setWeight(productDTO.getWeight());
+
+                    stock.setPrice(productDTO.getPrice());
+                    stock.setQty(productDTO.getQty());
+
+                    hibernateSession.merge(product);
+                    hibernateSession.merge(stock);
+
+                    transaction.commit();
+                    status = true;
+                    message = "Product updated successfully";
+                }
+
+                if (!status) {
+                    transaction.rollback();
+                }
+            } catch (HibernateException e) {
+                transaction.rollback();
+                message = "Server error while updating jewelry item!";
+                e.printStackTrace();
+            } finally {
+                hibernateSession.close();
+            }
+        }
+
+        responseObject.addProperty("status", status);
+        responseObject.addProperty("message", message);
+        return AppUtil.GSON.toJson(responseObject);
+    }
+
+    public String deleteProduct(int productId, HttpServletRequest request) {
+
+        JsonObject responseObject = new JsonObject();
+        boolean status = false;
+        String message = "";
+
+        HttpSession httpSession = request.getSession(false);
+
+        if (httpSession == null || httpSession.getAttribute("admin") == null) {
+            message = "Admin session expired. Please login again!";
+        } else {
+
+            Session hibernateSession = HibernateUtil.getSessionFactory().openSession();
+            Transaction transaction = hibernateSession.beginTransaction();
+
+            try {
+                Product product = hibernateSession.find(Product.class, productId);
+
+                if (product == null) {
+                    message = "Product not found";
+                    transaction.rollback();
+                } else {
+                    hibernateSession.remove(product);
+                    transaction.commit();
+                    status = true;
+                    message = "Product deleted successfully";
+                }
+            } catch (Exception e) {
+                if (transaction.isActive()) {
+                    transaction.rollback();
+                }
+                message = "This product can not be deleted because it is part of existing orders!";
+            } finally {
+                hibernateSession.close();
+            }
+        }
+
+        responseObject.addProperty("status", status);
+        responseObject.addProperty("message", message);
+        return AppUtil.GSON.toJson(responseObject);
+    }
+
     public String updateProduct(Product product) {
         JsonObject responseObject = new JsonObject();
         boolean status = false;
@@ -220,6 +409,7 @@ public class ProductService {
 
             JsonObject obj = new JsonObject();
             obj.addProperty("productId", p.getId());
+            obj.addProperty("stockId", s.getId());
             obj.addProperty("title", p.getTitle());
             obj.addProperty("category", p.getCategory().getValue());
             obj.addProperty("price", s.getPrice());
@@ -315,6 +505,7 @@ public class ProductService {
 
             JsonObject obj = new JsonObject();
             obj.addProperty("productId", p.getId());
+            obj.addProperty("stockId", s.getId());
             obj.addProperty("title", p.getTitle());
             obj.addProperty("category", p.getCategory().getValue());
             obj.addProperty("price", s.getPrice());
@@ -390,6 +581,7 @@ public class ProductService {
             Product p = s.getProduct();
             JsonObject obj = new JsonObject();
             obj.addProperty("productId", p.getId());
+            obj.addProperty("stockId", s.getId());
             obj.addProperty("title", p.getTitle());
             obj.addProperty("category", p.getCategory().getValue());
             obj.addProperty("price", s.getPrice());

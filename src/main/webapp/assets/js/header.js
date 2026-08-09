@@ -1,20 +1,17 @@
-class GaraHeader extends HTMLElement {
+﻿class GaraHeader extends HTMLElement {
     connectedCallback() {
         this.innerHTML = `
-<!-- Search Overlay -->
 <div class="search-overlay" id="searchOverlay">
     <button class="search-close-btn" onclick="window.garaSearch.close()">
         <i class="bi bi-x"></i>
     </button>
 
     <div class="search-overlay-content">
-        <!-- Search Header -->
         <div class="search-header">
             <h2 class="search-title">Find Your Perfect Piece</h2>
             <p class="search-subtitle">Search our exclusive collection</p>
         </div>
 
-        <!-- Main Search Bar -->
         <div class="main-search-wrapper">
             <i class="bi bi-search main-search-icon"></i>
             <input 
@@ -27,12 +24,10 @@ class GaraHeader extends HTMLElement {
             <button class="main-search-btn" onclick="window.garaSearch.performSearch()">Search</button>
         </div>
 
-        <!-- Filters Section -->
         <div class="filters-section">
             <h3 class="filters-title">Refine Your Search</h3>
             
             <div class="filters-grid">
-                <!-- Category Filter -->
                 <div class="filter-group">
                     <label class="filter-label">Category</label>
                     <select class="filter-select" id="categoryFilter">
@@ -40,7 +35,6 @@ class GaraHeader extends HTMLElement {
                     </select>
                 </div>
 
-                <!-- Metal Type Filter -->
                 <div class="filter-group">
                     <label class="filter-label">Metal Type</label>
                     <select class="filter-select" id="metalTypeFilter">
@@ -48,7 +42,6 @@ class GaraHeader extends HTMLElement {
                     </select>
                 </div>
 
-                <!-- Stone Type Filter -->
                 <div class="filter-group">
                     <label class="filter-label">Stone Type</label>
                     <select class="filter-select" id="stoneTypeFilter">
@@ -56,7 +49,6 @@ class GaraHeader extends HTMLElement {
                     </select>
                 </div>
 
-                <!-- Karat Filter -->
                 <div class="filter-group">
                     <label class="filter-label">Karat</label>
                     <select class="filter-select" id="karatFilter">
@@ -64,7 +56,6 @@ class GaraHeader extends HTMLElement {
                     </select>
                 </div>
 
-                <!-- Price Range -->
                 <div class="filter-group price-range-wrapper">
                     <label class="filter-label">Price Range</label>
                     <div class="price-values">
@@ -118,7 +109,6 @@ class GaraHeader extends HTMLElement {
                 </div>
             </div>
 
-            <!-- Filter Actions -->
             <div class="filter-actions">
                 <button class="filter-btn filter-btn-secondary" onclick="window.garaSearch.resetFilters()">
                     Reset Filters
@@ -129,7 +119,6 @@ class GaraHeader extends HTMLElement {
             </div>
         </div>
 
-        <!-- Quick Links -->
         <div class="quick-links">
             <h4 class="quick-links-title">Popular Searches</h4>
             <div class="quick-links-list">
@@ -148,20 +137,19 @@ class GaraHeader extends HTMLElement {
     <div class="container-fluid">
         <a class="logo-text" href="index.html">GA•RA JEWELRY</a>
 
-        <!-- Mobile Icons -->
         <div class="d-flex d-lg-none align-items-center gap-3">
             <button class="icon-btn" id="mobileSearchBtn">
                 <i class="bi bi-search"></i>
             </button>
             <button class="icon-btn" id="mobileWishlistBtn">
                 <i class="bi bi-heart"></i>
+                <span class="wishlist-badge" id="mobile-wishlist-badge">0</span>
             </button>
             <div style="position: relative;">
                 <button class="icon-btn" id="mobileCartBtn">
                     <i class="bi bi-bag"></i>
                  <span class="cart-badge" id="mobile-cart-badge">0</span>
                 </button>
-                <!-- Cart Dropdown -->
                 <div class="cart-dropdown" id="mobileCartDropdown">
                     <div class="cart-header">
                         <span class="cart-title">Shopping Cart</span>
@@ -184,11 +172,10 @@ class GaraHeader extends HTMLElement {
                 <button class="icon-btn" id="mobileUserBtn">
                     <i class="bi bi-person"></i>
                 </button>
-                <!-- User Dropdown -->
                 <div class="user-dropdown" id="mobileUserDropdown">
-                    <div class="user-welcome">Welcome Back!</div>
-                    <div class="user-subtitle">Sign in to access your account</div>
-                    <div class="user-actions">
+                    <div class="user-welcome" id="mobileUserWelcome">Welcome Back!</div>
+                    <div class="user-subtitle" id="mobileUserSubtitle">Sign in to access your account</div>
+                    <div class="user-actions" id="mobileUserActions">
                         <a href="sign-in.html" class="user-btn user-btn-primary">
                             <i class="bi bi-box-arrow-in-right"></i>
                             Sign In
@@ -220,7 +207,6 @@ class GaraHeader extends HTMLElement {
             </button>
         </div>
 
-        <!-- Desktop Menu -->
         <div class="collapse navbar-collapse justify-content-center d-none d-lg-flex">
             <ul class="navbar-nav mb-0">
                 <li class="nav-item"><a class="nav-link" href="#">New Arrivals</a></li>
@@ -232,23 +218,22 @@ class GaraHeader extends HTMLElement {
             </ul>
         </div>
 
-        <!-- Desktop Icons -->
         <div class="d-none d-lg-flex align-items-center gap-4">
             <button class="icon-btn" id="searchBtn">
                 <i class="bi bi-search"></i>
             </button>
             <button class="icon-btn" id="wishlistBtn">
                 <i class="bi bi-heart"></i>
+                <span class="wishlist-badge" id="wishlist-badge">0</span>
             </button>
             <div style="position: relative;">
                 <button class="icon-btn" id="userBtn">
                     <i class="bi bi-person"></i>
                 </button>
-                <!-- User Dropdown -->
                 <div class="user-dropdown" id="userDropdown">
-                    <div class="user-welcome">Welcome Back!</div>
-                    <div class="user-subtitle">Sign in to access your account</div>
-                    <div class="user-actions">
+                    <div class="user-welcome" id="userWelcome">Welcome Back!</div>
+                    <div class="user-subtitle" id="userSubtitle">Sign in to access your account</div>
+                    <div class="user-actions" id="userActions">
                         <a href="sign-in.html" class="user-btn user-btn-primary">
                             <i class="bi bi-box-arrow-in-right"></i>
                             Sign In
@@ -265,7 +250,6 @@ class GaraHeader extends HTMLElement {
                     <i class="bi bi-bag"></i>
                    <span class="cart-badge" id="cart-badge">0</span>
                 </button>
-                <!-- Cart Dropdown -->
                 <div class="cart-dropdown" id="cartDropdown">
                     <div class="cart-header">
                         <span class="cart-title">Shopping Cart</span>
@@ -292,6 +276,112 @@ class GaraHeader extends HTMLElement {
         this.initEvents();
         this.initSearchFunctionality();
         this.updateCartUI([]);
+        this.checkAuthState();
+    }
+
+    async checkAuthState() {
+        try {
+            const response = await fetch("api/profiles/user-profile", {
+                credentials: "include",
+                cache: "no-store"
+            });
+
+            if (!response.ok || response.redirected) {
+                this.renderGuestState();
+                return;
+            }
+
+            const data = await response.json();
+            if (data.user) {
+                this.renderUserState(data.user);
+            } else {
+                this.renderGuestState();
+            }
+        } catch (e) {
+            this.renderGuestState();
+        }
+    }
+
+    renderUserState(user) {
+        const welcomeHtml = `Welcome Back, ${user.firstName}!`;
+        const subtitleHtml = user.email;
+        const actionsHtml = `
+            <a href="account.html" class="user-btn user-btn-primary">
+                <i class="bi bi-person-circle"></i>
+                Go to Account
+            </a>
+            <button type="button" class="user-btn user-btn-secondary" data-signout>
+                <i class="bi bi-box-arrow-right"></i>
+                Sign Out
+            </button>
+        `;
+
+        const welcome = this.querySelector("#userWelcome");
+        const subtitle = this.querySelector("#userSubtitle");
+        const actions = this.querySelector("#userActions");
+        if (welcome) welcome.textContent = welcomeHtml;
+        if (subtitle) subtitle.textContent = subtitleHtml;
+        if (actions) actions.innerHTML = actionsHtml;
+
+        const mWelcome = this.querySelector("#mobileUserWelcome");
+        const mSubtitle = this.querySelector("#mobileUserSubtitle");
+        const mActions = this.querySelector("#mobileUserActions");
+        if (mWelcome) mWelcome.textContent = welcomeHtml;
+        if (mSubtitle) mSubtitle.textContent = subtitleHtml;
+        if (mActions) mActions.innerHTML = actionsHtml;
+    }
+
+    renderGuestState() {
+        const welcomeText = "Welcome Back!";
+        const subtitleText = "Sign in to access your account";
+        const desktopActionsHtml = `
+            <a href="sign-in.html" class="user-btn user-btn-primary">
+                <i class="bi bi-box-arrow-in-right"></i>
+                Sign In
+            </a>
+            <a href="account.html" class="user-btn user-btn-secondary">
+                <i class="bi bi-person-plus"></i>
+                Go to Account
+            </a>
+        `;
+        const mobileActionsHtml = `
+            <a href="sign-in.html" class="user-btn user-btn-primary">
+                <i class="bi bi-box-arrow-in-right"></i>
+                Sign In
+            </a>
+            <a href="sign-up.html" class="user-btn user-btn-secondary">
+                <i class="bi bi-person-plus"></i>
+                Create Account
+            </a>
+        `;
+
+        const welcome = this.querySelector("#userWelcome");
+        const subtitle = this.querySelector("#userSubtitle");
+        const actions = this.querySelector("#userActions");
+        if (welcome) welcome.textContent = welcomeText;
+        if (subtitle) subtitle.textContent = subtitleText;
+        if (actions) actions.innerHTML = desktopActionsHtml;
+
+        const mWelcome = this.querySelector("#mobileUserWelcome");
+        const mSubtitle = this.querySelector("#mobileUserSubtitle");
+        const mActions = this.querySelector("#mobileUserActions");
+        if (mWelcome) mWelcome.textContent = welcomeText;
+        if (mSubtitle) mSubtitle.textContent = subtitleText;
+        if (mActions) mActions.innerHTML = mobileActionsHtml;
+    }
+
+    async signOut() {
+        try {
+            const response = await fetch("api/users/logout", {
+                method: "GET",
+                credentials: "include"
+            });
+            if (response.ok) {
+                window.location.href = "index.html";
+            }
+        } catch (e) {
+            console.error(e);
+        }
     }
 
     updateCartUI(cartItems = []) {
@@ -397,11 +487,17 @@ class GaraHeader extends HTMLElement {
         });
 
         this.querySelector('#wishlistBtn')?.addEventListener('click', () => {
-            alert('Wishlist - coming soon!');
+            window.location.href = 'wishlist.html';
         });
 
         this.querySelector('#mobileWishlistBtn')?.addEventListener('click', () => {
-            alert('Wishlist - coming soon!');
+            window.location.href = 'wishlist.html';
+        });
+
+        this.addEventListener('click', (e) => {
+            if (e.target.closest('[data-signout]')) {
+                this.signOut();
+            }
         });
     }
 
@@ -449,7 +545,7 @@ class GaraHeader extends HTMLElement {
             },
 
             applyFilters: async () => {
-                isSearching = true; // 🔴 REQUIRED
+                isSearching = true;
 
                 const params = new URLSearchParams();
 
@@ -471,9 +567,8 @@ class GaraHeader extends HTMLElement {
                 const minPrice = Number(document.getElementById("minPriceInput").value);
                 const maxPrice = Number(document.getElementById("maxPriceInput").value);
 
-// 🔴 only apply price if user actually changed it
                 if (minPrice > 0) params.append("minPrice", minPrice);
-                if (maxPrice < 1000000) params.append("maxPrice", maxPrice); // realistic upper bound
+                if (maxPrice < 1000000) params.append("maxPrice", maxPrice);
 
 
                 const res = await fetch(`api/products/public/advanced-search?${params}`);
@@ -523,7 +618,7 @@ class GaraHeader extends HTMLElement {
                 minInput.value = minVal;
                 maxInput.value = maxVal;
 
-                const maxRange = parseInt(maxSlider.max); // dynamic
+                const maxRange = parseInt(maxSlider.max);
                 const percent1 = (minVal / maxRange) * 100;
                 const percent2 = (maxVal / maxRange) * 100;
                 track.style.left = percent1 + '%';

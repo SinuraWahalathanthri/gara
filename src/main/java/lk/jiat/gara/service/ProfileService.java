@@ -22,7 +22,6 @@ import java.util.List;
 
 public class ProfileService {
 
-/// Load Address Part
     public String loadUserAddresses(@Context HttpServletRequest request) {
         JsonObject responseObject = new JsonObject();
         HttpSession httpSession = request.getSession(false);
@@ -80,14 +79,12 @@ public class ProfileService {
         res.addProperty("message", "Default address updated");
         return AppUtil.GSON.toJson(res);
     }
-    /// load address part end
 
     public String userProfile(@Context HttpServletRequest request) {
         JsonObject responseObject = new JsonObject();
         boolean status = false;
         String message = "";
 
-        /// user-profile-data-loading-start
         HttpSession httpSession = request.getSession(false);
         User user = (User) httpSession.getAttribute("user");
 
@@ -126,7 +123,6 @@ public class ProfileService {
         userDTO.setSinceAt(sinceAt);
 
         responseObject.add("user", AppUtil.GSON.toJsonTree(userDTO));
-        /// user-profile-data-loading-end
         hibernateSession.close();
         responseObject.addProperty("status", status);
         responseObject.addProperty("message", message);
@@ -139,7 +135,6 @@ public class ProfileService {
         boolean status = false;
         String message = "";
 
-        /// profile-update-start
         if (userDTO.getFirstName() == null) {
             message = "First name is required!";
         } else if (userDTO.getFirstName().isBlank()) {
@@ -252,7 +247,6 @@ public class ProfileService {
                 hibernateSession.close();
             }
         }
-        /// profile-update-end
 
         responseObject.addProperty("status", status);
         responseObject.addProperty("message", message);

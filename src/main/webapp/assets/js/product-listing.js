@@ -164,13 +164,9 @@ async function loadSubcategories() {
 
 const editor1 = new RichTextEditor("#description");
 
+let editingProductId = null;
 
-async function saveProduct() {
-    Notiflix.Loading.pulse("Wait...", {
-        clickToClose: false,
-        svgColor: '#0284c7'
-    });
-
+function readProductForm() {
     let categorySelect = document.getElementById("categorySelect");
     let subCategorySelect = document.getElementById("subcategory");
     let title = document.getElementById("title");
@@ -183,8 +179,7 @@ async function saveProduct() {
     let price = document.getElementById("price");
     let qty = document.getElementById("qty");
 
-
-    const productDataObj = {
+    return {
         categoryId: parseInt(categorySelect.value),
         typeId: parseInt(subCategorySelect.value),
         title: title.value,
@@ -197,8 +192,30 @@ async function saveProduct() {
         price: parseFloat(price.value),
         qty: parseInt(qty.value)
     };
+}
 
-    console.log("Sending product:", productDataObj);
+function hasSelectedImages() {
+    const img1 = document.getElementById("img1");
+    const img2 = document.getElementById("img2");
+    const img3 = document.getElementById("img3");
+    return img1.files.length > 0 || img2.files.length > 0 || img3.files.length > 0;
+}
+
+async function saveProduct() {
+    if (editingProductId) {
+        await updateProduct(editingProductId);
+    } else {
+        await createProduct();
+    }
+}
+
+async function createProduct() {
+    Notiflix.Loading.pulse("Wait...", {
+        clickToClose: false,
+        svgColor: '#0284c7'
+    });
+
+    const productDataObj = readProductForm();
 
     const formData = new FormData();
     formData.append("product", JSON.stringify(productDataObj));
@@ -212,6 +229,9 @@ async function saveProduct() {
             const data = await response.json();
             if (data.status) {
                 await uploadProductImages(data.productId);
+                resetProductForm();
+                showSection('listings');
+                await loadAllProducts();
             } else {
                 Notiflix.Notify.failure(data.message, {
                     position: 'center-top'
@@ -229,6 +249,149 @@ async function saveProduct() {
     } finally {
         Notiflix.Loading.remove();
     }
+}
+
+async function updateProduct(productId) {
+    Notiflix.Loading.pulse("Wait...", {
+        clickToClose: false,
+        svgColor: '#0284c7'
+    });
+
+    const productDataObj = readProductForm();
+
+    const formData = new FormData();
+    formData.append("product", JSON.stringify(productDataObj));
+
+    try {
+        const response = await fetch(`api/products/${productId}`, {
+            method: "PUT",
+            body: formData
+        });
+        if (response.ok) {
+            const data = await response.json();
+            if (data.status) {
+                if (hasSelectedImages()) {
+                    await uploadProductImages(productId);
+                }
+                Notiflix.Notify.success(data.message, {
+                    position: 'center-top'
+                });
+                resetProductForm();
+                showSection('listings');
+                await loadAllProducts();
+            } else {
+                Notiflix.Notify.failure(data.message, {
+                    position: 'center-top'
+                });
+            }
+        } else {
+            Notiflix.Notify.failure("Product details updating failed!", {
+                position: 'center-top'
+            });
+        }
+    } catch (e) {
+        Notiflix.Notify.failure(e.message, {
+            position: 'center-top'
+        });
+    } finally {
+        Notiflix.Loading.remove();
+    }
+}
+
+async function editProduct(productId) {
+    Notiflix.Loading.pulse("Loading product...", {
+        clickToClose: false,
+        svgColor: '#0284c7'
+    });
+
+    try {
+        const response = await fetch(`api/products/admin/${productId}`);
+        const data = await response.json();
+
+        if (!data.status) {
+            Notiflix.Notify.failure(data.message || "Failed to load product", {position: 'center-top'});
+            return;
+        }
+
+        const p = data.product;
+        editingProductId = p.productId;
+
+        showSection('add');
+
+        document.getElementById("categorySelect").value = p.categoryId;
+        await loadSubcategories();
+        document.getElementById("subcategory").value = p.typeId;
+
+        document.getElementById("title").value = p.title;
+        editor1.setHTMLCode(p.description);
+        document.getElementById("metalType").value = p.metalTypeId;
+        document.getElementById("purity").value = p.karatId;
+        document.getElementById("stoneType").value = p.stoneTypeId;
+        document.getElementById("weight").value = p.weight;
+        document.getElementById("condition").value = p.conditionId;
+        document.getElementById("price").value = p.price;
+        document.getElementById("qty").value = p.qty;
+
+        document.getElementById("addJewelrySectionTitle").innerText = "Edit Jewelry Item";
+        document.getElementById("productFormSubmitBtn").innerText = "Update Listing";
+
+    } catch (e) {
+        Notiflix.Notify.failure(e.message, {position: 'center-top'});
+    } finally {
+        Notiflix.Loading.remove();
+    }
+}
+
+function resetProductForm() {
+    editingProductId = null;
+
+    document.getElementById("categorySelect").value = "0";
+    document.getElementById("subcategory").innerHTML = `<option value="0">Select</option>`;
+    document.getElementById("title").value = "";
+    editor1.setHTMLCode("");
+    document.getElementById("metalType").value = "0";
+    document.getElementById("purity").value = "0";
+    document.getElementById("stoneType").value = "0";
+    document.getElementById("weight").value = "";
+    document.getElementById("condition").value = "0";
+    document.getElementById("price").value = "";
+    document.getElementById("qty").value = "1";
+    document.getElementById("img1").value = "";
+    document.getElementById("img2").value = "";
+    document.getElementById("img3").value = "";
+
+    document.getElementById("addJewelrySectionTitle").innerText = "Add New Jewelry Item";
+    document.getElementById("productFormSubmitBtn").innerText = "Add to Listings";
+}
+
+function deleteProduct(productId) {
+    Notiflix.Confirm.show(
+        "Delete Product",
+        "Are you sure you want to delete this product? This can not be undone.",
+        "Delete",
+        "Cancel",
+        async () => {
+            try {
+                Notiflix.Loading.pulse("Deleting...");
+
+                const response = await fetch(`api/products/${productId}`, {
+                    method: "DELETE"
+                });
+                const data = await response.json();
+
+                if (data.status) {
+                    Notiflix.Notify.success(data.message, {position: 'center-top'});
+                    await loadAllProducts();
+                } else {
+                    Notiflix.Notify.failure(data.message, {position: 'center-top'});
+                }
+            } catch (e) {
+                Notiflix.Notify.failure(e.message, {position: 'center-top'});
+            } finally {
+                Notiflix.Loading.remove();
+            }
+        }
+    );
 }
 
 async function uploadProductImages(productId) {
@@ -275,31 +438,63 @@ async function uploadProductImages(productId) {
 }
 
 
+let allAdminProducts = [];
+
 async function loadAllProducts() {
     try {
         const res = await fetch("api/products/admin/list");
         const data = await res.json();
 
-        const grid = document.querySelector(".product-grid");
-        grid.innerHTML = "";
+        allAdminProducts = data.products;
+        renderProductGrid(allAdminProducts);
 
         let inStockCount = 0;
         let outOfStockCount = 0;
 
-        data.products.forEach(p => {
-            grid.innerHTML += createProductCard(p);
+        allAdminProducts.forEach(p => {
             if (p.qty > 0) inStockCount++;
             else outOfStockCount++;
         });
 
-        document.querySelectorAll(".stat-value")[0].innerText = data.total;
-        document.querySelectorAll(".stat-value")[1].innerText = inStockCount;
-        document.querySelectorAll(".stat-value")[2].innerText = outOfStockCount;
+        document.getElementById("stat-total-products").innerText = data.total;
+        document.getElementById("stat-in-stock").innerText = inStockCount;
+        document.getElementById("stat-out-of-stock").innerText = outOfStockCount;
 
     } catch (e) {
         console.error(e);
         Notiflix.Notify.failure("Failed to load products");
     }
+}
+
+function renderProductGrid(products) {
+    const grid = document.querySelector(".product-grid");
+    grid.innerHTML = "";
+
+    if (products.length === 0) {
+        grid.innerHTML = `<p class="report-empty">No products match your search</p>`;
+        return;
+    }
+
+    products.forEach(p => {
+        grid.innerHTML += createProductCard(p);
+    });
+}
+
+function filterProducts() {
+    const keyword = document.getElementById("productSearchInput").value.trim().toLowerCase();
+
+    if (!keyword) {
+        renderProductGrid(allAdminProducts);
+        return;
+    }
+
+    const filtered = allAdminProducts.filter(p =>
+        p.title.toLowerCase().includes(keyword) ||
+        (p.category || "").toLowerCase().includes(keyword) ||
+        (p.metal || "").toLowerCase().includes(keyword)
+    );
+
+    renderProductGrid(filtered);
 }
 
 
@@ -328,8 +523,8 @@ function createProductCard(p) {
             <div class="product-price">Rs ${Number(p.price || 0).toLocaleString()}</div>
 
             <div class="product-actions">
-                <button class="action-btn edit-btn" ${isOutOfStock ? 'disabled' : ''} onclick="editProduct(${p.productId})">Edit</button>
-                <button class="action-btn delete-btn" ${isOutOfStock ? 'disabled' : ''} onclick="deleteProduct(${p.productId})">Delete</button>
+                <button class="action-btn edit-btn" onclick="editProduct(${p.productId})">Edit</button>
+                <button class="action-btn delete-btn" onclick="deleteProduct(${p.productId})">Delete</button>
             </div>
         </div>
     </div>`;

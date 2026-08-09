@@ -7,7 +7,6 @@ import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
-import lk.jiat.gara.util.AppUtil;
 import lk.jiat.gara.dto.ProductDTO;
 import lk.jiat.gara.entity.Product;
 import lk.jiat.gara.service.FileUploadService;
@@ -84,6 +83,44 @@ public class ProductController {
         String responseJson = new ProductService().loadAllProductsForAdmin();
         return Response.ok().entity(responseJson).build();
     }
+    @Path("/admin/{id}")
+    @GET
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response loadProductForEdit(@PathParam("id") int id, @Context HttpServletRequest request) {
+
+        if (request.getSession(false) == null ||
+                request.getSession(false).getAttribute("admin") == null) {
+
+            JsonObject obj = new JsonObject();
+            obj.addProperty("status", false);
+            obj.addProperty("message", "Unauthorized");
+            return Response.status(Response.Status.UNAUTHORIZED)
+                    .entity(AppUtil.GSON.toJson(obj))
+                    .build();
+        }
+
+        String responseJson = new ProductService().loadProductForEdit(id);
+        return Response.ok().entity(responseJson).build();
+    }
+
+    @Path("/{id}")
+    @PUT
+    @Consumes(MediaType.MULTIPART_FORM_DATA)
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response updateProduct(@PathParam("id") int id, @FormDataParam("product") String productJson, @Context HttpServletRequest request) {
+        ProductDTO productDTO = AppUtil.GSON.fromJson(productJson, ProductDTO.class);
+        String responseJson = new ProductService().updateProductDetails(id, productDTO, request);
+        return Response.ok().entity(responseJson).build();
+    }
+
+    @Path("/{id}")
+    @DELETE
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response deleteProduct(@PathParam("id") int id, @Context HttpServletRequest request) {
+        String responseJson = new ProductService().deleteProduct(id, request);
+        return Response.ok().entity(responseJson).build();
+    }
+
     @Path("/public/list")
     @GET
     @Produces(MediaType.APPLICATION_JSON)

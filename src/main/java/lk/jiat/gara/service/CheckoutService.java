@@ -10,6 +10,7 @@ import lk.jiat.gara.util.HibernateUtil;
 import lk.jiat.gara.util.PayHereUtil;
 import lk.jiat.gara.validation.Validator;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 
 import java.text.DecimalFormat;
 import java.util.List;
@@ -33,7 +34,6 @@ public class CheckoutService {
         try {
             CheckoutDTO dto = new CheckoutDTO();
 
-            // load latest address
             Address address = hibernateSession.createQuery(
                             "SELECT a FROM Address a WHERE a.user = :user ORDER BY a.id DESC", Address.class)
                     .setParameter("user", sessionUser)
@@ -49,13 +49,11 @@ public class CheckoutService {
                 addrDto.setMobile(address.getMobile());
                 addrDto.setPrimary(address.isPrimary());
 
-                // city
                 CityDTO cityDto = new CityDTO();
                 cityDto.setId(address.getCity().getId());
                 cityDto.setName(address.getCity().getName());
                 addrDto.setCity(cityDto);
 
-                // user
                 UserDTO userDto = new UserDTO();
                 userDto.setFirstName(address.getUser().getFirstName());
                 userDto.setLastName(address.getUser().getLastName());
@@ -67,7 +65,6 @@ public class CheckoutService {
                 message = "Your account details are incomplete. Please fill your shipping address.";
             }
 
-            // load cities
             List<City> cityList = hibernateSession.createQuery("SELECT c FROM City c ORDER BY c.name ASC", City.class).list();
             List<CityDTO> cityDtos = cityList.stream()
                     .map(c -> {
@@ -79,7 +76,6 @@ public class CheckoutService {
                     .collect(Collectors.toList());
             dto.setCityList(cityDtos);
 
-            // load cart
             List<Cart> cartList = hibernateSession.createQuery(
                             "SELECT c FROM Cart c WHERE c.user = :user", Cart.class)
                     .setParameter("user", sessionUser)
@@ -113,8 +109,6 @@ public class CheckoutService {
 
                 dto.setCartList(cartDtos);
 
-
-                // delivery type
                 List<DeliveryType> deliveryTypes = hibernateSession.createQuery("SELECT d FROM DeliveryType d", DeliveryType.class).list();
                 List<DeliveryTypeDTO> deliveryDtos = deliveryTypes.stream()
                         .map(dt -> {
@@ -149,116 +143,131 @@ public class CheckoutService {
         return AppUtil.GSON.toJson(responseObject);
     }
 
+    private final OrderService orderService = new OrderService();
+    private static final DecimalFormat DF = new DecimalFormat("0.00");
+
     public String processCheckout(CheckoutRequestDTO dto, HttpServletRequest request) {
         JsonObject responseObject = new JsonObject();
         boolean status = false;
         String message = "";
 
         Session hibernateSession = HibernateUtil.getSessionFactory().openSession();
-        User sessionUser = (User) request.getSession().getAttribute("user");
-        if (sessionUser == null) {
-            message = "Session expired! Please login again";
-        } else {
-            User user = hibernateSession.find(User.class, sessionUser.getId());
-            if (dto.isCurrentAddress()) {
-                Address address = hibernateSession.createQuery("FROM Address a WHERE a.user=:user AND a.isPrimary=:primary", Address.class)
-                        .setParameter("user", user)
-                        .setParameter("primary", dto.isCurrentAddress())
-                        .getSingleResultOrNull();
-                if (address == null) {
-                    message = "Address not found. Please entered address again!";
-                } else {
-                    if (!address.isPrimary()) {
-                        message = "Given address is not your primary address!";
-                    } else {
-                        // order pending method calling here
-                        Order pendingOrder = createPendingOrder(user, hibernateSession, address);
-//                        System.out.println(pendingOrder.getId());
-                        PayHereDTO paymentDetails = createPaymentDetails(hibernateSession, pendingOrder);
-                        responseObject.add("PayHere", AppUtil.GSON.toJsonTree(paymentDetails));
-                        status = true;
-                    }
-                }
+        Transaction transaction = null;
+
+        try {
+            User sessionUser = (User) request.getSession().getAttribute("user");
+            if (sessionUser == null) {
+                message = "Session expired! Please login again";
             } else {
-                if (dto.getFirstName().isBlank()) {
-                    message = "First name is required!";
-                } else if (dto.getLastName().isBlank()) {
-                    message = "Last name is required!";
-                } else if (!dto.getCitySelect().matches(Validator.IS_INTEGER)) {
-                    message = "Invalid city. Please select correct city!";
-                } else if (Integer.parseInt(dto.getCitySelect()) == AppUtil.DEFAULT_SELECTOR_VALUE) {
-                    message = "Invalid city. Please select correct city!";
-                } else if (dto.getLineOne().isBlank()) {
-                    message = "Address line one is required!";
-                } else if (dto.getPostalCode().isBlank()) {
-                    message = "Postal code is required!";
-                } else if (dto.getPostalCode().matches(Validator.POSTAL_CODE_VALIDATION)) {
-                    message = "Enter correct postal code!";
-                } else if (dto.getMobile().isBlank()) {
-                    message = "Mobile number is required!";
-                } else if (dto.getMobile().matches(Validator.MOBILE_VALIDATION)) {
-                    message = "Enter valid mobile number!";
+                User user = hibernateSession.find(User.class, sessionUser.getId());
+                transaction = hibernateSession.beginTransaction();
+
+                Address deliveryAddress = null;
+
+                if (dto.isCurrentAddress()) {
+                    deliveryAddress = hibernateSession.createQuery("FROM Address a WHERE a.user=:user AND a.isPrimary=:primary", Address.class)
+                            .setParameter("user", user)
+                            .setParameter("primary", true)
+                            .getSingleResultOrNull();
+                    if (deliveryAddress == null) {
+                        message = "Address not found. Please enter address again!";
+                    }
                 } else {
-
-                    City city = hibernateSession.find(City.class, Integer.parseInt(dto.getCitySelect()));
-                    if (city == null) {
-                        message = "City not found. Please check correct city!";
+                    if (dto.getFirstName().isBlank()) {
+                        message = "First name is required!";
+                    } else if (dto.getLastName().isBlank()) {
+                        message = "Last name is required!";
+                    } else if (dto.getMobile().isBlank()) {
+                        message = "Mobile number is required!";
+                    } else if (!dto.getMobile().matches(Validator.MOBILE_VALIDATION)) {
+                        message = "Enter valid mobile number!";
+                    } else if (!dto.getCitySelect().matches(Validator.IS_INTEGER) || Integer.parseInt(dto.getCitySelect()) == AppUtil.DEFAULT_SELECTOR_VALUE) {
+                        message = "Invalid city. Please select correct city!";
+                    } else if (dto.getLineOne().isBlank()) {
+                        message = "Address line one is required!";
+                    } else if (dto.getPostalCode().isBlank()) {
+                        message = "Postal code is required!";
+                    } else if (!dto.getPostalCode().matches(Validator.POSTAL_CODE_VALIDATION)) {
+                        message = "Enter correct postal code!";
                     } else {
-                        // if someone add address except tick checkbox we have to change primary address from current to entered details
-                        // so, we have to change current primary address before entering the new address for the prevention two primary addresses
-
-                        Address existingPrimary = hibernateSession.createQuery("FROM Address a WHERE a.isPrimary=:primary AND a.user=:user", Address.class)
-                                .setParameter("primary", true)
-                                .setParameter("user", user)
-                                .getSingleResultOrNull();
-                        if (existingPrimary != null) {
-                            // primary address found
-                            existingPrimary.setPrimary(false);
-                            hibernateSession.merge(existingPrimary);
+                        City city = hibernateSession.find(City.class, Integer.parseInt(dto.getCitySelect()));
+                        if (city == null) {
+                            message = "City not found. Please check correct city!";
                         } else {
-                            Address address = new Address();
-                            address.setPrimary(true);
-                            address.setLineOne(dto.getLineOne());
-                            address.setLineTwo(dto.getLineTwo());
-                            address.setPostalCode(dto.getPostalCode());
-                            address.setMobile(dto.getMobile());
-                            address.setCity(city);
-                            hibernateSession.persist(address);
-                            // order pending metho calling here
-                            Order pendingOrder = createPendingOrder(user, hibernateSession, address);
-                            PayHereDTO paymentDetails = createPaymentDetails(hibernateSession, pendingOrder);
-                            responseObject.add("PayHere", AppUtil.GSON.toJsonTree(paymentDetails));
-                            status = true;
+                            List<Address> existingPrimaryList = hibernateSession.createQuery("FROM Address a WHERE a.isPrimary=:primary AND a.user=:user", Address.class)
+                                    .setParameter("primary", true)
+                                    .setParameter("user", user)
+                                    .getResultList();
+                            for (Address existingPrimary : existingPrimaryList) {
+                                existingPrimary.setPrimary(false);
+                                hibernateSession.merge(existingPrimary);
+                            }
+
+                            deliveryAddress = new Address();
+                            deliveryAddress.setUser(user);
+                            deliveryAddress.setPrimary(true);
+                            deliveryAddress.setLineOne(dto.getLineOne());
+                            deliveryAddress.setLineTwo(dto.getLineTwo());
+                            deliveryAddress.setPostalCode(dto.getPostalCode());
+                            deliveryAddress.setCity(city);
+                            deliveryAddress.setMobile(dto.getMobile());
+                            hibernateSession.persist(deliveryAddress);
                         }
                     }
                 }
-            }
 
+                if (deliveryAddress != null && message.isBlank()) {
+                    Order pendingOrder = orderService.createPendingOrder(user, hibernateSession);
+                    assignDeliveryPricing(hibernateSession, pendingOrder, deliveryAddress);
+
+                    PayHereDTO paymentDetails = createPaymentDetails(hibernateSession, pendingOrder, deliveryAddress);
+                    responseObject.add("PayHere", AppUtil.GSON.toJsonTree(paymentDetails));
+                    status = true;
+                    transaction.commit();
+                } else if (transaction != null && transaction.isActive()) {
+                    transaction.rollback();
+                }
+            }
+        } catch (Exception e) {
+            if (transaction != null && transaction.isActive()) transaction.rollback();
+            e.printStackTrace();
+            message = "An error occurred during system check execution: " + e.getMessage();
+        } finally {
+            hibernateSession.close();
         }
-        hibernateSession.beginTransaction().commit();
-        hibernateSession.close();
+
         responseObject.addProperty("status", status);
         responseObject.addProperty("message", message);
         return AppUtil.GSON.toJson(responseObject);
     }
 
-    private PayHereDTO createPaymentDetails(Session hibernateSession, Order o) {
-        final double TAX_RATE = 0.1; // 10% tax
+    private void assignDeliveryPricing(Session session, Order order, Address userAddress) {
+        DeliveryType withinCity = session.createNamedQuery("DeliveryType.findByName", DeliveryType.class)
+                .setParameter("name", DeliveryType.Value.WITHIN_CITY.toString()).getSingleResult();
 
-        String order_id = "INV_" + o.getId();
-        String return_url = Env.get("app.public.url") + "/gara/api/payments/return";
-        String cancel_url = Env.get("app.public.url") + "/gara/api/payments/cancel";
-        String notify_url = Env.get("app.public.url") + "/gara/api/payments/notify";
+        DeliveryType outOfCity = session.createNamedQuery("DeliveryType.findByName", DeliveryType.class)
+                .setParameter("name", DeliveryType.Value.OUT_OF_CITY.toString()).getSingleResult();
 
-        Order order = hibernateSession.find(Order.class, o.getId());
-        User user = hibernateSession.find(User.class, order.getUser().getId());
-        Address address = hibernateSession.createQuery("FROM Address a WHERE a.user=:user AND a.isPrimary=:primary", Address.class)
-                .setParameter("user", user)
-                .setParameter("primary", true)
-                .getSingleResult();
+        if (userAddress.getCity().getName().equalsIgnoreCase("Colombo")) {
+            order.setDeliveryType(withinCity);
+        } else {
+            order.setDeliveryType(outOfCity);
+        }
+        session.merge(order);
+    }
+
+    private PayHereDTO createPaymentDetails(Session hibernateSession, Order order, Address address) {
+        final double TAX_RATE = 0.1;
+
+        String order_id = "000" + order.getId();
+        String return_url = Env.get("app.public.url") + "/api/payments/return";
+        String cancel_url = Env.get("app.public.url") + "/api/payments/cancel";
+        String notify_url = Env.get("app.public.url") + "/api/payments/notify";
+
+        User user = order.getUser();
 
         String userAddress = address.getLineOne();
-        if (!address.getLineTwo().isBlank()) {
+        if (address.getLineTwo() != null && !address.getLineTwo().isBlank()) {
             userAddress += ", " + address.getLineTwo();
         }
 
@@ -267,8 +276,9 @@ public class CheckoutService {
         List<OrderItem> orderItemList = hibernateSession.createQuery("FROM OrderItem oi WHERE oi.order=:order", OrderItem.class)
                 .setParameter("order", order)
                 .getResultList();
+
         for (OrderItem oi : orderItemList) {
-            if (!stringBuilder.isEmpty()) {
+            if (stringBuilder.length() > 0) {
                 stringBuilder.append(", ");
             }
             stringBuilder.append(oi.getStock().getProduct().getTitle())
@@ -278,12 +288,14 @@ public class CheckoutService {
             subtotal += oi.getQty() * oi.getStock().getPrice();
         }
 
-        double shipping = order.getDeliveryType().getPrice();
+        double shipping = (order.getDeliveryType() != null) ? order.getDeliveryType().getPrice() : 0.0;
         double taxAmount = subtotal * TAX_RATE;
         double totalAmount = subtotal + shipping + taxAmount;
 
-        // Generate hash with the full total including tax
-        String hash = PayHereUtil.generateHash(order_id, totalAmount, AppUtil.MAIN_APP_CURRENCY);
+        String formattedAmount = DF.format(totalAmount);
+        double safeFinalAmount = Double.parseDouble(formattedAmount);
+
+        String hash = PayHereUtil.generateHash(order_id, safeFinalAmount, AppUtil.MAIN_APP_CURRENCY);
 
         PayHereDTO payHereDTO = new PayHereDTO();
         payHereDTO.setSandbox(true);
@@ -293,64 +305,17 @@ public class CheckoutService {
         payHereDTO.setNotifyURL(notify_url);
         payHereDTO.setOrderId(order_id);
         payHereDTO.setItems(stringBuilder.toString());
-        payHereDTO.setAmount(new DecimalFormat("0.00").format(totalAmount)); // <-- total with tax
+        payHereDTO.setAmount(formattedAmount);
         payHereDTO.setCurrency(AppUtil.MAIN_APP_CURRENCY);
         payHereDTO.setHash(hash);
         payHereDTO.setFirstName(user.getFirstName());
         payHereDTO.setLastName(user.getLastName());
         payHereDTO.setEmail(user.getEmail());
-        payHereDTO.setPhone(address.getMobile());
+        payHereDTO.setPhone("0766133230");
         payHereDTO.setAddress(userAddress);
         payHereDTO.setCity(address.getCity().getName());
         payHereDTO.setCountry(AppUtil.APP_COUNTRY);
 
         return payHereDTO;
-    }
-
-    private Order createPendingOrder(User user, Session hiberSession, Address userAddress) {
-
-        DeliveryType withinCity = hiberSession.createNamedQuery(
-                        "DeliveryType.findByName", DeliveryType.class)
-                .setParameter("name", DeliveryType.Value.WITHIN_CITY.toString())
-                .getSingleResult();
-
-        DeliveryType outOfCity = hiberSession.createNamedQuery(
-                        "DeliveryType.findByName", DeliveryType.class)
-                .setParameter("name", DeliveryType.Value.OUT_OF_CITY.toString())
-                .getSingleResult();
-
-        Status pendingStatus = hiberSession.createNamedQuery(
-                        "Status.findByValue", Status.class)
-                .setParameter("value", String.valueOf(Status.Type.PENDING))
-                .getSingleResult();
-
-        Order order = new Order();
-        order.setUser(user);
-        order.setStatus(pendingStatus);
-
-        if (userAddress.getCity().getName().equalsIgnoreCase("Colombo")) {
-            order.setDeliveryType(withinCity);
-        } else {
-            order.setDeliveryType(outOfCity);
-        }
-
-        hiberSession.persist(order);
-
-        List<Cart> cartList = hiberSession.createQuery(
-                        "FROM Cart c WHERE c.user=:user", Cart.class)
-                .setParameter("user", user)
-                .getResultList();
-
-        for (Cart cart : cartList) {
-            OrderItem orderItem = new OrderItem();
-            orderItem.setOrder(order);
-            orderItem.setStock(cart.getStock());
-            orderItem.setQty(cart.getQty());
-            orderItem.setRating(0);
-            hiberSession.persist(orderItem);
-        }
-
-        hiberSession.beginTransaction().commit();
-        return order;
     }
 }

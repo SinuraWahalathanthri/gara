@@ -1,5 +1,4 @@
 package lk.jiat.gara.util;
-
 import jakarta.ws.rs.core.MultivaluedMap;
 
 import java.nio.charset.StandardCharsets;
@@ -10,6 +9,10 @@ import java.util.Locale;
 public class PayHereUtil {
     private static final String MERCHANT_ID = "1233323";
     private static final String MERCHANT_SECRET = "NDgyMjA3MDM1MjcwNDI5NjAxNTE3NDM3MDk1Mjg4ODk1ODA4Nw==";
+
+    public static final String APP_CURRENCY = "LKR";
+    public static final String APP_COUNTRY = "Sri Lanka";
+    public static final int PAYMENT_SUCCESS = 2;
 
     public static String getMerchantId() {
         return MERCHANT_ID;
@@ -38,21 +41,17 @@ public class PayHereUtil {
 
         String merchantId = form.getFirst("merchant_id");
         String orderId = form.getFirst("order_id");
-        String amount = form.getFirst("payhere_amount");
-        String currency = form.getFirst("payhere_currency");
+        String payHereAmount = form.getFirst("payhere_amount");
+        String payHereCurrency = form.getFirst("payhere_currency");
         String statusCode = form.getFirst("status_code");
-        String receivedSig = form.getFirst("md5sig");
-
-        String localSig = md5(
-                merchantId +
-                        orderId +
-                        amount +
-                        currency +
-                        statusCode +
-                        md5(MERCHANT_SECRET).toUpperCase()
-        ).toUpperCase();
-
-        return localSig.equals(receivedSig);
+        String md5Sig = form.getFirst("md5sig");
+        String localSignature = md5(merchantId +
+                orderId +
+                payHereAmount +
+                payHereCurrency +
+                statusCode +
+                md5(PayHereUtil.MERCHANT_SECRET).toUpperCase()).toUpperCase();
+        return localSignature.equals(md5Sig) && Integer.parseInt(statusCode) == PayHereUtil.PAYMENT_SUCCESS;
     }
 
     private static String md5(String input) {

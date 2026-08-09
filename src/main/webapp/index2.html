@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -15,7 +15,6 @@
             background-color: #fafbf8 !important;
         }
 
-        /* Loader Screen */
         #loader {
             width: 100%;
             height: 100vh;
@@ -54,7 +53,6 @@
             font-weight: 400;
         }
 
-        /* Animated underline for nav links */
         .nav-link {
             font-size: 16px;
             margin: 0 10px;
@@ -98,12 +96,10 @@
             color: #000;
         }
 
-        /* Remove dropdown arrow */
         .dropdown-toggle::after {
             display: none !important;
         }
 
-        /* Modern dropdown styling */
         .dropdown-menu {
             border-radius: 16px;
             padding: 20px;
@@ -147,7 +143,6 @@
             color: #666;
         }
 
-        /* Mobile menu - slide from right */
         .offcanvas-custom {
             background-color: #fafbf8;
         }
@@ -166,7 +161,6 @@
             display: none;
         }
 
-        /* Hamburger animation */
         .navbar-toggler {
             border: none;
             padding: 4px;
@@ -222,7 +216,6 @@
             object-fit: cover;
         }
 
-        /* Some placeholders with different aspect ratios for variety */
         .image-placeholder.square {
             aspect-ratio: 1/1;
         }
@@ -330,26 +323,22 @@
 </head>
 <body>
 
-<!-- Loader -->
 <div id="loader">
     <div class="spinner-border" role="status">
         <span class="visually-hidden">Loading...</span>
     </div>
 </div>
 
-<!-- Main Content -->
 <div id="main-content">
     <header>
         <nav class="navbar navbar-expand-lg navbar-custom text-uppercase ">
             <div class="container-fluid align-items-center">
 
-                <!-- LOGO -->
                 <a class="" href="index2.html">
                     <img class="logo-text" src="assets/images/logo/logo-white.png" style="width: 120px;"
                          alt="GA•RA Logo">
                 </a>
 
-                <!-- MOBILE ICONS -->
                 <div class="d-flex d-lg-none align-items-center gap-3 me-2">
                     <i class="bi bi-bag icon-btn"></i>
 
@@ -359,7 +348,6 @@
                     </button>
                 </div>
 
-                <!-- DESKTOP MENU -->
                 <div class="collapse navbar-collapse justify-content-center d-none d-lg-flex" id="mainMenu">
                     <ul class="navbar-nav mb-0 ">
                         <li class="nav-item fw-bold"><a class="nav-link" href="#">Home</a></li>
@@ -368,7 +356,6 @@
                     </ul>
                 </div>
 
-                <!-- DESKTOP ICONS -->
                 <div class="d-none d-lg-flex align-items-center gap-4">
                     <i class="bi bi-bag icon-btn"></i>
 
@@ -407,7 +394,6 @@
             </div>
         </nav>
 
-        <!-- Mobile Offcanvas Menu (from right) -->
         <div class="offcanvas offcanvas-end offcanvas-custom" tabindex="-1" id="mobileMenu">
             <div class="offcanvas-header">
                 <h5 class="offcanvas-title" style="color: #222; font-weight: 600;">Menu</h5>

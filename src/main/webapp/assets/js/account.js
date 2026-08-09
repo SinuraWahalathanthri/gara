@@ -85,6 +85,7 @@ async function saveChanges() {
 
     submitProfile(choice);
 }
+
 async function submitProfile(addAsNew) {
     Notiflix.Loading.pulse("Wait...", {
         clickToClose: false,
@@ -135,7 +136,7 @@ async function submitProfile(addAsNew) {
         Notiflix.Notify.failure(e.message, {
             position: 'center-top'
         });
-    }finally {
+    } finally {
         Notiflix.Loading.remove(1000);
     }
 }
@@ -159,19 +160,6 @@ async function getCities() {
         Notiflix.Notify.failure(e.message);
     }
 }
-
-// async function loadAddress() {
-//     try {
-//         const response = await fetch("api/profiles/addresses");
-//         if (!response.ok) throw new Error("Address load failed");
-//
-//         const data = await response.json();
-//         renderAddresses(data.addresses);
-//
-//     } catch (e) {
-//         Notiflix.Notify.failure(e.message);
-//     }
-// }
 
 function renderAddresses(addresses) {
     const grid = document.querySelector(".address-grid");
@@ -204,6 +192,7 @@ function renderAddresses(addresses) {
         Add New Address
     </button>`;
 }
+
 async function setPrimary(id) {
     await fetch(`api/profiles/address/${id}/set-primary`, {
         method: "PUT"
@@ -232,7 +221,7 @@ async function signOut() {
             Notiflix.Report.success(
                 "GA•RA Jewelry",
                 "Logout successful",
-                'Okay', // button title
+                'Okay',
                 () => {
                     window.location = "sign-in.html"
                 },
@@ -250,3 +239,112 @@ async function signOut() {
         Notiflix.Loading.remove(1000);
     }
 }
+
+async function loadOrders() {
+    try {
+        const response = await fetch("api/orders/all-orders");
+        const data = await response.json();
+
+        if (response.ok && data.status) {
+            renderOrder(data.orders);
+        }
+    } catch (e) {
+        console.log(e);
+    }
+}
+
+function renderOrder(orders) {
+    console.log(orders);
+    const orderCard = document.getElementById("orderList");
+
+    if (!orderCard) return;
+
+    orderCard.innerHTML = "";
+
+    if (!orders || orders.length === 0) {
+        orderCard.innerHTML = `<div class="no-orders">No orders found</div>`;
+        return;
+    }
+
+    orders.forEach(order => {
+
+        let itemsHtml = "";
+
+        order.items.forEach(item => {
+
+            const itemTotal = item.price * item.qty;
+
+            itemsHtml += `
+                <div class="order-item">
+                    <div class="order-item-image">
+                        <img src="${item.productImage}" alt="${item.productTitle}">
+                    </div>
+                    <div class="order-item-info">
+                        <div class="order-item-name">${item.productTitle}</div>
+                        <div class="order-item-details">
+                            Qty: ${item.qty}
+                        </div>
+                    </div>
+                    <div class="order-item-price">
+                        Rs ${itemTotal.toFixed(2)}
+                    </div>
+                </div>
+            `;
+        });
+
+        orderCard.innerHTML += `
+            <div class="order-card">
+                <div class="order-header">
+                    <div class="order-info">
+                        <div class="order-number">Order #${order.orderId}</div>
+                         <div class="order-date">
+    Placed on ${new Date(order.createdAt).toLocaleDateString()}
+</div>
+                    </div>
+                    <span class="order-status">
+                        ${order.status}
+                    </span>
+                   
+                </div>
+                
+
+                <div class="order-items">
+                    ${itemsHtml}
+                </div>
+
+               <div class="order-footer">
+    <div class="price-breakdown">
+        <div class="price-row">
+            <span>Subtotal</span>
+            <span>Rs ${order.subtotal.toFixed(2)}</span>
+        </div>
+
+        <div class="price-row">
+            <span>Tax</span>
+            <span>Rs ${order.tax.toFixed(2)}</span>
+        </div>
+
+        <div class="price-row">
+            <span>Shipping</span>
+            <span>Rs ${order.shippingCharges.toFixed(2)}</span>
+        </div>
+
+        <div class="price-row total-row">
+            <span>Total</span>
+            <span>Rs ${order.total.toFixed(2)}</span>
+        </div>
+    </div>
+
+    <div class="order-actions">
+        <button class="btn-secondary btn-small"
+                onclick="viewOrderDetails(${order.orderId})">
+            View Details
+        </button>
+    </div>
+</div>
+            </div>
+        `;
+    });
+}
+
+document.addEventListener("DOMContentLoaded", loadOrders);

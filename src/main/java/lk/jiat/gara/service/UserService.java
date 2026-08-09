@@ -22,7 +22,6 @@ public class UserService {
         boolean status = false;
         String message = "";
 
-        ///  login handling code | user authentication part-start
         if (userDTO.getEmail() == null) {
             message = "Email is required!";
         } else if (userDTO.getEmail().isBlank()) {
@@ -63,8 +62,6 @@ public class UserService {
             }
             hibernateSession.close();
         }
-        ///  login handling code | user authentication part-end
-
 
         responseObject.addProperty("status", status);
         responseObject.addProperty("message", message);

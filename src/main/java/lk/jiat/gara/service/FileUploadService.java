@@ -53,15 +53,6 @@ public class FileUploadService {
             throw new WebApplicationException("Error while file uploading! Try Again...");
         }
 
-        String appUrl = Env.get("app.url");
-        /*
-         * http://localhost:8080/smarttrade/UPLOAD_DIRECTORY_NAME/subDirecotry/productId/fileName
-         * http://localhost:8080/smarttrade/uploads/product/1/123456.png
-         * */
-//        String url = context.getContextPath() + uploadPath + "/" + fileName;
-//        String path = uploadPath + "/" + fileName;
-//        String fullUrl = appUrl + "/" + uploadPath + "/" + fileName;
-
         String webPath = context.getContextPath()
                 + pathName
                 + "/" + fileName;
@@ -75,8 +66,6 @@ public class FileUploadService {
                 webPath,
                 fullUrl
         );
-
-//        return new FileItem(fileName, contentDisposition.getFileName(), path, url, fullUrl);
     }
 
     public static class FileItem {

@@ -8,7 +8,9 @@ import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import lk.jiat.gara.annotation.IsUser;
 import lk.jiat.gara.dto.UserDTO;
+import lk.jiat.gara.service.CartService;
 import lk.jiat.gara.service.UserService;
+import lk.jiat.gara.service.WishlistService;
 import lk.jiat.gara.util.AppUtil;
 
 @Path("/users")
@@ -30,6 +32,8 @@ public class UserController {
     public Response userLogin(String jsonData, @Context HttpServletRequest request) {
         UserDTO userDTO = AppUtil.GSON.fromJson(jsonData, UserDTO.class);
         String responseJson = new UserService().userLogin(userDTO, request);
+        new CartService().mergeUserCarts(request);
+        new WishlistService().mergeUserWishlist(request);
         return Response.ok().entity(responseJson).build();
     }
 

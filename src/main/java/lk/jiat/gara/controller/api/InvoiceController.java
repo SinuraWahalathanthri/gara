@@ -6,7 +6,7 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.QueryParam;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
-import lk.jiat.gara.dto.InvoiceDTO;
+import lk.jiat.gara.dto.InvoiceDTO1;
 import lk.jiat.gara.service.InvoiceService;
 import lk.jiat.gara.util.AppUtil;
 
@@ -25,8 +25,8 @@ public class InvoiceController {
 
         try {
             InvoiceService service = new InvoiceService();
-            InvoiceDTO invoice = service.loadInvoice(orderId);
-            return Response.ok(AppUtil.GSON.toJson(invoice)).build();
+            String invoice = service.getInvoiceData(orderId);
+            return Response.ok(invoice).build();
 
         } catch (RuntimeException e) {
             return Response.status(Response.Status.BAD_REQUEST)

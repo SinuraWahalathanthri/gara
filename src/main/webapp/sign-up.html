@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -16,7 +16,6 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         }
 
-        /* Loader Screen */
         #loader {
             width: 100%;
             height: 100vh;
@@ -43,7 +42,6 @@
             transition: opacity 0.6s ease-out;
         }
 
-        /* Header */
         .header {
             padding: 30px 40px;
             border-bottom: 1px solid rgba(34, 34, 34, 0.08);
@@ -67,7 +65,6 @@
             text-transform: uppercase;
         }
 
-        /* Main Container */
         .signup-container {
             max-width: 900px;
             margin: 60px auto;
@@ -104,7 +101,6 @@
             color: #000;
         }
 
-        /* Form Styling */
         .form-label {
             font-size: 13px;
             font-weight: 500;
@@ -158,7 +154,6 @@
             color: #222;
         }
 
-        /* Checkbox */
         .form-check {
             margin-top: 30px;
             margin-bottom: 40px;
@@ -189,7 +184,6 @@
             text-decoration: underline;
         }
 
-        /* Button */
         .submit-btn {
             width: 100%;
             max-width: 300px;
@@ -224,7 +218,6 @@
             text-align: right;
         }
 
-        /* Mandatory Fields Notice */
         .mandatory-notice {
             font-size: 12px;
             color: #888;
@@ -232,7 +225,6 @@
             margin-bottom: 30px;
         }
 
-        /* Responsive */
         @media (max-width: 768px) {
             .header {
                 padding: 20px;
@@ -268,22 +260,18 @@
 </head>
 <body>
 
-<!-- Loader -->
 <div id="loader">
     <div class="spinner-border" role="status">
         <span class="visually-hidden">Loading...</span>
     </div>
 </div>
 
-<!-- Main Content -->
 <div id="main-content">
-    <!-- Header -->
     <header class="header">
         <a href="index2.html" class="brand-name">GA•RA JEWELRY</a>
         <span class="page-subtitle">Account Creation</span>
     </header>
 
-    <!-- Sign Up Form -->
     <div class="signup-container">
         <h1 class="page-title">Create Your Account</h1>
         <p class="page-description">Create your account to have access to a more personalised experience.</p>
@@ -292,31 +280,26 @@
         <p class="mandatory-notice">Mandatory fields <span class="required-star">*</span></p>
 
         <div class="row g-4">
-            <!-- Email -->
             <div class="col-md-6">
                 <label class="form-label">Email <span class="required-star">*</span></label>
                 <input type="email" class="form-control" name="email" id="email" required>
             </div>
 
 
-            <!-- Email Confirmation -->
             <div class="col-md-6">
                 <label class="form-label">Email Confirmation <span class="required-star">*</span></label>
                 <input type="email" class="form-control" name="emailConfirm" id="emailConfirmation" required>
             </div>
 
-            <!-- First Name -->
             <div class="col-md-6">
                 <label class="form-label">First Name <span class="required-star">*</span></label>
                 <input type="text" class="form-control" name="firstName" id="firstName" required>
             </div>
-            <!-- Last Name -->
             <div class="col-md-6">
                 <label class="form-label">Last Name <span class="required-star">*</span></label>
                 <input type="text" class="form-control" name="lastName" id="lastName" required>
             </div>
 
-            <!-- Password -->
             <div class="col-md-6">
                 <label class="form-label">Password <span class="required-star">*</span></label>
                 <div class="password-wrapper">
@@ -339,7 +322,6 @@
 
         </div>
 
-        <!-- Consent Checkbox -->
         <div class="form-check">
             <input class="form-check-input" type="checkbox" id="consent" name="consent">
             <label class="form-check-label" for="consent">
@@ -348,7 +330,6 @@
             </label>
         </div>
 
-        <!-- Submit Button -->
         <div class="text-end">
             <button type="submit" class="submit-btn" onclick="signup()">Continue</button>
             <p class="btn-note">You will receive an activation code by email to validate your account creation.</p>
@@ -360,7 +341,6 @@
 <script src="assets/js/signup.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-    // Loader
     document.addEventListener("DOMContentLoaded", function () {
         setTimeout(function () {
             document.getElementById("loader").style.opacity = "0";
@@ -372,7 +352,6 @@
         }, 800);
     });
 
-    // Password Toggle
     function togglePassword() {
         const passwordInput = document.getElementById("password");
         const toggleIcon = document.getElementById("toggleIcon");

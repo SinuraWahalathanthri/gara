@@ -33,18 +33,6 @@ public class CartController {
         return Response.ok(responseJson).build();
     }
 
-    @Path("/add-to-cart")
-    @GET
-    @Produces(MediaType.APPLICATION_JSON)
-    public Response addToCart(
-            @QueryParam("sId") String sId,
-            @QueryParam("qty") String qty,
-            @Context HttpServletRequest request) {
-
-        String responseJson = cartService.addToCart(sId, qty, request);
-        return Response.ok(responseJson).build();
-    }
-
     @Path("/set-qty")
     @GET
     @Produces(MediaType.APPLICATION_JSON)

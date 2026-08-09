@@ -1,40 +1,31 @@
 package lk.jiat.gara.dto;
 
 public class InvoiceItemDTO {
-    private String product;
-    private int qty;
-    private double price;
-    private double total;
+    private String itemName;
+    private int itemQty;
+    private double itemPrice;
 
-    public String getProduct() {
-        return product;
+    public String getItemName() {
+        return itemName;
     }
 
-    public void setProduct(String product) {
-        this.product = product;
+    public void setItemName(String itemName) {
+        this.itemName = itemName;
     }
 
-    public int getQty() {
-        return qty;
+    public int getItemQty() {
+        return itemQty;
     }
 
-    public void setQty(int qty) {
-        this.qty = qty;
+    public void setItemQty(int itemQty) {
+        this.itemQty = itemQty;
     }
 
-    public double getPrice() {
-        return price;
+    public double getItemPrice() {
+        return itemPrice;
     }
 
-    public void setPrice(double price) {
-        this.price = price;
-    }
-
-    public double getTotal() {
-        return total;
-    }
-
-    public void setTotal(double total) {
-        this.total = total;
+    public void setItemPrice(double itemPrice) {
+        this.itemPrice = itemPrice;
     }
 }

@@ -59,6 +59,14 @@ public class ContentController {
         return Response.ok().entity(responseJson).build();
     }
 
+    @Path("/statuses")
+    @GET
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response loadStatuses() {
+        String responseJson = new ContentService().loadOrderStatuses();
+        return Response.ok().entity(responseJson).build();
+    }
+
     @Path("/{categoryId}/types")
     @GET
     @Produces(MediaType.APPLICATION_JSON)

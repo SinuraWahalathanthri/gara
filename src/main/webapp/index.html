@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" xmlns="http://www.w3.org/1999/html">
 <head>
     <meta charset="UTF-8">
@@ -36,7 +36,6 @@
             cursor: none;
         }
 
-        /* Custom Cursor */
         .cursor {
             width: 12px; height: 12px;
             background: var(--gold);
@@ -60,7 +59,6 @@
         }
         body:hover .cursor { opacity: 1; }
 
-        /* Gold grain overlay */
         body::before {
             content: '';
             position: fixed;
@@ -71,7 +69,6 @@
             opacity: 0.4;
         }
 
-        /* Gold divider */
         .gold-divider {
             width: 80px; height: 1px;
             background: linear-gradient(90deg, transparent, var(--gold), transparent);
@@ -83,7 +80,6 @@
             margin: 0 auto 40px;
         }
 
-        /* Loader */
         #loader {
             width: 100%; height: 100vh;
             background-color: var(--obsidian);
@@ -125,7 +121,6 @@
 
         #main-content { opacity: 0; transition: opacity 0.8s ease-out; }
 
-        /* ===================== HERO ===================== */
         .hero-section {
             height: 100vh;
             background-size: cover;
@@ -146,7 +141,6 @@
             );
             z-index: 1;
         }
-        /* Gold shimmer sweep */
         .hero-section::after {
             content: '';
             position: absolute; inset: 0;
@@ -224,7 +218,6 @@
         }
         .hero-btn:hover::before { transform: translateX(0); }
 
-        /* Hero scroll indicator */
         .hero-scroll {
             position: absolute;
             bottom: 40px;
@@ -251,7 +244,6 @@
             50% { transform: translateX(-50%) translateY(8px); }
         }
 
-        /* Live stat bar */
         .stat-bar {
             background: var(--obsidian);
             padding: 12px 0;
@@ -289,7 +281,6 @@
             50% { opacity: 0.4; transform: scale(0.7); }
         }
 
-        /* ===================== SECTION TITLES ===================== */
         .section-header {
             text-align: center;
             margin-bottom: 70px;
@@ -313,7 +304,6 @@
         }
         .section-title.light { color: var(--gold-pale); }
 
-        /* ===================== MARQUEE ===================== */
         .marquee-section {
             background: var(--charcoal);
             padding: 18px 0;
@@ -349,7 +339,6 @@
             to { transform: translateX(-50%); }
         }
 
-        /* ===================== PRODUCTS ===================== */
         .products-section {
             padding: 110px 40px;
             background: var(--cream);
@@ -381,7 +370,6 @@
         }
         .product-card:hover .product-image img { transform: scale(1.08); }
 
-        /* Gold corner decorations */
         .product-image::before, .product-image::after {
             content: '';
             position: absolute;
@@ -484,7 +472,6 @@
         .stars { color: var(--gold); font-size: 11px; letter-spacing: 1px; }
         .rating-count { font-size: 10px; color: var(--text-muted); letter-spacing: 1px; }
 
-        /* ===================== BANNER ===================== */
         .banner-section {
             padding: 140px 40px;
             background: linear-gradient(135deg, var(--warm-dark) 0%, var(--obsidian) 40%, #1a1200 70%, var(--warm-dark) 100%);
@@ -498,7 +485,6 @@
             position: absolute; inset: 0;
             background: radial-gradient(ellipse at center, rgba(201,168,76,0.12) 0%, transparent 65%);
         }
-        /* Decorative border lines */
         .banner-section::after {
             content: '';
             position: absolute;
@@ -560,7 +546,6 @@
             color: var(--obsidian);
         }
 
-        /* ===================== FEATURES ===================== */
         .features-section {
             padding: 100px 40px;
             background: var(--obsidian);
@@ -611,7 +596,6 @@
             letter-spacing: 1px;
         }
 
-        /* ===================== STATS / SOCIAL PROOF ===================== */
         .social-proof {
             background: var(--ivory);
             padding: 90px 40px;
@@ -648,7 +632,6 @@
             color: var(--text-muted);
         }
 
-        /* Testimonials */
         .testimonials-section {
             padding: 110px 40px;
             background: var(--cream);
@@ -714,7 +697,6 @@
         }
         .testimonial-stars { color: var(--gold); font-size: 11px; }
 
-        /* ===================== FAQ ===================== */
         .faq-section {
             padding: 110px 40px;
             background: var(--obsidian);
@@ -765,7 +747,6 @@
             letter-spacing: 1px;
         }
 
-        /* ===================== ARTICLES ===================== */
         .articles-section {
             padding: 110px 40px;
             background: var(--cream);
@@ -852,7 +833,6 @@
             color: var(--gold);
         }
 
-        /* ===================== NEWSLETTER ===================== */
         .newsletter-section {
             background: linear-gradient(135deg, var(--warm-dark), var(--obsidian));
             padding: 100px 40px;
@@ -912,7 +892,6 @@
             background: linear-gradient(135deg, var(--gold), var(--gold-light));
         }
 
-        /* ===================== PAGINATION ===================== */
         .pagination {
             display: flex; justify-content: center; align-items: center;
             gap: 8px; padding: 60px 20px; list-style: none;
@@ -941,7 +920,6 @@
             color: var(--obsidian);
         }
 
-        /* ===================== EMPTY STATE ===================== */
         .empty-store {
             text-align: center; padding: 120px 20px; color: #555;
             animation: fadeInUp 0.6s ease; grid-column: 1/-1;
@@ -972,7 +950,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Fade in on scroll */
         .reveal {
             opacity: 0;
             transform: translateY(30px);
@@ -983,7 +960,6 @@
             transform: translateY(0);
         }
 
-        /* Responsive */
         @media (max-width: 900px) {
             .hero-title { font-size: 58px; }
             .stats-grid { grid-template-columns: repeat(2,1fr); }
@@ -1001,22 +977,17 @@
 </head>
 <body>
 
-<!-- Custom Cursor -->
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
 
-<!-- Loader -->
 <div id="loader">
     <div class="loader-logo">GA•RA</div>
     <div class="loader-bar"></div>
 </div>
 
-<!-- Main Content -->
 <div id="main-content">
-    <!-- Navigation -->
     <gara-header></gara-header>
 
-    <!-- Live Stat Bar -->
     <div class="stat-bar">
         <div class="stat-bar-inner">
             <div class="stat-item">
@@ -1036,7 +1007,6 @@
         </div>
     </div>
 
-    <!-- Hero Section -->
     <section class="hero-section" id="heroSection">
         <div class="hero-content" id="heroText">
             <div class="hero-eyebrow">Est. 2018 · Handcrafted Luxury</div>
@@ -1047,14 +1017,11 @@
         <div class="hero-scroll">Scroll</div>
     </section>
 
-    <!-- Marquee -->
     <div class="marquee-section">
         <div class="marquee-track" id="marqueeTrack">
-            <!-- duplicated for seamless loop -->
         </div>
     </div>
 
-    <!-- Social Proof Stats -->
     <div class="social-proof reveal">
         <div class="stats-grid">
             <div class="stat-block">
@@ -1076,7 +1043,6 @@
         </div>
     </div>
 
-    <!-- Featured Products -->
     <section class="products-section" id="products">
         <div class="container-fluid px-0">
             <div class="section-header reveal">
@@ -1098,7 +1064,6 @@
         </div>
     </section>
 
-    <!-- Banner -->
     <section class="banner-section">
         <div class="banner-ornament">GA•RA</div>
         <div class="section-eyebrow" style="color:var(--gold); margin-bottom:20px;">Limited Edition</div>
@@ -1108,7 +1073,6 @@
         <a href="#" class="banner-btn">Explore Collection</a>
     </section>
 
-    <!-- Features -->
     <section class="features-section">
         <div class="section-header reveal" style="margin-bottom:70px;">
             <div class="section-eyebrow" style="color:var(--gold);">Our Promise</div>
@@ -1139,7 +1103,6 @@
         </div>
     </section>
 
-    <!-- Testimonials -->
     <section class="testimonials-section">
         <div class="section-header reveal">
             <div class="section-eyebrow">Client Stories</div>
@@ -1180,7 +1143,6 @@
         </div>
     </section>
 
-    <!-- FAQ -->
     <section class="faq-section">
         <div class="faq-container">
             <div class="section-header reveal">
@@ -1252,7 +1214,6 @@
         </div>
     </section>
 
-    <!-- Articles -->
     <section class="articles-section">
         <div class="section-header reveal">
             <div class="section-eyebrow">The GA•RA Journal</div>
@@ -1300,7 +1261,6 @@
         </div>
     </section>
 
-    <!-- Newsletter -->
     <section class="newsletter-section" id="newsletter">
         <div class="section-eyebrow" style="color:var(--gold);margin-bottom:16px;">Stay Connected</div>
         <div class="gold-divider"></div>
@@ -1312,7 +1272,6 @@
         </form>
     </section>
 
-    <!-- Footer -->
     <footer class="footer-section">
         <gara-footer></gara-footer>
     </footer>
@@ -1321,10 +1280,10 @@
 <script src="assets/js/header.js" defer></script>
 <script src="assets/js/footer.js"></script>
 <script src="assets/js/cart.js"></script>
+<script src="assets/js/wishlist.js"></script>
 <script src="assets/js/notiflix-aio-3.2.8.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-    /* ============ CURSOR ============ */
     const cursor = document.getElementById('cursor');
     const cursorRing = document.getElementById('cursorRing');
     let mx = 0, my = 0, rx = 0, ry = 0;
@@ -1350,7 +1309,6 @@
         });
     });
 
-    /* ============ LOADER ============ */
     document.addEventListener("DOMContentLoaded", function () {
         setTimeout(function () {
             document.getElementById("loader").style.opacity = "0";
@@ -1362,7 +1320,6 @@
         }, 1400);
     });
 
-    /* ============ HERO SLIDES ============ */
     const slides = [
         { img: "https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?w=1800&q=85", title: "TIMELESS ELEGANCE", subtitle: "Discover Our Exclusive Jewelry Collection", button: "Shop Now", eyebrow: "Est. 2018 · Handcrafted Luxury" },
         { img: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1800&q=85", title: "HANDCRAFTED LUXURY", subtitle: "Fine Pieces Designed for the Discerning", button: "Explore", eyebrow: "New Season · 2026 Collection" },
@@ -1389,7 +1346,6 @@
     updateSlide();
     setInterval(updateSlide, 6000);
 
-    /* ============ MARQUEE ============ */
     const marqueeItems = [
         { text: "18k Gold Collection", highlight: true },
         { text: "Diamond Certified", highlight: false },
@@ -1406,9 +1362,8 @@
     const buildMarquee = (arr) => arr.map(item =>
         `<span class="marquee-item"><i class="bi bi-gem marquee-gem"></i><span class="${item.highlight ? 'highlight' : ''}">${item.text}</span></span>`
     ).join('');
-    track.innerHTML = buildMarquee(marqueeItems) + buildMarquee(marqueeItems); // duplicate for loop
+    track.innerHTML = buildMarquee(marqueeItems) + buildMarquee(marqueeItems);
 
-    /* ============ COUNTERS ============ */
     function initCounters() {
         animateCounter('countMembers', 24700, 2000);
         animateCounter('countPieces', 1850, 1600);
@@ -1426,7 +1381,6 @@
         }, 16);
     }
 
-    /* ============ LIVE VIEWERS ============ */
     function fluctuateViewers() {
         const el = document.getElementById('liveViewers');
         const base = 247;
@@ -1435,7 +1389,6 @@
     }
     setInterval(fluctuateViewers, 4000);
 
-    /* ============ FAQ ============ */
     function toggleFaq(btn) {
         const item = btn.closest('.faq-item');
         const isOpen = item.classList.contains('open');
@@ -1443,7 +1396,6 @@
         if (!isOpen) item.classList.add('open');
     }
 
-    /* ============ SCROLL REVEAL ============ */
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry, i) => {
             if (entry.isIntersecting) {
@@ -1453,7 +1405,6 @@
     }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-    /* ============ NEWSLETTER ============ */
     function subscribeNewsletter(e) {
         e.preventDefault();
         const email = e.target.querySelector('input').value;
@@ -1464,7 +1415,6 @@
         e.target.reset();
     }
 
-    /* ============ DROPDOWN & LEGACY LOGIC ============ */
     function setupDropdownToggle(buttonId, dropdownId) {
         const button = document.getElementById(buttonId);
         const dropdown = document.getElementById(dropdownId);
@@ -1520,7 +1470,6 @@
         });
     });
 
-    /* Gold notification override */
     function showNotification(message) {
         const existing = document.querySelector('.notification');
         if (existing) existing.remove();

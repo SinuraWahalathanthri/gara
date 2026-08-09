@@ -75,6 +75,17 @@ public class ContentService {
         return brandJson;
     }
 
+    private static List<JsonObject> statuses(List<Status> statusList) {
+        List<JsonObject> statusJson = new ArrayList<>();
+        for (Status s : statusList) {
+            JsonObject obj = new JsonObject();
+            obj.addProperty("id", s.getId());
+            obj.addProperty("name", s.getValue());
+            statusJson.add(obj);
+        }
+        return statusJson;
+    }
+
     public String loadCategoryDetails() {
         JsonObject responseObject = new JsonObject();
         Session session = null;
@@ -188,6 +199,30 @@ public class ContentService {
             if (tx != null) tx.rollback();
             e.printStackTrace();
             responseObject.addProperty("error", "Failed to load categories");
+        } finally {
+            if (session != null) session.close();
+        }
+
+        return AppUtil.GSON.toJson(responseObject);
+    }
+
+    public String loadOrderStatuses() {
+        JsonObject responseObject = new JsonObject();
+        Session session = null;
+        Transaction tx = null;
+
+        try {
+            session = HibernateUtil.getSessionFactory().openSession();
+            tx = session.beginTransaction();
+
+            List<Status> statusList = session.createQuery("FROM Status s ORDER BY s.id", Status.class).getResultList();
+            responseObject.add("statuses", AppUtil.GSON.toJsonTree(statuses(statusList)));
+
+            tx.commit();
+        } catch (Exception e) {
+            if (tx != null) tx.rollback();
+            e.printStackTrace();
+            responseObject.addProperty("error", "Failed to load statuses");
         } finally {
             if (session != null) session.close();
         }

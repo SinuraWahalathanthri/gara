@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -22,7 +22,6 @@
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
         }
 
-        /* Loader */
         #loader {
             width: 100%;
             height: 100vh;
@@ -49,7 +48,6 @@
             transition: opacity 0.6s ease-out;
         }
 
-        /* Profile Section */
         .profile-section {
             padding: 60px 0;
             background-color: #fff;
@@ -78,7 +76,6 @@
             color: #666;
         }
 
-        /* Profile Grid */
         .profile-grid {
             display: grid;
             grid-template-columns: 280px 1fr;
@@ -86,7 +83,6 @@
             align-items: start;
         }
 
-        /* Vertical Navigation */
         .profile-nav {
             background-color: #f5f3ed;
             border-radius: 12px;
@@ -169,7 +165,6 @@
             border-top: 1px solid rgba(34, 34, 34, 0.1);
         }
 
-        /* Profile Content */
         .profile-content {
             min-height: 500px;
         }
@@ -202,7 +197,6 @@
             margin-bottom: 24px;
         }
 
-        /* Form Styling */
         .form-group {
             margin-bottom: 24px;
         }
@@ -298,7 +292,6 @@
             border-radius: 6px;
         }
 
-        /* Address Cards */
         .address-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -376,7 +369,6 @@
             background-color: #f5f3ed;
         }
 
-        /* Product Listing Table */
         .table-container {
             background-color: #f5f3ed;
             border-radius: 12px;
@@ -414,123 +406,215 @@
             background-color: rgba(255, 255, 255, 0.5);
         }
 
-        /* Orders */
         .order-card {
-            background-color: #f5f3ed;
-            border-radius: 12px;
-            padding: 24px;
-            margin-bottom: 20px;
+            background-color: #fff;
+            border-radius: 16px;
+            margin-bottom: 28px;
+            overflow: hidden;
+            border: 1px solid rgba(34, 34, 34, 0.08);
         }
 
         .order-header {
             display: flex;
             justify-content: space-between;
-            align-items: start;
-            margin-bottom: 20px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid rgba(34, 34, 34, 0.1);
+            align-items: center;
+            padding: 22px 28px;
+            background-color: #f5f3ed;
+            border-bottom: 1px solid rgba(34,34,34,0.07);
+            gap: 16px;
+            flex-wrap: wrap;
         }
 
         .order-info {
-            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
         }
 
         .order-number {
-            font-size: 16px;
-            font-weight: 600;
+            font-size: 15px;
+            font-weight: 700;
             color: #222;
-            margin-bottom: 8px;
+            letter-spacing: 0.3px;
+        }
+
+        .order-meta-divider {
+            width: 1px;
+            height: 18px;
+            background: rgba(34,34,34,0.2);
         }
 
         .order-date {
             font-size: 13px;
             color: #888;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .order-date::before {
+            content: '';
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cline x1='16' y1='2' x2='16' y2='6'/%3E%3Cline x1='8' y1='2' x2='8' y2='6'/%3E%3Cline x1='3' y1='10' x2='21' y2='10'/%3E%3C/svg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.7;
         }
 
         .order-status {
-            padding: 8px 16px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 0.5px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
             text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
         }
 
-        .status-delivered {
-            background-color: #4caf50;
-            color: #fff;
+        .order-status::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+            opacity: 0.8;
         }
 
-        .status-processing {
-            background-color: #ff9800;
-            color: #fff;
-        }
-
-        .status-shipped {
-            background-color: #2196f3;
-            color: #fff;
-        }
+        .status-delivered  { background: #e8f5e9; color: #2e7d32; }
+        .status-processing { background: #fff3e0; color: #e65100; }
+        .status-shipped    { background: #e3f2fd; color: #1565c0; }
+        .status-cancelled  { background: #fce4ec; color: #b71c1c; }
+        .status-pending    { background: #f3e5f5; color: #6a1b9a; }
 
         .order-items {
-            margin-bottom: 20px;
+            padding: 24px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
         }
 
         .order-item {
             display: flex;
-            gap: 16px;
-            margin-bottom: 16px;
+            align-items: center;
+            gap: 18px;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(34,34,34,0.06);
+            transition: background 0.2s;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
         }
 
         .order-item-image {
-            width: 80px;
-            height: 80px;
-            background-color: #fff;
-            border-radius: 8px;
+            width: 72px;
+            height: 72px;
+            border-radius: 10px;
             overflow: hidden;
+            flex-shrink: 0;
+            background-color: #f5f3ed;
+            border: 1px solid rgba(34,34,34,0.07);
         }
 
         .order-item-image img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .order-item:hover .order-item-image img {
+            transform: scale(1.06);
         }
 
         .order-item-info {
             flex: 1;
+            min-width: 0;
         }
 
         .order-item-name {
-            font-size: 15px;
-            font-weight: 500;
+            font-size: 14px;
+            font-weight: 600;
             color: #222;
             margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .order-item-details {
-            font-size: 13px;
-            color: #888;
+            font-size: 12px;
+            color: #999;
+            letter-spacing: 0.3px;
+        }
+
+        .order-item-price {
+            font-size: 15px;
+            font-weight: 600;
+            color: #222;
+            white-space: nowrap;
+            padding-left: 16px;
         }
 
         .order-footer {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            padding-top: 20px;
-            border-top: 1px solid rgba(34, 34, 34, 0.1);
+            align-items: flex-end;
+            padding: 20px 28px 24px;
+            background-color: #fafbf8;
+            border-top: 1px solid rgba(34,34,34,0.07);
+            gap: 24px;
+            flex-wrap: wrap;
         }
 
-        .order-total {
-            font-size: 18px;
-            font-weight: 600;
+        .price-breakdown {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 220px;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #888;
+            gap: 32px;
+        }
+
+        .price-row span:last-child {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .total-row {
+            font-size: 15px;
+            font-weight: 700;
             color: #222;
+            padding-top: 8px;
+            margin-top: 4px;
+            border-top: 1.5px solid rgba(34,34,34,0.12);
         }
 
         .order-actions {
             display: flex;
-            gap: 12px;
+            gap: 10px;
+            align-items: center;
         }
 
-        /* Empty State */
+        @media (max-width: 576px) {
+            .order-header  { padding: 18px 18px; }
+            .order-items   { padding: 16px 18px; }
+            .order-footer  { padding: 16px 18px 20px; flex-direction: column; align-items: stretch; }
+            .order-actions { justify-content: flex-end; }
+            .price-breakdown { min-width: unset; width: 100%; }
+        }
         .empty-state {
             text-align: center;
             padding: 60px 20px;
@@ -554,7 +638,6 @@
             color: #888;
         }
 
-        /* Animations */
         @keyframes slideIn {
             from {
                 transform: translateX(100%);
@@ -577,7 +660,6 @@
             }
         }
 
-        /* Responsive */
         @media (max-width: 992px) {
             .profile-grid {
                 grid-template-columns: 1fr;
@@ -612,12 +694,9 @@
 </head>
 <body>
 
-<!-- Main Content -->
 <div id="">
-    <!-- Navigation -->
     <gara-header></gara-header>
 
-    <!-- Profile Section -->
     <section class="profile-section">
         <div class="profile-container">
             <div class="profile-header">
@@ -626,7 +705,6 @@
             </div>
 
             <div class="profile-grid">
-                <!-- Vertical Navigation -->
                 <aside class="profile-nav">
                     <div class="profile-user-info">
                         <div class="profile-avatar" id="userAvatar">JD</div>
@@ -662,9 +740,7 @@
                     </ul>
                 </aside>
 
-                <!-- Profile Content -->
                 <main class="profile-content">
-                    <!-- Account Details Section -->
                     <div class="content-section active" id="profileSection">
                         <h2 class="section-title">Account Details</h2>
                             <div class="form-row">
@@ -724,69 +800,70 @@
                             </div>
                     </div>
 
-                    <!-- Orders Section -->
                     <div class="content-section" id="ordersSection">
                         <h2 class="section-title">My Orders</h2>
 
-                        <div class="order-card">
-                            <div class="order-header">
-                                <div class="order-info">
-                                    <div class="order-number">Order #ST-2025-001523</div>
-                                    <div class="order-date">Placed on January 15, 2025</div>
-                                </div>
-                                <span class="order-status status-delivered">Delivered</span>
-                            </div>
-                            <div class="order-items">
-                                <div class="order-item">
-                                    <div class="order-item-image">
-                                        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=200" alt="Product">
-                                    </div>
-                                    <div class="order-item-info">
-                                        <div class="order-item-name">22K Gold Diamond Ring</div>
-                                        <div class="order-item-details">Size 7, Yellow Gold • Qty: 1</div>
-                                    </div>
-                                    <div class="order-item-price" style="font-weight: 600; color: #222;">Rs 125,000.00</div>
-                                </div>
-                            </div>
-                            <div class="order-footer">
-                                <div class="order-total">Total: Rs 125,000.00</div>
-                                <div class="order-actions">
-                                    <button class="btn-secondary btn-small" onclick="viewOrderDetails()">View Details</button>
-                                    <button class="btn-primary btn-small" onclick="reorderItems()">Buy Again</button>
-                                </div>
-                            </div>
-                        </div>
+                        <div id="orderList">
 
-                        <div class="order-card">
-                            <div class="order-header">
-                                <div class="order-info">
-                                    <div class="order-number">Order #ST-2025-001489</div>
-                                    <div class="order-date">Placed on January 10, 2025</div>
-                                </div>
-                                <span class="order-status status-shipped">Shipped</span>
-                            </div>
-                            <div class="order-items">
-                                <div class="order-item">
-                                    <div class="order-item-image">
-                                        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=200" alt="Product">
+                            <div class="order-card">
+                                <div class="order-header">
+                                    <div class="order-info">
+                                        <div class="order-number">Order #ST-2025-001523</div>
+                                        <div class="order-date">Placed on January 15, 2025</div>
                                     </div>
-                                    <div class="order-item-info">
-                                        <div class="order-item-name">Silver Pearl Necklace</div>
-                                        <div class="order-item-details">925 Sterling Silver • Qty: 1</div>
+                                    <span class="order-status status-delivered">Delivered</span>
+                                </div>
+                                <div class="order-items">
+                                    <div class="order-item">
+                                        <div class="order-item-image">
+                                            <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=200" alt="Product">
+                                        </div>
+                                        <div class="order-item-info">
+                                            <div class="order-item-name">22K Gold Diamond Ring</div>
+                                            <div class="order-item-details">Size 7, Yellow Gold • Qty: 1</div>
+                                        </div>
+                                        <div class="order-item-price" style="font-weight: 600; color: #222;">Rs 125,000.00</div>
                                     </div>
-                                    <div class="order-item-price" style="font-weight: 600; color: #222;">Rs 45,000.00</div>
+                                </div>
+                                <div class="order-footer">
+                                    <div class="order-total">Total: Rs 125,000.00</div>
+                                    <div class="order-actions">
+                                        <button class="btn-secondary btn-small" onclick="viewOrderDetails()">View Details</button>
+                                        <button class="btn-primary btn-small" onclick="reorderItems()">Buy Again</button>
+                                    </div>
                                 </div>
                             </div>
-                            <div class="order-footer">
-                                <div class="order-total">Total: Rs 45,000.00</div>
-                                <div class="order-actions">
-                                    <button class="btn-secondary btn-small" onclick="viewOrderDetails()">View Details</button>
+
+                            <div class="order-card">
+                                <div class="order-header">
+                                    <div class="order-info">
+                                        <div class="order-number">Order #ST-2025-001489</div>
+                                        <div class="order-date">Placed on January 10, 2025</div>
+                                    </div>
+                                    <span class="order-status status-shipped">Shipped</span>
+                                </div>
+                                <div class="order-items">
+                                    <div class="order-item">
+                                        <div class="order-item-image">
+                                            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=200" alt="Product">
+                                        </div>
+                                        <div class="order-item-info">
+                                            <div class="order-item-name">Silver Pearl Necklace</div>
+                                            <div class="order-item-details">925 Sterling Silver • Qty: 1</div>
+                                        </div>
+                                        <div class="order-item-price" style="font-weight: 600; color: #222;">Rs 45,000.00</div>
+                                    </div>
+                                </div>
+                                <div class="order-footer">
+                                    <div class="order-total">Total: Rs 45,000.00</div>
+                                    <div class="order-actions">
+                                        <button class="btn-secondary btn-small" onclick="viewOrderDetails()">View Details</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Addresses Section -->
                     <div class="content-section" id="addressesSection">
                         <h2 class="section-title">My Addresses</h2>
                         <div class="address-grid">

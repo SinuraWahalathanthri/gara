@@ -36,6 +36,10 @@ async function loadProduct(productId) {
         window.PRODUCT_STOCK_QTY = product.qty;
         window.PRODUCT_STOCK_ID = product.stockId;
 
+        if (typeof checkProductWishlistStatus === "function") {
+            checkProductWishlistStatus(window.PRODUCT_STOCK_ID);
+        }
+
         const qtyInput = document.getElementById("add-to-cart-qty");
         qtyInput.value = 1;
 

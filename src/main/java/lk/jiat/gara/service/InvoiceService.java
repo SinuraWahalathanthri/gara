@@ -1,82 +1,106 @@
 package lk.jiat.gara.service;
 
+import com.google.gson.JsonObject;
 import lk.jiat.gara.dto.InvoiceDTO;
+import lk.jiat.gara.dto.InvoiceDTO1;
 import lk.jiat.gara.dto.InvoiceItemDTO;
-import lk.jiat.gara.entity.Address;
-import lk.jiat.gara.entity.Order;
-import lk.jiat.gara.entity.OrderItem;
-import lk.jiat.gara.entity.Status;
+import lk.jiat.gara.dto.InvoiceItemDTO1;
+import lk.jiat.gara.entity.*;
+import lk.jiat.gara.util.AppUtil;
 import lk.jiat.gara.util.HibernateUtil;
+import lk.jiat.gara.validation.Validator;
 import org.hibernate.Session;
 
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
 public class InvoiceService {
-
+    private static final String INVOICE_PAID_STATUS = "PAID";
     private static final double TAX_RATE = 0.10;
 
-    public InvoiceDTO loadInvoice(String orderId) {
+    public String getInvoiceData(String orderId) {
+        JsonObject responseObject = new JsonObject();
+        boolean status = false;
+        String message = "";
 
-        String numeric = orderId.replaceAll("\\D", "");
+        int oId = Integer.parseInt(orderId.replaceAll(Validator.NON_DIGIT_PATTERN, ""));
+        Session hibernateSession = HibernateUtil.getSessionFactory().openSession();
 
-        if (numeric.isBlank()) {
-            throw new RuntimeException("Invalid order id");
+        try {
+            Order order = hibernateSession.find(Order.class, oId);
+            if (order == null) {
+                message = "Incorrect order details. Please check credentials!";
+            } else {
+                if (order.getStatus().getValue().equals(String.valueOf(Status.Type.COMPLETED))) {
+                    InvoiceDTO invoiceDTO = new InvoiceDTO();
+                    invoiceDTO.setInvoiceNo("000" + order.getId());
+
+                    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MMM dd, yyyy");
+                    invoiceDTO.setInvoiceDate(order.getCreatedAt() != null ? formatter.format(order.getCreatedAt()) : "N/A");
+
+                    User user = order.getUser();
+                    invoiceDTO.setCustomerName(user.getFirstName() + " " + user.getLastName());
+                    invoiceDTO.setEmail(user.getEmail());
+
+                    Address address = hibernateSession.createQuery("FROM Address a WHERE a.user=:user AND a.isPrimary=true", Address.class)
+                            .setParameter("user", user)
+                            .uniqueResult();
+
+                    if (address != null) {
+                        invoiceDTO.setAddress(address.getLineOne() +
+                                (address.getLineTwo() != null && !address.getLineTwo().isBlank() ? ", " + address.getLineTwo() : ""));
+                        invoiceDTO.setCityName(address.getCity().getName());
+                    } else {
+                        invoiceDTO.setAddress("No Primary Address Specified");
+                        invoiceDTO.setCityName("N/A");
+                    }
+                    invoiceDTO.setCountryName("Sri Lanka");
+
+                    double subtotal = 0;
+                    List<InvoiceItemDTO> itemDTOS = new ArrayList<>();
+
+                    if (order.getOrderItems() != null) {
+                        for (OrderItem orderItem : order.getOrderItems()) {
+                            InvoiceItemDTO itemDTO = new InvoiceItemDTO();
+
+                            Stock stock = orderItem.getStock();
+
+                            itemDTO.setItemName(stock.getProduct().getTitle());
+                            itemDTO.setItemQty(orderItem.getQty());
+                            itemDTO.setItemPrice(stock.getPrice());
+                            itemDTOS.add(itemDTO);
+
+                            subtotal += (stock.getPrice() * orderItem.getQty());
+                        }
+                    }
+                    invoiceDTO.setInvoiceItemDTOList(itemDTOS);
+
+                    double shippingCharges = (order.getDeliveryType() != null) ? order.getDeliveryType().getPrice() : 0.0;
+                    double tax = subtotal * TAX_RATE;
+                    double total = subtotal + tax + shippingCharges;
+
+                    invoiceDTO.setSubtotal(subtotal);
+                    invoiceDTO.setTax(tax);
+                    invoiceDTO.setShippingCharges(shippingCharges);
+                    invoiceDTO.setTotal(total);
+                    invoiceDTO.setInvoiceStatus(INVOICE_PAID_STATUS);
+
+                    status = true;
+                    responseObject.add("invoiceData", AppUtil.GSON.toJsonTree(invoiceDTO));
+                } else {
+                    message = "Order processing is pending or rejected.";
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            message = "Error loading invoice: " + e.getMessage();
+        } finally {
+            hibernateSession.close();
         }
 
-        int oid = Integer.parseInt(numeric);
-
-        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-
-            Order order = session.find(Order.class, oid);
-            if (order == null ||
-                    !order.getStatus().getValue().equals(String.valueOf(Status.Type.COMPLETED))) {
-                throw new RuntimeException("Invalid or unpaid order");
-            }
-
-            List<OrderItem> orderItems = session.createQuery(
-                            "FROM OrderItem oi WHERE oi.order=:order", OrderItem.class)
-                    .setParameter("order", order)
-                    .getResultList();
-
-            double subtotal = 0;
-            List<InvoiceItemDTO> items = new ArrayList<>();
-
-            for (OrderItem oi : orderItems) {
-                double itemTotal = oi.getQty() * oi.getStock().getPrice();
-                subtotal += itemTotal;
-
-                InvoiceItemDTO item = new InvoiceItemDTO();
-                item.setProduct(oi.getStock().getProduct().getTitle());
-                item.setQty(oi.getQty());
-                item.setPrice(oi.getStock().getPrice());
-                item.setTotal(itemTotal);
-                items.add(item);
-            }
-
-            double tax = subtotal * TAX_RATE;
-            double shipping = order.getDeliveryType().getPrice();
-            double total = subtotal + tax + shipping;
-
-            Address address = session.createQuery(
-                            "FROM Address a WHERE a.user=:u AND a.isPrimary=true", Address.class)
-                    .setParameter("u", order.getUser())
-                    .getSingleResult();
-
-            InvoiceDTO dto = new InvoiceDTO();
-            dto.setOrderId(orderId);
-            dto.setDate(order.getCreatedAt().toString());
-            dto.setCustomerName(
-                    order.getUser().getFirstName() + " " + order.getUser().getLastName());
-            dto.setAddress(address.getLineOne());
-            dto.setSubtotal(subtotal);
-            dto.setTax(tax);
-            dto.setShipping(shipping);
-            dto.setTotal(total);
-            dto.setItems(items);
-
-            return dto;
-        }
+        responseObject.addProperty("status", status);
+        responseObject.addProperty("message", message);
+        return AppUtil.GSON.toJson(responseObject);
     }
-
 }

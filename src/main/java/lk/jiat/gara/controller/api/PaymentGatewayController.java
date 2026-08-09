@@ -36,24 +36,24 @@ public class PaymentGatewayController {
         return Response.ok().build();
     }
 
-    @POST
     @Path("/notify")
+    @POST
     @Consumes(MediaType.APPLICATION_FORM_URLENCODED)
-    public Response notify(MultivaluedMap<String, String> form) {
-        System.out.println("🔥 PAYHERE NOTIFY HIT 🔥");
+    public Response paymentNotify(MultivaluedMap<String, String> form) {
         String orderId = form.getFirst("order_id");
         String statusCode = form.getFirst("status_code");
 
         if (!PayHereUtil.validateNotify(form)) {
-            return Response.status(400).entity("INVALID SIGNATURE").build();
-        }
-        OrderService orderService = new OrderService();
-        if ("2".equals(statusCode)) { // 2 = SUCCESS
-            orderService.completeOrder(orderId);
-        } else {
-            orderService.failOrder(orderId);
+            return Response.status(Response.Status.BAD_REQUEST)
+                    .entity("INVALID SIGNATURE").build();
         }
 
-        return Response.ok("OK").build();
+        OrderService orderService = new OrderService();
+        if (Integer.parseInt(statusCode) == PayHereUtil.PAYMENT_SUCCESS) {
+            orderService.completeOrder(orderId);
+        } else {
+            orderService.failedOrder(orderId);
+        }
+        return Response.ok().build();
     }
 }

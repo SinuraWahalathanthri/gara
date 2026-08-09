@@ -10,7 +10,7 @@ window.addEventListener("load", async () => {
     }
 });
 
-const TAX_RATE = 0.1; // 10% tax
+const TAX_RATE = 0.1;
 
 async function loadCheckoutData() {
     try {
@@ -38,7 +38,6 @@ async function loadCheckoutData() {
 
         const { userAddress, cityList, cartList, deliveryTypes } = data.checkoutData;
 
-        /* ------------------ Load Cities ------------------ */
         const citySelect = document.getElementById("city-select");
         citySelect.innerHTML = `<option value="0">Select City</option>`;
         cityList.forEach(city => {
@@ -48,13 +47,11 @@ async function loadCheckoutData() {
             citySelect.appendChild(option);
         });
 
-        /* ------------------ CHECK EMPTY CART ------------------ */
         if (!cartList || cartList.length === 0) {
             showEmptyCart();
             return;
         }
 
-        /* ------------------ Load Current Address ------------------ */
         const checkbox = document.getElementById("checkbox1");
         if (checkbox && userAddress) {
             checkbox.addEventListener("change", () => {
@@ -89,7 +86,6 @@ async function loadCheckoutData() {
             });
         }
 
-        /* ------------------ Render Order Summary ------------------ */
         renderOrderSummary(cartList, deliveryTypes);
 
     } catch (error) {
@@ -98,7 +94,6 @@ async function loadCheckoutData() {
     }
 }
 
-// Function to render order summary and calculate totals
 function renderOrderSummary(cartList, deliveryTypes) {
     const orderItems = document.getElementById("orderItems");
     orderItems.innerHTML = "";
@@ -112,7 +107,7 @@ function renderOrderSummary(cartList, deliveryTypes) {
         div.className = "summary-item";
         div.innerHTML = `
             <div class="summary-item-image">
-                <img src="${item.image || 'assets/images/no-image.png'}" alt="${item.title}">
+             <img src="${item.images?.[0] || 'assets/images/no-image.png'}" alt="${item.title}">
             </div>
             <div class="summary-item-info">
                 <div class="summary-item-name">${item.title}</div>
@@ -123,7 +118,6 @@ function renderOrderSummary(cartList, deliveryTypes) {
         orderItems.appendChild(div);
     });
 
-    /* ------------------ Totals ------------------ */
     const subtotalEl = document.getElementById("subtotal");
     const shippingEl = document.getElementById("shipping");
     const taxEl = document.getElementById("tax");
@@ -156,17 +150,14 @@ function renderOrderSummary(cartList, deliveryTypes) {
     citySelect.addEventListener("change", calculateTotals);
 }
 
-// Function to handle empty cart
 function showEmptyCart() {
     const orderItems = document.getElementById("orderItems");
     orderItems.innerHTML = `<div class="alert-info">Your cart is empty.</div>`;
 
-    // Disable all inputs & buttons
     document.querySelectorAll("input, select, button").forEach(el => {
         el.disabled = true;
     });
 
-    // Set totals to zero
     document.getElementById("subtotal").textContent = `Rs. 0.00`;
     document.getElementById("tax").textContent = `Rs. 0.00`;
     document.getElementById("shipping").textContent = `Rs. 0.00`;
@@ -208,7 +199,6 @@ async function checkout() {
             console.log(data);
             Notiflix.Notify.success("Checkout success:", data.message, { position: 'center-top' });
             payhere.startPayment(data.PayHere);
-            // window.location.href = "index.html";
         } else {
             Notiflix.Notify.failure(data.message || "Checkout failed", { position: 'center-top' });
         }
@@ -217,11 +207,9 @@ async function checkout() {
     }
 }
 
-// PayHere handlers
 payhere.onCompleted = function(orderId) {
     console.log("Payment completed. OrderID:", orderId);
 
-    // Redirect main page manually
     window.location.href = "invoice.html?orderId=" + orderId;
 };
 payhere.onDismissed = function() {

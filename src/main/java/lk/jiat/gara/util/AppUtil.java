@@ -9,6 +9,10 @@ public class AppUtil {
     public static final String MAIN_APP_CURRENCY = "LKR";
     public static final String APP_COUNTRY = "Sri Lanka";
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
+    public static final int DEFAULT_RATING_VALUE = 0;
+
+    public static final int FIRST_RESULT_VALUE = 0;
+    public static final int MAX_RESULT_VALUE = 10;
 
     public static String generateCode() {
         int randomNumber = SECURE_RANDOM.nextInt(1_000_000);

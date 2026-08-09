@@ -1,4 +1,4 @@
-* {
+﻿* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -10,7 +10,6 @@ body, html {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-/* Loader */
 #loader {
     width: 100%;
     height: 100vh;
@@ -37,7 +36,6 @@ body, html {
     transition: opacity 0.6s ease-out;
 }
 
-/* Breadcrumb */
 .breadcrumb-section {
     padding: 24px 0;
     background-color: #fff;
@@ -72,7 +70,6 @@ body, html {
     color: #222;
 }
 
-/* Product Section */
 .product-section {
     padding: 60px 0;
     background-color: #fff;
@@ -91,7 +88,6 @@ body, html {
     align-items: start;
 }
 
-/* Image Gallery */
 .gallery-section {
     position: sticky;
     top: 100px;
@@ -145,7 +141,6 @@ body, html {
     object-fit: cover;
 }
 
-/* Product Info */
 .product-info {
     padding: 20px 0;
 }
@@ -207,7 +202,6 @@ body, html {
     line-height: 1.9;
 }
 
-/* Normalize rich text */
 .product-description p {
     margin-bottom: 16px;
 }
@@ -234,7 +228,6 @@ body, html {
 }
 
 
-/* Product Options */
 .option-section {
     margin-bottom: 32px;
     padding-bottom: 32px;
@@ -283,7 +276,6 @@ body, html {
     text-decoration: line-through;
 }
 
-/* Quantity Selector */
 .quantity-section {
     margin-bottom: 32px;
 }
@@ -322,7 +314,6 @@ body, html {
     font-weight: 600;
 }
 
-/* Action Buttons */
 .action-buttons {
     display: flex;
     gap: 16px;
@@ -375,7 +366,6 @@ body, html {
     border-color: #222;
 }
 
-/* Product Features */
 .features-list {
     list-style: none;
     margin-bottom: 32px;
@@ -400,7 +390,6 @@ body, html {
     font-size: 18px;
 }
 
-/* Accordion */
 .accordion-custom {
     border-top: 1px solid rgba(34, 34, 34, 0.1);
 }
@@ -455,7 +444,6 @@ body, html {
     line-height: 1.8;
 }
 
-/* Related Products */
 .related-section {
     padding: 100px 20px;
     background-color: #fafbf8;
@@ -515,7 +503,6 @@ body, html {
     font-weight: 600;
 }
 
-/* Responsive */
 @media (max-width: 992px) {
     .product-grid {
         grid-template-columns: 1fr;

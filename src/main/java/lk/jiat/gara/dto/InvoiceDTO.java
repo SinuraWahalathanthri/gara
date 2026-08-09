@@ -3,30 +3,42 @@ package lk.jiat.gara.dto;
 import java.util.List;
 
 public class InvoiceDTO {
-    private String orderId;
-    private String date;
+    private String invoiceNo;
+    private String invoiceDate;
+    private String invoiceStatus;
     private String customerName;
     private String address;
-    private double subtotal;
+    private String cityName;
+    private String countryName;
+    private String email;
+    private List<InvoiceItemDTO> invoiceItemDTOList;
+    private double shippingCharges;
     private double tax;
-    private double shipping;
     private double total;
-    private List<InvoiceItemDTO> items;
+    private double subtotal;
 
-    public String getOrderId() {
-        return orderId;
+    public String getInvoiceNo() {
+        return invoiceNo;
     }
 
-    public void setOrderId(String orderId) {
-        this.orderId = orderId;
+    public void setInvoiceNo(String invoiceNo) {
+        this.invoiceNo = invoiceNo;
     }
 
-    public String getDate() {
-        return date;
+    public String getInvoiceDate() {
+        return invoiceDate;
     }
 
-    public void setDate(String date) {
-        this.date = date;
+    public void setInvoiceDate(String invoiceDate) {
+        this.invoiceDate = invoiceDate;
+    }
+
+    public String getInvoiceStatus() {
+        return invoiceStatus;
+    }
+
+    public void setInvoiceStatus(String invoiceStatus) {
+        this.invoiceStatus = invoiceStatus;
     }
 
     public String getCustomerName() {
@@ -45,12 +57,44 @@ public class InvoiceDTO {
         this.address = address;
     }
 
-    public double getSubtotal() {
-        return subtotal;
+    public String getCityName() {
+        return cityName;
     }
 
-    public void setSubtotal(double subtotal) {
-        this.subtotal = subtotal;
+    public void setCityName(String cityName) {
+        this.cityName = cityName;
+    }
+
+    public String getCountryName() {
+        return countryName;
+    }
+
+    public void setCountryName(String countryName) {
+        this.countryName = countryName;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public List<InvoiceItemDTO> getInvoiceItemDTOList() {
+        return invoiceItemDTOList;
+    }
+
+    public void setInvoiceItemDTOList(List<InvoiceItemDTO> invoiceItemDTOList) {
+        this.invoiceItemDTOList = invoiceItemDTOList;
+    }
+
+    public double getShippingCharges() {
+        return shippingCharges;
+    }
+
+    public void setShippingCharges(double shippingCharges) {
+        this.shippingCharges = shippingCharges;
     }
 
     public double getTax() {
@@ -61,14 +105,6 @@ public class InvoiceDTO {
         this.tax = tax;
     }
 
-    public double getShipping() {
-        return shipping;
-    }
-
-    public void setShipping(double shipping) {
-        this.shipping = shipping;
-    }
-
     public double getTotal() {
         return total;
     }
@@ -77,11 +113,11 @@ public class InvoiceDTO {
         this.total = total;
     }
 
-    public List<InvoiceItemDTO> getItems() {
-        return items;
+    public double getSubtotal() {
+        return subtotal;
     }
 
-    public void setItems(List<InvoiceItemDTO> items) {
-        this.items = items;
+    public void setSubtotal(double subtotal) {
+        this.subtotal = subtotal;
     }
 }
